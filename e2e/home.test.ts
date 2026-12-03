@@ -135,6 +135,44 @@ test("a sort survives a detail round-trip, its rows already in place when the re
   ]);
 });
 
+test("the attribution badge sits left of the navigation control in the bottom-right corner and opens collapsed — maplibre would otherwise expand it once attributions arrive", async ({
+  page,
+}) => {
+  // A style with an attributed source, so the badge has content to (not) show.
+  await page.route("https://basemaps.cartocdn.com/**", (route) =>
+    route.fulfill({
+      json: {
+        version: 8,
+        sources: {
+          a: {
+            type: "geojson",
+            data: { type: "FeatureCollection", features: [] },
+            attribution: "© Test",
+          },
+        },
+        layers: [{ id: "a", type: "circle", source: "a" }],
+      },
+    }),
+  );
+  await page.reload();
+  await hydrated(page);
+
+  const corner = page.locator(".maplibregl-ctrl-bottom-right");
+  const badge = corner.locator(".maplibregl-ctrl-attrib");
+  const nav = corner.locator(".maplibregl-ctrl-group");
+  await expect(badge.locator(".maplibregl-ctrl-attrib-inner")).toContainText("© Test");
+  await expect(badge).toHaveClass(/maplibregl-compact/);
+  await expect(badge).not.toHaveClass(/maplibregl-compact-show/);
+  await expect(badge.locator(".maplibregl-ctrl-attrib-inner")).toBeHidden();
+
+  const badgeBox = (await badge.boundingBox())!;
+  const navBox = (await nav.boundingBox())!;
+  expect(badgeBox.x + badgeBox.width).toBeLessThanOrEqual(navBox.x);
+
+  await badge.locator(".maplibregl-ctrl-attrib-button").click();
+  await expect(badge.locator(".maplibregl-ctrl-attrib-inner")).toBeVisible();
+});
+
 test("one marker per entry; hovering a table row highlights its marker and unhovering clears it — the islands share hover state via $hovered", async ({
   page,
 }) => {

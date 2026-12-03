@@ -57,6 +57,27 @@
   background-color: var(--marker-color);
 }
 
+/* Lay the bottom-right controls (attribution badge, navigation) in a row. */
+.maplibregl-ctrl-bottom-right {
+  display: flex;
+  align-items: flex-end;
+}
+
+/* Lay the navigation buttons out horizontally. */
+.maplibregl-ctrl-bottom-right .maplibregl-ctrl-group {
+  display: flex;
+}
+.maplibregl-ctrl-bottom-right .maplibregl-ctrl-group button + button {
+  border-top: 0;
+  border-left: 1px solid #ddd;
+}
+.maplibregl-ctrl-bottom-right .maplibregl-ctrl-group button:focus:first-child {
+  border-radius: 4px 0 0 4px;
+}
+.maplibregl-ctrl-bottom-right .maplibregl-ctrl-group button:focus:last-child {
+  border-radius: 0 4px 4px 0;
+}
+
 /* Highlight when the marker or its table row is hovered: surround it with an
    outline ring in the collection color (mirrors the table row hover). */
 .marker-active {

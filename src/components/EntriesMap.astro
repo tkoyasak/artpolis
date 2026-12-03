@@ -54,8 +54,13 @@ import "maplibre-gl/dist/maplibre-gl.css";
       style: STYLE_URL,
       center: INITIAL_CENTER,
       zoom: INITIAL_ZOOM,
+      attributionControl: false,
     });
-    map.addControl(new maplibregl.NavigationControl(), "top-right");
+    // Bottom controls are prepended, so the one added last sits leftmost.
+    map.addControl(new maplibregl.NavigationControl(), "bottom-right");
+    map.addControl(new maplibregl.AttributionControl({ compact: true }), "bottom-right");
+    // maplibre opens the badge (compact-show) only when compact is not yet set.
+    container.querySelector(".maplibregl-ctrl-attrib")?.classList.add("maplibregl-compact");
 
     const markers = new Map<string, Marker>();
     // Registered in arrival order so later markers paint on top.
