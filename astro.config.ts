@@ -11,17 +11,5 @@ export default defineConfig({
     plugins: [tailwindcss()],
     // Strip the in-source vitest blocks from production bundles.
     define: { "import.meta.vitest": "undefined" },
-    build: {
-      rolldownOptions: {
-        output: {
-          // Split maplibre (~1 MB) into its own cacheable chunk (deliberately not
-          // head-preloaded), dynamically imported by the map island only when the
-          // map first shows. See docs/adr/0004.
-          manualChunks(id: string) {
-            return id.includes("maplibre-gl") ? "maplibre-gl" : undefined;
-          },
-        },
-      },
-    },
   },
 });

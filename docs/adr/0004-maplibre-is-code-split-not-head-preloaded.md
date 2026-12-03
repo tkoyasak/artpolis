@@ -1,5 +1,9 @@
 # maplibre is code-split and left at natural priority, not head-preloaded
 
+Superseded in part by: docs/adr/0019 — the island's dynamic import, not a
+`manualChunks` rule, splits maplibre; the rule is gone. The rest (split, no
+head preload) stands.
+
 Decided 2026-06-16.
 
 ## Context
