@@ -1,6 +1,6 @@
 import { readdirSync, readFileSync } from "node:fs";
 
-import { expect, test } from "vitest";
+import { expect, test } from "vite-plus/test";
 
 // Astro's glob loader isn't available in plain Vitest, so these whole-catalog
 // invariants read the entry files directly instead of getCollection.

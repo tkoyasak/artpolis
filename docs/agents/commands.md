@@ -1,14 +1,17 @@
 # Commands & toolchain
 
-Use **bun**, never npm/npx/bunx. Tools (`bun`, `oxfmt`, `oxlint`,
-`typescript-go`) come from the Nix flake devShell via direnv; `cf` (the Cloudflare CLI) is a
-bun devDependency.
+Use **bun**, never npm/npx/bunx. Non-npm tools (`bun`, `node`, `gitleaks`,
+`zizmor`, `pinact`) are pinned in `mise.toml` (docs/adr/0024). `vite-plus`
+(`vp`: Vitest, oxfmt, oxlint, git hooks) and `cf` (the Cloudflare CLI) are
+bun devDependencies; dev/build/preview stay `astro` commands
+(docs/adr/0025).
 
 - `bun run dev` — dev server
 - `bun run build` — production build to `dist/`
 - `bun run preview` — serve `dist/` (what the e2e suite runs against)
-- `bun run check` — `astro check` (TypeScript + content schema; the only type check)
-- `bun run test` — `vitest run` (invariant tests; see below)
+- `bun run check` — `vp check` (oxfmt + oxlint) then `astro check`
+  (TypeScript + content schema; the only type check)
+- `bun run test` — `vp test` (Vitest; invariant tests, see below)
 - `bun run e2e` — Playwright (see below)
 - `bun run geocode <address>...` — print the coordinates for a 所在地 and stop; you paste them into the entry (see content-model.md)
 - `bun run bench` / `bun run trace` — measure a production build (run
@@ -27,12 +30,18 @@ bun devDependency.
   server serving `504 Outdated Optimize Dep` (stale pre-bundle → islands stop
   hydrating); pair it with `astro dev stop` and a browser hard-reload.
 
-`oxfmt` (formatting incl. Markdown; sorts imports + Tailwind classes) and
-`oxlint` run via pre-commit hooks — don't format/lint manually before a
-commit.
+The pre-commit hook (`.vite-hooks/pre-commit`, installed by `bun install`'s
+`prepare` script) runs `vp staged` — `vp check --fix` on staged files, which
+formats (incl. Markdown; sorts imports + Tailwind classes) and lints, plus
+zizmor on staged workflows — then gitleaks. Don't format/lint manually before
+a commit. Format/lint/staged config lives in `vite.config.ts`; Vitest's in
+`vitest.config.ts`.
 
 Toolchain gotchas:
 
+- `vite-plus` pins its own Vite and Vitest: `package.json` `overrides` must
+  match the versions the installed `vite-plus` depends on — bump all three
+  together.
 - Neither oxfmt nor oxlint parses `.astro`; oxfmt covers everything else here
   ([language support](https://oxc.rs/docs/guide/usage/formatter/language-support.html)),
   oxlint only `.ts`/`.tsx`.
@@ -40,7 +49,8 @@ Toolchain gotchas:
 
 ## Unit tests (`bun run test`)
 
-Vitest through Astro's `getViteConfig()`. Tests pin invariants, with the
+Vitest through Astro's `getViteConfig()`; import test APIs from
+`vite-plus/test`, not `vitest`. Tests pin invariants, with the
 _why_ in the test name.
 
 Placement, in order of preference:

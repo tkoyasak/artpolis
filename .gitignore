@@ -16,7 +16,3 @@
 .env
 .env.production
 .dev.vars
-
-# nix
-/.direnv
-/.pre-commit-config.yaml

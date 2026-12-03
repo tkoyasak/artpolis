@@ -6,14 +6,15 @@
     "dev": "astro dev",
     "build": "astro build",
     "preview": "astro preview",
-    "check": "astro check",
-    "test": "vitest run",
+    "check": "vp check && astro check",
+    "test": "vp test",
     "e2e": "playwright test",
     "clean": "rm -rf node_modules/.astro node_modules/.vite .astro dist",
     "deploy": "astro build && cf deploy dist",
     "geocode": "bun run scripts/geocode.ts",
     "bench": "bun run scripts/bench.ts",
-    "trace": "bun run scripts/trace.ts"
+    "trace": "bun run scripts/trace.ts",
+    "prepare": "vp config --no-agent"
   },
   "dependencies": {
     "@astrojs/preact": "6.1.6",
@@ -30,9 +31,12 @@
     "@astrojs/check": "0.9.12",
     "@playwright/test": "1.65.1",
     "@types/node": "26.6.11",
-    "@vitest/coverage-v8": "5.1.2",
     "bun-types": "1.4.5",
     "cf": "1.0.0-rc.6",
-    "vitest": "5.1.2"
+    "vite-plus": "1.8.0"
+  },
+  "overrides": {
+    "vite": "npm:@voidzero-dev/vite-plus-core@8.3.8001",
+    "vitest": "5.1.1"
   }
 }

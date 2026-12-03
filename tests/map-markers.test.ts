@@ -1,5 +1,5 @@
 import type { APIContext } from "astro";
-import { beforeEach, expect, test, vi } from "vitest";
+import { beforeEach, expect, test, vi } from "vite-plus/test";
 
 import type { MapEntry } from "../src/lib/map.ts";
 // Not colocated: a test file in src/pages would itself become a route.
