@@ -10,6 +10,8 @@ import "maplibre-gl/dist/maplibre-gl.css";
   // type-only imports below are erased at build, so they don't pull the chunk.
   import { navigate, type TransitionBeforePreparationEvent } from "astro:transitions/client";
   import type { Map as MapLibreMap, Marker } from "maplibre-gl";
+  // Only the worker's URL; maplibre's ESM build fetches the worker from it.
+  import maplibreWorkerUrl from "maplibre-gl/dist/maplibre-gl-worker.mjs?worker&url";
   import { FULLSCREEN_MAP_PATHS, MAP_LAYER_ID, MAP_MARKERS_URL, MARKER_COLORS, type MapEntry } from "../lib/map.ts";
   import { normalizePath } from "../lib/routes.ts";
   import { navigateWithRowMorph } from "../lib/row-morph.ts";
@@ -46,6 +48,7 @@ import "maplibre-gl/dist/maplibre-gl.css";
       fetch(MAP_MARKERS_URL).then((res) => res.json() as Promise<MapEntry[]>),
     ]);
 
+    maplibregl.setWorkerUrl(maplibreWorkerUrl);
     const map = new maplibregl.Map({
       container,
       style: STYLE_URL,
