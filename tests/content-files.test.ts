@@ -1,6 +1,6 @@
 import { readdirSync } from "node:fs";
 
-import { expect, test } from "vitest";
+import { expect, test } from "vite-plus/test";
 
 import { rowTransitionName } from "../src/lib/transitions.ts";
 

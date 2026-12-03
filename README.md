@@ -50,7 +50,7 @@ Small site, deliberately over-built. A few pieces I'm happy with:
 - Preact table island + MapLibre GL map island
 - Tailwind CSS
 - Cloudflare Workers static assets
-- Nix flake devShell (via direnv, or `nix develop`), bun as the package manager
+- mise for tools, bun as the package manager, Vite+ for test/lint/format
 
 ## Docs
 

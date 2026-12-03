@@ -9,10 +9,11 @@ by hover state.
 
 ## Rules you won't think to look up
 
-- Use **bun**, never npm/npx/bunx. Tools come from the Nix flake devShell via direnv.
+- Use **bun**, never npm/npx/bunx. Non-npm tools come from `mise.toml`; Vite+
+  (`vp`) runs test/lint/fmt/hooks, Astro runs dev/build.
 - English for code comments, repo docs, commits, and PRs; Japanese for site
   content (visit-record bodies) and data values (entry names, `use`).
-- Don't format/lint before committing; `oxfmt`/`oxlint` run as pre-commit hooks.
+- Don't format/lint before committing; the pre-commit hook runs `vp staged`.
 - **The catalog is hand-written Markdown** — one file per entry under
   `src/content/projects/` and `src/content/kap92/`, read by Astro's glob loader;
   no data module, no generation step. Excluded official rows live in

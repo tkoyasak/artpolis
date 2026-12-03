@@ -1,8 +1,10 @@
 ---
 import { ClientRouter } from "astro:transitions";
+
 import EntriesMap from "../components/EntriesMap.astro";
 import { FULLSCREEN_MAP_PATHS, MAP_LAYER_ID } from "../lib/map.ts";
 import { normalizePath } from "../lib/routes.ts";
+
 import "../styles/global.css";
 
 interface Props {
@@ -13,18 +15,13 @@ interface Props {
   mapFocus?: { lat: number; lng: number; href: string };
 }
 
-const {
-  title = "Kumamoto Artpolis",
-  description = "くまもとアートポリス",
-  mapFocus,
-} = Astro.props;
+const { title = "Kumamoto Artpolis", description = "くまもとアートポリス", mapFocus } = Astro.props;
 
 // Exact match through normalizePath, so aria-current holds under the
 // trailing-slash URLs Astro's directory build emits (/about/, /status/) but
 // never claims a section's subpages.
 const path = normalizePath(Astro.url.pathname);
-const ariaCurrent = (href: string): "page" | undefined =>
-  path === href ? "page" : undefined;
+const ariaCurrent = (href: string): "page" | undefined => (path === href ? "page" : undefined);
 
 // The map layer lives in the layout so its maplibre instance survives
 // navigation (docs/adr/0005); hidden server-side off the fullscreen pages
@@ -79,17 +76,15 @@ const [navHome, navStatus, navAbout] = navLinks;
       data-nav-bar
       class="pointer-events-none fixed inset-x-0 top-0 z-20 flex items-baseline gap-x-4 px-4 py-3 sm:hidden"
     >
-      {
-        navLinks.map(({ href, label }) => (
-          <a
-            href={href}
-            aria-current={ariaCurrent(href)}
-            class="pointer-events-auto font-medium text-base"
-          >
-            {label}
-          </a>
-        ))
-      }
+      {navLinks.map(({ href, label }) => (
+        <a
+          href={href}
+          aria-current={ariaCurrent(href)}
+          class="pointer-events-auto text-base font-medium"
+        >
+          {label}
+        </a>
+      ))}
     </nav>
 
     <slot name="top" />
@@ -100,24 +95,30 @@ const [navHome, navStatus, navAbout] = navLinks;
       href={navHome.href}
       transition:name="nav-home"
       aria-current={ariaCurrent(navHome.href)}
-      class:list={[navLink, "px-4 py-4 sm:px-8"]}>{navHome.label}</a
+      class:list={[navLink, "px-4 py-4 sm:px-8"]}
     >
+      {navHome.label}
+    </a>
     <slot name="entry" />
 
     <a
       href={navStatus.href}
       transition:name="nav-status"
       aria-current={ariaCurrent(navStatus.href)}
-      class:list={[navLink, "px-4 py-4 sm:px-8"]}>{navStatus.label}</a
+      class:list={[navLink, "px-4 py-4 sm:px-8"]}
     >
+      {navStatus.label}
+    </a>
     <slot name="status" />
 
     <a
       href={navAbout.href}
       transition:name="nav-about"
       aria-current={ariaCurrent(navAbout.href)}
-      class:list={[navLink, "px-4 py-4 sm:px-8"]}>{navAbout.label}</a
+      class:list={[navLink, "px-4 py-4 sm:px-8"]}
     >
+      {navAbout.label}
+    </a>
     <slot name="about" />
   </body>
 </html>
