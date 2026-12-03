@@ -76,9 +76,11 @@ docs/findings/0003).
   for a status row, its _visited entry's_), `row` the hovering row's own href.
 - Rows highlight via `isRowHighlighted`, so hovering one visit of an entry
   doesn't light its sibling visits, while hovering the marker lights them all.
-  The detail rows join the same linkage: `DetailTableView` reads `$hovered`
-  (via `useStore`) and outlines through `isRowHighlighted`, the same as the
-  sortable island (marker key defaulting to the row's own href).
+  Each `TableView` row subscribes to `$hovered` itself (`useRowHighlighted`),
+  holding only that boolean; the tables never subscribe, so a hover re-renders
+  only the rows whose highlight flips (docs/adr/0023). The detail rows join
+  the same linkage (marker key defaulting to the row's own href); a detail
+  page's subject row is `pinned` outlined.
 - A marker draws its outline ring only when the entry is the _subject_ of the
   interaction; `isMarkerOutlined` gates it over (hover source × page context)
   (docs/adr/0010).

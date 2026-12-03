@@ -1,5 +1,5 @@
-import { useStore } from "@nanostores/preact";
 import type { ComponentChildren } from "preact";
+import { useEffect, useState } from "preact/hooks";
 
 import type { Category } from "../lib/routes.ts";
 import { isModifiedClick, navigate, navigateWithRowMorph } from "../lib/row-morph.ts";
@@ -10,7 +10,7 @@ import { rowTransitionName } from "../lib/transitions.ts";
 // The single source of the table markup, so a row's two morph snapshots can't
 // drift (docs/adr/0006).
 
-// `outlined` forces the outline on (subject row, hovered row); else CSS hover only.
+// `outlined` forces the outline on (pinned or hover-linked row); else CSS hover only.
 const rowClass = (category: Category, outlined: boolean): string =>
   `cursor-pointer -outline-offset-1 ${outlineClass(category)} ${
     outlined ? "outline" : "hover:outline"
@@ -27,7 +27,8 @@ export type TableViewRow = {
   // data-row-marker: the map's touch-select scrolls the matching row into view.
   markerHref: string;
   category: Category;
-  outlined: boolean;
+  // Outline forced on regardless of hover (the detail page's subject row).
+  pinned?: boolean;
   cells: ComponentChildren[];
   // data-row-flourish: a return morph flashes this row's outline.
   flourish?: boolean;
@@ -90,31 +91,46 @@ export default function TableView({ colWidths, mobileCols, headVt, headers, rows
         </thead>
         <tbody>
           {rows.map((row) => (
-            <tr
-              key={row.href}
-              data-row-href={row.href}
-              data-row-marker={row.markerHref}
-              data-row-flourish={row.flourish ? "" : undefined}
-              style={
-                row.transitionName !== undefined
-                  ? { viewTransitionName: row.transitionName }
-                  : undefined
-              }
-              onMouseEnter={row.onMouseEnter}
-              onMouseLeave={row.onMouseLeave}
-              onClick={row.onClick}
-              className={rowClass(row.category, row.outlined)}
-            >
-              {row.cells.map((cell, i) => (
-                <td key={i} className={CELL}>
-                  {cell}
-                </td>
-              ))}
-            </tr>
+            <Row key={row.href} row={row} />
           ))}
         </tbody>
       </table>
     </section>
+  );
+}
+
+function useRowHighlighted(href: string, markerHref: string): boolean {
+  // Starts as the server rendered it: hydration doesn't patch attributes (docs/findings/0003).
+  const [highlighted, setHighlighted] = useState(false);
+  useEffect(
+    () =>
+      $hovered.subscribe((hovered) => setHighlighted(isRowHighlighted(hovered, href, markerHref))),
+    [href, markerHref],
+  );
+  return highlighted;
+}
+
+function Row({ row }: { row: TableViewRow }) {
+  const highlighted = useRowHighlighted(row.href, row.markerHref);
+  return (
+    <tr
+      data-row-href={row.href}
+      data-row-marker={row.markerHref}
+      data-row-flourish={row.flourish ? "" : undefined}
+      style={
+        row.transitionName !== undefined ? { viewTransitionName: row.transitionName } : undefined
+      }
+      onMouseEnter={row.onMouseEnter}
+      onMouseLeave={row.onMouseLeave}
+      onClick={row.onClick}
+      className={rowClass(row.category, row.pinned === true || highlighted)}
+    >
+      {row.cells.map((cell, i) => (
+        <td key={i} className={CELL}>
+          {cell}
+        </td>
+      ))}
+    </tr>
   );
 }
 
@@ -137,7 +153,6 @@ export function DetailTableView({
   subject?: boolean;
   backHref: string;
 }) {
-  const hovered = useStore($hovered);
   return (
     <TableView
       colWidths={colWidths}
@@ -152,7 +167,7 @@ export function DetailTableView({
           href: row.href,
           markerHref: marker,
           category: row.category,
-          outlined: subject || isRowHighlighted(hovered, row.href, marker),
+          pinned: subject,
           transitionName: subject ? rowTransitionName(row.href) : undefined,
           onMouseEnter: subject ? undefined : () => $hovered.set({ marker, row: row.href }),
           onMouseLeave: subject ? undefined : () => $hovered.set(null),
