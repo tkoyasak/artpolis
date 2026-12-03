@@ -11,6 +11,12 @@ bun devDependency.
 - `bun run test` — `vitest run` (invariant tests; see below)
 - `bun run e2e` — Playwright (see below)
 - `bun run geocode <address>...` — print the coordinates for a 所在地 and stop; you paste them into the entry (see content-model.md)
+- `bun run bench` / `bun run trace` — measure a production build (run
+  `bun run build` first; each serves `dist/` on port 4341 itself, `BASE=<url>`
+  overrides). `bench`: load, sort, hover, and a detail round-trip at 1×/4× CPU
+  with CPU time by chunk (docs/findings/0013); `trace`: main-thread trace
+  events for repeated sorts or hovers, `FONT=` to try a font stack
+  (docs/findings/0012). Compare builds by running each against its own `dist/`.
 - `bun run deploy` — build + `cf deploy dist` (Worker settings in
   `cloudflare.config.ts`; docs/adr/0018). A push to `main` runs
   this automatically from the CI workflow's `deploy` job once `verify`
