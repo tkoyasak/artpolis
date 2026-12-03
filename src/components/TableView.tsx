@@ -40,8 +40,8 @@ export type TableViewRow = {
 
 type Props = {
   colWidths: readonly string[];
-  // Per-column below-sm override (table.ts): width class, or null = hidden there.
-  mobileCols: readonly (string | null)[];
+  // Per-column below-sm width class (table.ts).
+  mobileCols: readonly string[];
   headVt: string;
   headers: TableHeader[];
   rows: TableViewRow[];
@@ -56,16 +56,6 @@ const CELL = "truncate py-1 pr-4 text-sm first:pl-4 max-sm:pr-2 max-sm:first:pl-
 const STICKY_HEAD = "max-sm:sticky max-sm:top-0 max-sm:h-(--sticky-head)";
 
 export default function TableView({ colWidths, mobileCols, headVt, headers, rows, panel }: Props) {
-  // A dropped column keeps its cells in flow as invisible zero-width boxes —
-  // display:none cells shift columns under table-fixed (docs/findings/0005).
-  const cols = colWidths.map((width, i) => {
-    const mobile = mobileCols[i] ?? null;
-    return {
-      width,
-      colClass: mobile ?? "max-sm:w-0!",
-      cellClass: mobile === null ? "max-sm:invisible max-sm:px-0!" : "",
-    };
-  });
   return (
     // Margins sit outside `max-w-full`, so the max-width subtracts the gutter.
     <section
@@ -81,8 +71,8 @@ export default function TableView({ colWidths, mobileCols, headVt, headers, rows
         style={{ width: tableWidth(colWidths) }}
       >
         <colgroup>
-          {cols.map((col, i) => (
-            <col key={i} className={col.colClass} style={{ width: col.width }} />
+          {colWidths.map((width, i) => (
+            <col key={i} className={mobileCols[i]} style={{ width }} />
           ))}
         </colgroup>
         <thead>
@@ -91,9 +81,7 @@ export default function TableView({ colWidths, mobileCols, headVt, headers, rows
               <th
                 key={i}
                 aria-sort={header.ariaSort}
-                className={[CELL, "font-normal", cols[i]?.cellClass, panel ? STICKY_HEAD : ""]
-                  .filter(Boolean)
-                  .join(" ")}
+                className={`${CELL} font-normal ${panel ? STICKY_HEAD : ""}`.trim()}
               >
                 {header.node}
               </th>
@@ -118,7 +106,7 @@ export default function TableView({ colWidths, mobileCols, headVt, headers, rows
               className={rowClass(row.category, row.outlined)}
             >
               {row.cells.map((cell, i) => (
-                <td key={i} className={`${CELL} ${cols[i]?.cellClass ?? ""}`.trim()}>
+                <td key={i} className={CELL}>
                   {cell}
                 </td>
               ))}
@@ -144,7 +132,7 @@ export function DetailTableView({
   headers: string[];
   rows: DetailRow[];
   colWidths: readonly string[];
-  mobileCols: readonly (string | null)[];
+  mobileCols: readonly string[];
   headVt: string;
   subject?: boolean;
   backHref: string;

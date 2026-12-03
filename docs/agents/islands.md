@@ -94,10 +94,10 @@ docs/findings/0003).
   `global.css`) — and the fullscreen-map pages have no page scroll
   (docs/adr/0014). The fade's authoring is pinned by docs/findings/0007,
   docs/findings/0008, and docs/findings/0009.
-- Columns collapse to the `*_MOBILE_COLS` subset (`src/lib/table.ts`) — entry
-  tables keep No./Name/Year, status keeps Date/Name — in the detail tables
-  too, so the morph pair's shapes stay identical. A collapsed column keeps its
-  cells in flow as invisible zero-width boxes (docs/findings/0005).
+- Column widths switch to `*_MOBILE_COLS` (`src/lib/table.ts`) — in the
+  detail tables too, so the morph pair's shapes stay identical. The columns
+  themselves are the same as on desktop: entry tables No./Name/Year, status
+  Date/Name.
 - The nav is one fixed horizontal bar on every page (`Base.astro`); the
   interleaved desktop links are `display:none` there.
 - The map's initial camera opens centered on Kumamoto Castle at a fixed zoom,

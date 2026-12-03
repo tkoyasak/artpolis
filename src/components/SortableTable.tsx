@@ -63,7 +63,7 @@ type Props<Row extends TableRow, GroupKey extends string> = {
   // Load-time sort; the server renders this order, so no shift on hydration.
   initialSorting: SortingState;
   colWidths: readonly string[];
-  mobileCols: readonly (string | null)[];
+  mobileCols: readonly string[];
   headVt: string;
   // Ordered row groups; sorting reorders only within a group. NoInfer makes
   // `keys` authoritative — a total function that can't drop or duplicate a row.
