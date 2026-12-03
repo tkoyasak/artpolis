@@ -56,6 +56,23 @@ test("below sm every page's first line of text sits at the same height under the
   }
 });
 
+test("below sm the status Date column fits a full date — no date cell is cut to an ellipsis, on the list or a visit's page", async ({
+  page,
+}) => {
+  for (const path of ["/status", `/status/${firstOf(contentIds("status"))}`]) {
+    await page.goto(path);
+    await hydrated(page);
+    const clipped = await page.evaluate(() =>
+      [...document.querySelectorAll("table")]
+        .filter((table) => table.querySelector("thead th")?.textContent?.trim() === "Date")
+        .flatMap((table) => [...table.querySelectorAll("tbody tr td:first-child")])
+        .filter((cell) => cell.scrollWidth > cell.clientWidth)
+        .map((cell) => cell.textContent),
+    );
+    expect(clipped, path).toEqual([]);
+  }
+});
+
 test("below sm the nav is one fixed bar; the interleaved desktop links are gone, so aria-current is unique among visible links", async ({
   page,
 }) => {
