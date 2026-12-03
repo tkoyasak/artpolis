@@ -51,7 +51,9 @@ docs/findings/0003).
 
 - **`EntriesMap.astro`** is a plain client script (no framework); maplibre and
   `/map-markers.json` load lazily when the map first shows (docs/adr/0004,
-  docs/findings/0001).
+  docs/findings/0001). The dynamic `import("maplibre-gl")` is what keeps
+  maplibre in its own, non-preloaded chunk — there is no chunk rule
+  (docs/adr/0019, docs/findings/0010).
 - The layer lives in `Base.astro` under `transition:persist` (survives
   navigation — docs/adr/0005, docs/findings/0002). It is fullscreen only on
   `FULLSCREEN_MAP_PATHS` (`/` and `/status`) and hidden server-side elsewhere.

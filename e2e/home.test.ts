@@ -30,6 +30,17 @@ test("the first cell keeps its lead padding — a utility glued to a `${}` templ
   await expect(page.locator("tbody td").first()).toHaveCSS("padding-left", "16px");
 });
 
+test("maplibre loads as its own chunk, fetched by the map island and never head-preloaded (ADR 0004, docs/findings/0001)", async ({
+  page,
+}) => {
+  const chunk = page.waitForRequest((request) =>
+    /\/_astro\/maplibre-gl\.[^/]+\.js$/.test(new URL(request.url()).pathname),
+  );
+  await page.reload();
+  await chunk;
+  await expect(page.locator('head link[rel$="preload"][href*="maplibre"]')).toHaveCount(0);
+});
+
 test("every column is a sort button and the table loads sorted by its first column (No.) descending", async ({
   page,
 }) => {
