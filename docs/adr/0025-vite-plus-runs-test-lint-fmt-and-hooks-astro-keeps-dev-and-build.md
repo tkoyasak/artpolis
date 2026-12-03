@@ -31,7 +31,7 @@ build:
   and pin `vitest` to the versions this `vite-plus` release bundles, so Astro
   and the test runner share one Vite.
 - The pre-commit hook is `.vite-hooks/pre-commit`: `vp staged` (`vp check
-  --fix` on staged files, zizmor on staged workflows), then gitleaks.
+  --fix` on staged files, zizmor on staged workflows), then betterleaks.
   `bun install` installs the dispatcher through the `prepare` script.
 - `dev`, `build`, and `preview` stay `astro` commands.
 

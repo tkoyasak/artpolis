@@ -1,6 +1,6 @@
 # Commands & toolchain
 
-Use **bun**, never npm/npx/bunx. Non-npm tools (`bun`, `node`, `gitleaks`,
+Use **bun**, never npm/npx/bunx. Non-npm tools (`bun`, `node`, `betterleaks`,
 `zizmor`, `pinact`) are pinned in `mise.toml` (docs/adr/0024). `vite-plus`
 (`vp`: Vitest, oxfmt, oxlint, git hooks) and `cf` (the Cloudflare CLI) are
 bun devDependencies; dev/build/preview stay `astro` commands
@@ -33,7 +33,7 @@ bun devDependencies; dev/build/preview stay `astro` commands
 The pre-commit hook (`.vite-hooks/pre-commit`, installed by `bun install`'s
 `prepare` script) runs `vp staged` — `vp check --fix` on staged files, which
 formats (incl. Markdown; sorts imports + Tailwind classes) and lints, plus
-zizmor on staged workflows — then gitleaks. Don't format/lint manually before
+zizmor on staged workflows — then betterleaks. Don't format/lint manually before
 a commit. Format/lint/staged config lives in `vite.config.ts`; Vitest's in
 `vitest.config.ts`.
 

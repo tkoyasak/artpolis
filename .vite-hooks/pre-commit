@@ -1,2 +1,2 @@
 vp staged
-gitleaks git --pre-commit --redact --staged
+betterleaks git --pre-commit --redact --staged

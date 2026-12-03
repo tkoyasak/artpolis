@@ -15,7 +15,7 @@ flake: it installed bun with `oven-sh/setup-bun` at `latest`.
 ## Decision
 
 Remove the flake (`flake.nix`, `flake.lock`, `.envrc`). Tools that are not
-npm packages are pinned in `mise.toml` (bun, node, gitleaks, zizmor, pinact);
+npm packages are pinned in `mise.toml` (bun, node, betterleaks, zizmor, pinact);
 formatter, linter, and test runner come from the `vite-plus` devDependency
 instead (ADR 0025). CI installs bun and node from the same `mise.toml` with
 `jdx/mise-action`, so the local and CI bun versions now match.
@@ -26,6 +26,8 @@ instead (ADR 0025). CI installs bun and node from the same `mise.toml` with
   `mise.toml` change rather than a nixpkgs bump.
 - The pre-commit hooks lose their Nix generator; they move to Vite+'s hook
   dispatcher (ADR 0025).
+- The secret scan switches from gitleaks to betterleaks, which takes the
+  same `git --pre-commit --staged --redact` invocation.
 - nixfmt and nil go with the flake: no Nix file is left to format or edit.
 - `typescript-go` is not carried over; `astro check` was already the only
   type check.
