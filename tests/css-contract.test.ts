@@ -11,6 +11,13 @@ test("global.css theme colors match the marker colors the map script hardcodes â
   expect(css).toContain(`--color-kap92: ${MARKER_COLORS.kap92}`);
 });
 
+test("--font-sans leads with a Japanese family â€” CJK text left to fallback pays a font search per text run, which dominated sort layout (docs/findings/0012)", () => {
+  const stack = css.match(/--font-sans:([^;]+);/)?.[1];
+  expect(stack).toBeDefined();
+  const families = stack!.split(",").map((family) => family.trim().replaceAll('"', ""));
+  expect(families[0]).toMatch(/Hiragino|Noto Sans (JP|CJK)|Yu Gothic|Meiryo/);
+});
+
 test("the .marker-active class the map script toggles exists in global.css", () => {
   expect(css).toContain(".marker-active");
 });
