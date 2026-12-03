@@ -14,7 +14,7 @@ export type EntryRow = {
 };
 
 // Unordered: row order and grouping are owned by the table island
-// (SortableTable's `initialSorting`/`groups`), which sorts the same on the server.
+// (SortableTable's `sortingStore`/`groups`), which sorts the same on the server.
 export async function getEntryRows(): Promise<EntryRow[]> {
   const projects = await getCollection("projects");
   const kap92 = await getCollection("kap92");

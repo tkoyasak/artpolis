@@ -1,4 +1,5 @@
-import { createColumnHelper } from "@tanstack/preact-table";
+import { type SortingState, createColumnHelper } from "@tanstack/preact-table";
+import { atom } from "nanostores";
 
 import type { StatusRow } from "../lib/status.ts";
 import { STATUS_COL_WIDTHS, STATUS_HEADERS, STATUS_MOBILE_COLS } from "../lib/table.ts";
@@ -6,6 +7,8 @@ import { STATUS_HEAD_VT } from "../lib/transitions.ts";
 import SortableTable, { features, rowLink } from "./SortableTable.tsx";
 
 const columnHelper = createColumnHelper<typeof features, StatusRow>();
+
+const $statusSorting = atom<SortingState>([{ id: "id", desc: true }]);
 
 const columns = [
   // Sort on the full visit id (a datetime): same-day visits keep their time
@@ -30,7 +33,7 @@ export default function StatusTable({ rows }: { rows: StatusRow[] }) {
     <SortableTable
       rows={rows}
       columns={columns}
-      initialSorting={[{ id: "id", desc: true }]}
+      sortingStore={$statusSorting}
       colWidths={STATUS_COL_WIDTHS}
       mobileCols={STATUS_MOBILE_COLS}
       headVt={STATUS_HEAD_VT}

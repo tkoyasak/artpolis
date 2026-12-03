@@ -14,7 +14,11 @@ shared hover state (docs/adr/0003).
   natively; its `features` set (sorting plus the registered sort functions) is
   shared with the column helpers (docs/adr/0017).
 - Every column sorts; each table loads sorted by its first column descending —
-  the order the server renders, so nothing shifts on hydration (`initialSorting`).
+  the order the server renders. The sort lives in a per-table module atom
+  (`sortingStore`, seeded with that order), so it survives ClientRouter
+  navigations; `src/lib/table-restore.ts` rearranges a returning page's table
+  to it before the transition starts, so the return morph and hydration both
+  see the sorted DOM (docs/adr/0020, docs/findings/0011).
 - The single-row detail-page tables and the entry pages' visit lists are
   `EntryDetailTable.astro` / `StatusDetailTable.astro` (the per-collection
   column defs), rendering through **`DetailTable.astro`** — the shared host

@@ -31,7 +31,7 @@ export function toStatusRow(id: string, entry: CatalogEntry): StatusRow {
 }
 
 // Unordered: display order is owned by the table island (SortableTable's
-// `initialSorting`), which sorts the same way on the server render.
+// `sortingStore`), which sorts the same way on the server render.
 export async function getStatusRows(): Promise<StatusRow[]> {
   const status = await getCollection("status");
   return Promise.all(
