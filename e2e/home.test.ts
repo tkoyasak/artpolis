@@ -115,3 +115,11 @@ test("a modified click on a row falls through to the browser instead of navigati
   await page.waitForTimeout(300);
   await expect(page).toHaveURL("/");
 });
+
+test("maplibre's web worker boots — its ESM build needs an explicit worker URL, and the DOM markers still render when the map itself is broken, so only the worker shows it", async ({
+  page,
+}) => {
+  const worker = page.waitForEvent("worker");
+  await page.reload();
+  expect(await (await worker).evaluate(() => typeof self.postMessage)).toBe("function");
+});
