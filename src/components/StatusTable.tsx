@@ -1,11 +1,11 @@
-import { createColumnHelper } from "@tanstack/react-table";
+import { createColumnHelper } from "@tanstack/preact-table";
 
 import type { StatusRow } from "../lib/status.ts";
 import { STATUS_COL_WIDTHS, STATUS_HEADERS, STATUS_MOBILE_COLS } from "../lib/table.ts";
 import { STATUS_HEAD_VT } from "../lib/transitions.ts";
-import SortableTable, { rowLink } from "./SortableTable.tsx";
+import SortableTable, { features, rowLink } from "./SortableTable.tsx";
 
-const columnHelper = createColumnHelper<StatusRow>();
+const columnHelper = createColumnHelper<typeof features, StatusRow>();
 
 const columns = [
   // Sort on the full visit id (a datetime): same-day visits keep their time

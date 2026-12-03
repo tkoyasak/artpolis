@@ -1,5 +1,7 @@
 # The table island runs @tanstack/react-table on Preact via compat
 
+Superseded by: docs/adr/0017-the-table-island-runs-native-preact-table.md
+
 Decided 2026-06-12.
 
 ## Context
