@@ -5,6 +5,9 @@ Kumamoto Castle, not the marker-fitting `fitBounds` (with panel-height bottom
 padding) described here. The rest (strip layout, two-tap select, column subset,
 nav bar) stands.
 
+Superseded in part by: docs/adr/0021 — the panel sits on top and the map
+strip below it, not the reverse.
+
 Decided 2026-07-19.
 
 ## Context

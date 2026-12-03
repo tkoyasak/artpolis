@@ -45,8 +45,8 @@ type Props = {
   headVt: string;
   headers: TableHeader[];
   rows: TableViewRow[];
-  // The fullscreen pages' island: below sm it becomes the fixed bottom panel
-  // (the map keeps the top 40svh) with its own scroll and a sticky header.
+  // The fullscreen pages' island: below sm it becomes the fixed top panel
+  // (the map keeps the bottom 40svh) with its own scroll and a sticky header.
   panel?: boolean;
 };
 
@@ -62,7 +62,7 @@ export default function TableView({ colWidths, mobileCols, headVt, headers, rows
       data-table-panel={panel ? "" : undefined}
       className={
         panel
-          ? "max-sm:fixed max-sm:inset-x-0 max-sm:top-[40svh] max-sm:bottom-0 max-sm:overflow-y-auto max-sm:px-2 max-sm:pb-2 sm:relative sm:mx-8 sm:w-fit sm:max-w-[calc(100%-4rem)] sm:overflow-x-auto sm:py-4"
+          ? "max-sm:fixed max-sm:inset-x-0 max-sm:top-12 max-sm:bottom-[40svh] max-sm:overflow-y-auto max-sm:px-2 max-sm:pb-(--sticky-head) sm:relative sm:mx-8 sm:w-fit sm:max-w-[calc(100%-4rem)] sm:overflow-x-auto sm:py-4"
           : "relative mx-2 max-w-[calc(100%-1rem)] overflow-x-auto py-4 sm:mx-8 sm:w-fit sm:max-w-[calc(100%-4rem)]"
       }
     >

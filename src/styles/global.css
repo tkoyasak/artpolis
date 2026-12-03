@@ -15,13 +15,16 @@
 }
 
 /* The panel's sticky header band height: the header cells (TableView's
-   STICKY_HEAD) and the row-fade timeline below both read it. */
+   STICKY_HEAD), the panel's bottom padding, and the row-fade timeline below
+   all read it. */
 :root {
   --sticky-head: 1.75rem;
 }
 
 /* Below sm (Tailwind's 40rem) rows fade out while sliding under the panel's
-   background-less sticky header band — docs/adr/0014. @supports-gated so
+   background-less sticky header band, and fade in across an equal band at its
+   bottom (the panel's bottom padding, so the last row clears it) —
+   docs/adr/0014, docs/adr/0021. @supports-gated so
    engines without scroll-driven animations just overlap instead of hiding
    every row (docs/findings/0009). */
 @media (width < 40rem) {
@@ -30,11 +33,18 @@
       /* var() indirection: lightningcss otherwise merges animation-timeline
          into the animation shorthand, which browsers reject whole
          (docs/findings/0008). */
-      --fade-timeline: view(block var(--sticky-head) 0);
-      animation: fade-under-header linear both;
-      animation-timeline: var(--fade-timeline);
-      animation-range: exit;
+      --fade-timeline: view(block var(--sticky-head) var(--sticky-head));
+      animation:
+        fade-in-over-bottom linear both,
+        fade-under-header linear both;
+      animation-timeline: var(--fade-timeline), var(--fade-timeline);
+      animation-range: entry, exit;
     }
+  }
+}
+@keyframes fade-in-over-bottom {
+  from {
+    opacity: 0;
   }
 }
 @keyframes fade-under-header {
@@ -55,6 +65,27 @@
 }
 .map-marker-visited {
   background-color: var(--marker-color);
+}
+
+/* Lay the bottom-right controls (attribution badge, navigation) in a row. */
+.maplibregl-ctrl-bottom-right {
+  display: flex;
+  align-items: flex-end;
+}
+
+/* Lay the navigation buttons out horizontally. */
+.maplibregl-ctrl-bottom-right .maplibregl-ctrl-group {
+  display: flex;
+}
+.maplibregl-ctrl-bottom-right .maplibregl-ctrl-group button + button {
+  border-top: 0;
+  border-left: 1px solid #ddd;
+}
+.maplibregl-ctrl-bottom-right .maplibregl-ctrl-group button:focus:first-child {
+  border-radius: 4px 0 0 4px;
+}
+.maplibregl-ctrl-bottom-right .maplibregl-ctrl-group button:focus:last-child {
+  border-radius: 0 4px 4px 0;
 }
 
 /* Highlight when the marker or its table row is hovered: surround it with an
