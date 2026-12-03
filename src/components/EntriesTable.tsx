@@ -1,4 +1,5 @@
-import { createColumnHelper } from "@tanstack/preact-table";
+import { type SortingState, createColumnHelper } from "@tanstack/preact-table";
+import { atom } from "nanostores";
 
 import type { EntryRow } from "../lib/entries.ts";
 import { ENTRY_COL_WIDTHS, ENTRY_HEADERS, ENTRY_MOBILE_COLS } from "../lib/table.ts";
@@ -6,6 +7,8 @@ import { ENTRY_HEAD_VT } from "../lib/transitions.ts";
 import SortableTable, { features, rowLink } from "./SortableTable.tsx";
 
 const columnHelper = createColumnHelper<typeof features, EntryRow>();
+
+const $entrySorting = atom<SortingState>([{ id: "number", desc: true }]);
 
 const columns = [
   columnHelper.accessor("number", {
@@ -30,7 +33,7 @@ export default function EntriesTable({ rows }: { rows: EntryRow[] }) {
     <SortableTable
       rows={rows}
       columns={columns}
-      initialSorting={[{ id: "number", desc: true }]}
+      sortingStore={$entrySorting}
       colWidths={ENTRY_COL_WIDTHS}
       mobileCols={ENTRY_MOBILE_COLS}
       headVt={ENTRY_HEAD_VT}

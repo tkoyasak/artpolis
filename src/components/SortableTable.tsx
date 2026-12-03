@@ -10,12 +10,13 @@ import {
   tableFeatures,
   useTable,
 } from "@tanstack/preact-table";
+import type { WritableAtom } from "nanostores";
 import type { JSX } from "preact";
-import { useState } from "preact/hooks";
 
 import type { Category } from "../lib/routes.ts";
 import { isModifiedClick, navigateWithRowMorph } from "../lib/row-morph.ts";
 import { $hovered, isRowHighlighted } from "../lib/stores.ts";
+import { installTableRestore } from "../lib/table-restore.ts";
 import TableView from "./TableView.tsx";
 
 // The sortable table island shared by the home catalog (EntriesTable.tsx) and
@@ -30,6 +31,8 @@ export const features = tableFeatures({
   // What the auto sort resolves string columns to; numbers need no registration.
   sortFns: { alphanumeric: sortFn_alphanumeric, text: sortFn_text },
 });
+
+if (typeof document !== "undefined") installTableRestore();
 
 // What every row carries: `href` keys navigation and morphs, `category` the outline color.
 export type TableRow = {
@@ -60,8 +63,10 @@ type Props<Row extends TableRow, GroupKey extends string> = {
   rows: Row[];
   // Heterogeneous value types, so `any` per tanstack convention.
   columns: ColumnDef<typeof features, Row, any>[];
-  // Load-time sort; the server renders this order, so no shift on hydration.
-  initialSorting: SortingState;
+  // The sort, kept across ClientRouter navigations. Its initial value is the
+  // load-time sort the server renders; a returning page's HTML is rearranged
+  // to the stored sort before hydration (table-restore.ts).
+  sortingStore: WritableAtom<SortingState>;
   colWidths: readonly string[];
   mobileCols: readonly string[];
   headVt: string;
@@ -76,7 +81,7 @@ type Props<Row extends TableRow, GroupKey extends string> = {
 export default function SortableTable<Row extends TableRow, GroupKey extends string = string>({
   rows,
   columns,
-  initialSorting,
+  sortingStore,
   colWidths,
   mobileCols,
   headVt,
@@ -84,16 +89,17 @@ export default function SortableTable<Row extends TableRow, GroupKey extends str
   markerHref,
 }: Props<Row, GroupKey>) {
   const hovered = useStore($hovered);
-  const [sorting, setSorting] = useState<SortingState>(initialSorting);
+  const sorting = useStore(sortingStore);
 
   const table = useTable({
     features,
     data: rows,
     columns,
     state: { sorting },
-    onSortingChange: setSorting,
+    onSortingChange: (updater) =>
+      sortingStore.set(typeof updater === "function" ? updater(sortingStore.get()) : updater),
     // Toggle desc↔asc only: the removed state would fall back to input order
-    // with no indicator, and initialSorting is the sole owner of row order.
+    // with no indicator, and the sort is the sole owner of row order.
     enableSortingRemoval: false,
   });
 

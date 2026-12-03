@@ -85,6 +85,56 @@ test("sorting by Year reorders rows only within each collection group, year-less
   expect(filled).toEqual([...filled].sort((a, b) => Number(b) - Number(a)));
 });
 
+test("a sort survives a detail round-trip, its rows already in place when the return morph snapshots — the island hydrates only after the snapshot, so the incoming HTML is rearranged first", async ({
+  page,
+}) => {
+  const rowHrefs = () =>
+    page
+      .locator("tbody tr")
+      .evaluateAll((rows) => rows.map((row) => (row as HTMLElement).dataset.rowHref ?? ""));
+  // Name toggles ascending first (a string column), then descending.
+  const name = page.getByRole("button", { name: /Name/ });
+  await name.click();
+  await name.click();
+  const nameTh = page.locator("thead th").nth(1);
+  await expect(nameTh).toHaveAttribute("aria-sort", "descending");
+  const sorted = await rowHrefs();
+  // Off the initial order's slot, so a morph into the server's order would miss.
+  const target = sorted[5]!;
+
+  // The window survives ClientRouter navigations, so this outlives the trip.
+  await page.evaluate(() => {
+    const w = window as typeof window & { morphSlot?: number };
+    document.addEventListener("astro:before-swap", (event) => {
+      void event.viewTransition?.ready.then(() => {
+        w.morphSlot = [...document.querySelectorAll<HTMLElement>("tbody tr")].findIndex(
+          (row) => row.style.viewTransitionName !== "",
+        );
+      });
+    });
+  });
+
+  await page.locator(`tbody tr[data-row-href="${target}"]`).click();
+  await expect(page).toHaveURL(target);
+  await page.locator(`tbody tr[data-row-href="${target}"]`).click();
+  await expect(page).toHaveURL("/");
+  await hydrated(page);
+
+  expect(
+    await page.evaluate(() => (window as typeof window & { morphSlot?: number }).morphSlot),
+  ).toBe(5);
+  expect(await rowHrefs()).toEqual(sorted);
+  await expect(nameTh).toHaveAttribute("aria-sort", "descending");
+  await expect(page.locator("thead th").first()).not.toHaveAttribute("aria-sort", /./);
+  // The hydrated island owns the rearranged DOM: the next toggle still works.
+  await name.click();
+  await expect(nameTh).toHaveAttribute("aria-sort", "ascending");
+  expect(await rowHrefs()).toEqual([
+    ...sorted.filter((h) => h.startsWith("/projects/")).reverse(),
+    ...sorted.filter((h) => h.startsWith("/kap92/")).reverse(),
+  ]);
+});
+
 test("one marker per entry; hovering a table row highlights its marker and unhovering clears it — the islands share hover state via $hovered", async ({
   page,
 }) => {
