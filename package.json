@@ -11,7 +11,9 @@
     "e2e": "playwright test",
     "clean": "rm -rf node_modules/.astro node_modules/.vite .astro dist",
     "deploy": "astro build && cf deploy dist",
-    "geocode": "bun run scripts/geocode.ts"
+    "geocode": "bun run scripts/geocode.ts",
+    "bench": "bun run scripts/bench.ts",
+    "trace": "bun run scripts/trace.ts"
   },
   "dependencies": {
     "@astrojs/preact": "6.1.6",
