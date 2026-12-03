@@ -18,7 +18,9 @@ export default defineConfig({
   webServer: {
     // Test the production build: `astro preview` serves dist/ the same way
     // Workers static assets do (modulo not_found_handling).
-    command: "bun run build && bun run preview --port 4331",
+    // --ignore-lock keeps the server in the foreground when an AI agent runs
+    // the suite (astro preview otherwise auto-backgrounds and exits).
+    command: "bun run build && bun run preview --port 4331 --ignore-lock",
     url: "http://localhost:4331",
     reuseExistingServer: !process.env.CI,
     timeout: 120_000,

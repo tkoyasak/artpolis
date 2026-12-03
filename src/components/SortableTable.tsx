@@ -2,11 +2,14 @@ import { useStore } from "@nanostores/preact";
 import {
   type ColumnDef,
   type SortingState,
+  createSortedRowModel,
   flexRender,
-  getCoreRowModel,
-  getSortedRowModel,
-  useReactTable,
-} from "@tanstack/react-table";
+  rowSortingFeature,
+  sortFn_alphanumeric,
+  sortFn_text,
+  tableFeatures,
+  useTable,
+} from "@tanstack/preact-table";
 import type { JSX } from "preact";
 import { useState } from "preact/hooks";
 
@@ -18,6 +21,15 @@ import TableView from "./TableView.tsx";
 // The sortable table island shared by the home catalog (EntriesTable.tsx) and
 // the /status timeline (StatusTable.tsx): tanstack sorting plus the shared row
 // behaviors (docs/agents/islands.md). Markup comes from TableView.
+
+// The table feature set, shared with the column helpers so column defs type-check
+// against the same features the table runs with.
+export const features = tableFeatures({
+  rowSortingFeature,
+  sortedRowModel: createSortedRowModel(),
+  // What the auto sort resolves string columns to; numbers need no registration.
+  sortFns: { alphanumeric: sortFn_alphanumeric, text: sortFn_text },
+});
 
 // What every row carries: `href` keys navigation and morphs, `category` the outline color.
 export type TableRow = {
@@ -47,7 +59,7 @@ export function rowLink(href: string, text: string): JSX.Element {
 type Props<Row extends TableRow, GroupKey extends string> = {
   rows: Row[];
   // Heterogeneous value types, so `any` per tanstack convention.
-  columns: ColumnDef<Row, any>[];
+  columns: ColumnDef<typeof features, Row, any>[];
   // Load-time sort; the server renders this order, so no shift on hydration.
   initialSorting: SortingState;
   colWidths: readonly string[];
@@ -74,7 +86,8 @@ export default function SortableTable<Row extends TableRow, GroupKey extends str
   const hovered = useStore($hovered);
   const [sorting, setSorting] = useState<SortingState>(initialSorting);
 
-  const table = useReactTable({
+  const table = useTable({
+    features,
     data: rows,
     columns,
     state: { sorting },
@@ -82,8 +95,6 @@ export default function SortableTable<Row extends TableRow, GroupKey extends str
     // Toggle desc↔asc only: the removed state would fall back to input order
     // with no indicator, and initialSorting is the sole owner of row order.
     enableSortingRemoval: false,
-    getCoreRowModel: getCoreRowModel(),
-    getSortedRowModel: getSortedRowModel(),
   });
 
   const visibleRows = table.getRowModel().rows;
@@ -134,7 +145,7 @@ export default function SortableTable<Row extends TableRow, GroupKey extends str
             navigateWithRowMorph(row.original.href);
           },
           cells: row
-            .getVisibleCells()
+            .getAllCells()
             .map((cell) => flexRender(cell.column.columnDef.cell, cell.getContext())),
         };
       })}

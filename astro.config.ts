@@ -4,10 +4,9 @@ import { defineConfig } from "astro/config";
 
 // https://astro.build/config
 // Static output (SSG): every page is prerendered at build time.
-// Preact (with compat) powers interactive islands; compat lets React libraries
-// like @tanstack/react-table run on Preact's smaller runtime.
+// Preact powers interactive islands.
 export default defineConfig({
-  integrations: [preact({ compat: true })],
+  integrations: [preact()],
   vite: {
     plugins: [tailwindcss()],
     // Strip the in-source vitest blocks from production bundles.

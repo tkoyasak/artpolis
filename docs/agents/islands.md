@@ -10,8 +10,9 @@ shared hover state (docs/adr/0003).
 - **`EntriesTable.tsx`** (home catalog) and **`StatusTable.tsx`** (`/status`
   visit timeline) are thin column definitions over **`SortableTable.tsx`**,
   which owns the tanstack sorting UI and the row behaviors (hover state,
-  ClientRouter navigation, row-morph hooks). react-table runs on Preact via
-  `@preact/compat` (docs/adr/0002).
+  ClientRouter navigation, row-morph hooks). It runs `@tanstack/preact-table`
+  natively; its `features` set (sorting plus the registered sort functions) is
+  shared with the column helpers (docs/adr/0017).
 - Every column sorts; each table loads sorted by its first column descending —
   the order the server renders, so nothing shifts on hydration (`initialSorting`).
 - The single-row detail-page tables and the entry pages' visit lists are

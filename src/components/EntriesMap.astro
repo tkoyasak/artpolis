@@ -41,7 +41,7 @@ import "maplibre-gl/dist/maplibre-gl.css";
   }
 
   async function initMap(container: HTMLElement): Promise<MapLibreMap> {
-    const [{ default: maplibregl }, entries] = await Promise.all([
+    const [maplibregl, entries] = await Promise.all([
       import("maplibre-gl"),
       fetch(MAP_MARKERS_URL).then((res) => res.json() as Promise<MapEntry[]>),
     ]);

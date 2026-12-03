@@ -1,11 +1,11 @@
-import { createColumnHelper } from "@tanstack/react-table";
+import { createColumnHelper } from "@tanstack/preact-table";
 
 import type { EntryRow } from "../lib/entries.ts";
 import { ENTRY_COL_WIDTHS, ENTRY_HEADERS, ENTRY_MOBILE_COLS } from "../lib/table.ts";
 import { ENTRY_HEAD_VT } from "../lib/transitions.ts";
-import SortableTable, { rowLink } from "./SortableTable.tsx";
+import SortableTable, { features, rowLink } from "./SortableTable.tsx";
 
-const columnHelper = createColumnHelper<EntryRow>();
+const columnHelper = createColumnHelper<typeof features, EntryRow>();
 
 const columns = [
   columnHelper.accessor("number", {

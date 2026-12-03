@@ -14,28 +14,23 @@
     "geocode": "bun run scripts/geocode.ts"
   },
   "dependencies": {
-    "@astrojs/preact": "6.0.1",
-    "@nanostores/preact": "1.1.0",
-    "@preact/compat": "18.3.2",
-    "@tailwindcss/vite": "4.3.3",
-    "@tanstack/react-table": "8.21.3",
-    "astro": "7.1.3",
-    "maplibre-gl": "5.24.0",
-    "nanostores": "1.4.1",
-    "preact": "10.29.7",
-    "tailwindcss": "4.3.3"
+    "@astrojs/preact": "6.1.6",
+    "@nanostores/preact": "1.1.1",
+    "@tailwindcss/vite": "4.3.5",
+    "@tanstack/preact-table": "9.3.1",
+    "astro": "7.4.13",
+    "maplibre-gl": "6.19.0",
+    "nanostores": "1.5.5",
+    "preact": "11.2.0",
+    "tailwindcss": "4.3.5"
   },
   "devDependencies": {
-    "@astrojs/check": "0.9.9",
-    "@playwright/test": "1.62.0",
-    "@types/node": "26.1.1",
-    "@vitest/coverage-v8": "4.1.10",
-    "bun-types": "1.3.14",
-    "vitest": "4.1.10",
-    "wrangler": "4.114.0"
-  },
-  "overrides": {
-    "react": "$@preact/compat",
-    "react-dom": "$@preact/compat"
+    "@astrojs/check": "0.9.12",
+    "@playwright/test": "1.65.1",
+    "@types/node": "26.6.11",
+    "@vitest/coverage-v8": "5.1.2",
+    "bun-types": "1.4.5",
+    "vitest": "5.1.2",
+    "wrangler": "4.168.0"
   }
 }
