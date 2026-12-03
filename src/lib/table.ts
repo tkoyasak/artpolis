@@ -41,7 +41,7 @@ export const STATUS_COL_WIDTHS = ["8rem", "20rem"] as const;
 // keep identical shapes.
 export const ENTRY_MOBILE_COLS = ["max-sm:w-16!", "max-sm:w-auto!", "max-sm:w-14!"] as const;
 
-export const STATUS_MOBILE_COLS = ["max-sm:w-24!", "max-sm:w-auto!"] as const;
+export const STATUS_MOBILE_COLS = ["max-sm:w-28!", "max-sm:w-auto!"] as const;
 
 // Header labels, insertion order = column order = *_COL_WIDTHS order.
 export const ENTRY_HEADERS = {
