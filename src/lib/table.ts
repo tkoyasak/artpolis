@@ -31,22 +31,15 @@ export const tableWidth = (widths: readonly string[]): string =>
 
 // Identical widths on both entry tables so the header/rows don't jitter as
 // they morph. Order matches ENTRY_HEADERS below.
-export const ENTRY_COL_WIDTHS = ["5rem", "20rem", "8rem", "8rem", "8rem", "6rem"] as const;
+export const ENTRY_COL_WIDTHS = ["5rem", "20rem", "6rem"] as const;
 
 // Order matches STATUS_HEADERS below.
 export const STATUS_COL_WIDTHS = ["8rem", "20rem"] as const;
 
-// Below-sm column overrides, aligned with *_COL_WIDTHS: a `max-sm` width class
-// (`!` beats the inline desktop width) or null to hide the column. Applied to
-// list and detail tables alike, so the morph pairs keep identical shapes.
-export const ENTRY_MOBILE_COLS = [
-  "max-sm:w-16!",
-  "max-sm:w-auto!",
-  null,
-  null,
-  null,
-  "max-sm:w-14!",
-] as const;
+// Below-sm column widths, aligned with *_COL_WIDTHS (`!` beats the inline
+// desktop width). Applied to list and detail tables alike, so the morph pairs
+// keep identical shapes.
+export const ENTRY_MOBILE_COLS = ["max-sm:w-16!", "max-sm:w-auto!", "max-sm:w-14!"] as const;
 
 export const STATUS_MOBILE_COLS = ["max-sm:w-24!", "max-sm:w-auto!"] as const;
 
@@ -54,9 +47,6 @@ export const STATUS_MOBILE_COLS = ["max-sm:w-24!", "max-sm:w-auto!"] as const;
 export const ENTRY_HEADERS = {
   number: "No.",
   name: "Name",
-  architects: "Architects",
-  use: "Use",
-  municipality: "Location",
   completedYear: "Year",
 } as const;
 
@@ -69,9 +59,6 @@ export const STATUS_HEADERS = {
 export const entryDetailCells = (row: EntryRow): DetailCell[] => [
   { text: String(row.number) },
   { text: row.name, link: true },
-  { text: row.architects.join(", ") },
-  { text: row.use },
-  { text: row.municipality },
   { text: row.completedYear != null ? String(row.completedYear) : "" },
 ];
 
@@ -105,19 +92,11 @@ if (import.meta.vitest) {
     expect(STATUS_MOBILE_COLS.length).toBe(STATUS_COL_WIDTHS.length);
   });
 
-  test("the name column survives on mobile: it carries the row link and the morph pairing", () => {
-    expect(ENTRY_MOBILE_COLS[1]).not.toBeNull();
-    expect(STATUS_MOBILE_COLS[1]).not.toBeNull();
-  });
-
   const minimalEntryRow: EntryRow = {
     href: "/projects/foo",
     category: "project",
     number: 1,
     name: "Foo",
-    architects: ["Bar"],
-    use: "Museum",
-    municipality: "Kumamoto",
     completedYear: 2000,
   };
 

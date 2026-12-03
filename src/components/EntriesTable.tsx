@@ -15,17 +15,6 @@ const columns = [
     header: ENTRY_HEADERS.name,
     cell: (info) => rowLink(info.row.original.href, info.getValue()),
   }),
-  // Joined string as the accessor so the column sorts as displayed.
-  columnHelper.accessor((row) => row.architects.join(", "), {
-    id: "architects",
-    header: ENTRY_HEADERS.architects,
-  }),
-  columnHelper.accessor("use", {
-    header: ENTRY_HEADERS.use,
-  }),
-  columnHelper.accessor("municipality", {
-    header: ENTRY_HEADERS.municipality,
-  }),
   columnHelper.accessor((row) => row.completedYear ?? undefined, {
     id: "completedYear",
     header: ENTRY_HEADERS.completedYear,

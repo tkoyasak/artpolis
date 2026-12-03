@@ -14,7 +14,7 @@ test.beforeEach(async ({ page }) => {
   await routeMapStyle(page);
 });
 
-test("below sm the home table is a fixed bottom panel keeping only No./Name/Year, with no horizontal scroll", async ({
+test("below sm the home table is a fixed bottom panel with no horizontal scroll", async ({
   page,
 }) => {
   await page.goto("/");
@@ -22,7 +22,6 @@ test("below sm the home table is a fixed bottom panel keeping only No./Name/Year
 
   const panel = page.locator("[data-table-panel]");
   await expect(panel).toHaveCSS("position", "fixed");
-  await expect(page.locator("thead th:visible")).toHaveCount(3);
   expect(await panel.evaluate((el) => el.scrollWidth <= el.clientWidth)).toBe(true);
 });
 
