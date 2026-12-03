@@ -63,8 +63,8 @@ export default function TableView({ colWidths, mobileCols, headVt, headers, rows
       data-table-panel={panel ? "" : undefined}
       className={
         panel
-          ? "max-sm:fixed max-sm:inset-x-0 max-sm:top-16 max-sm:bottom-[40svh] max-sm:overflow-y-auto max-sm:px-2 max-sm:pb-(--sticky-head) sm:relative sm:mx-8 sm:w-fit sm:max-w-[calc(100%-4rem)] sm:overflow-x-auto sm:py-4"
-          : "relative mx-2 max-w-[calc(100%-1rem)] overflow-x-auto py-4 sm:mx-8 sm:w-fit sm:max-w-[calc(100%-4rem)]"
+          ? "max-sm:fixed max-sm:inset-x-0 max-sm:top-15 max-sm:bottom-[40svh] max-sm:overflow-y-auto max-sm:px-2 max-sm:pb-(--sticky-head) sm:relative sm:mx-8 sm:w-fit sm:max-w-[calc(100%-4rem)] sm:overflow-x-auto sm:py-4"
+          : "relative mx-2 max-w-[calc(100%-1rem)] overflow-x-auto py-4 max-sm:pt-3 sm:mx-8 sm:w-fit sm:max-w-[calc(100%-4rem)]"
       }
     >
       <table
