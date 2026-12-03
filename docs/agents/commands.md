@@ -1,7 +1,8 @@
 # Commands & toolchain
 
 Use **bun**, never npm/npx/bunx. Non-npm tools (`bun`, `node`, `betterleaks`,
-`zizmor`, `pinact`) are pinned in `mise.toml` (docs/adr/0024). `vite-plus`
+`zizmor`, `pinact`) come from `mise.toml` — bun/node pinned, the rest
+`latest`, under a 7-day `minimum_release_age` (docs/adr/0024). `vite-plus`
 (`vp`: Vitest, oxfmt, oxlint, git hooks) and `cf` (the Cloudflare CLI) are
 bun devDependencies; dev/build/preview stay `astro` commands
 (docs/adr/0025).

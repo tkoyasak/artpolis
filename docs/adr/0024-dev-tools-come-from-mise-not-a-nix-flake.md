@@ -15,7 +15,9 @@ flake: it installed bun with `oven-sh/setup-bun` at `latest`.
 ## Decision
 
 Remove the flake (`flake.nix`, `flake.lock`, `.envrc`). Tools that are not
-npm packages are pinned in `mise.toml` (bun, node, betterleaks, zizmor, pinact);
+npm packages come from `mise.toml`: bun and node pinned, the hook and
+maintenance tools (betterleaks, zizmor, pinact) at `latest`, with
+`minimum_release_age = "7d"` keeping any release younger than a week out;
 formatter, linter, and test runner come from the `vite-plus` devDependency
 instead (ADR 0025). CI installs bun and node from the same `mise.toml` with
 `jdx/mise-action`, so the local and CI bun versions now match.
