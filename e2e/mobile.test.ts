@@ -31,6 +31,23 @@ test("below sm the home table is a fixed top panel under the nav bar, leaving th
   expect(Math.abs(box.y + box.height - 0.6 * viewport.height)).toBeLessThan(2);
 });
 
+test("below sm the table header sits the same distance under the nav bar on home and on a detail page, so the header morph doesn't jump vertically", async ({
+  page,
+}) => {
+  const headGap = async () => {
+    await hydrated(page);
+    const nav = (await page.locator("[data-nav-bar]").boundingBox())!;
+    const head = (await page.locator("thead").first().boundingBox())!;
+    return head.y - (nav.y + nav.height);
+  };
+
+  await page.goto("/");
+  const home = await headGap();
+  await page.goto(firstProjectHref);
+  const detail = await headGap();
+  expect(Math.abs(home - detail)).toBeLessThan(1);
+});
+
 test("below sm the nav is one fixed bar; the interleaved desktop links are gone, so aria-current is unique among visible links", async ({
   page,
 }) => {
