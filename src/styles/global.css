@@ -5,6 +5,11 @@
 @theme {
   --color-project: #ff5031;
   --color-kap92: #0009f3;
+  /* Japanese families named first (docs/adr/0022). */
+  --font-sans:
+    "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Noto Sans JP", "Noto Sans CJK JP",
+    "Yu Gothic UI", Meiryo, sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol",
+    "Noto Color Emoji";
 }
 
 /* Slow the entry row/header morph (and the root cross-fade) past the browser

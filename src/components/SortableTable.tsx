@@ -15,7 +15,7 @@ import type { JSX } from "preact";
 
 import type { Category } from "../lib/routes.ts";
 import { isModifiedClick, navigateWithRowMorph } from "../lib/row-morph.ts";
-import { $hovered, isRowHighlighted } from "../lib/stores.ts";
+import { $hovered } from "../lib/stores.ts";
 import { installTableRestore } from "../lib/table-restore.ts";
 import TableView from "./TableView.tsx";
 
@@ -88,7 +88,6 @@ export default function SortableTable<Row extends TableRow, GroupKey extends str
   groups,
   markerHref,
 }: Props<Row, GroupKey>) {
-  const hovered = useStore($hovered);
   const sorting = useStore(sortingStore);
 
   const table = useTable({
@@ -140,7 +139,6 @@ export default function SortableTable<Row extends TableRow, GroupKey extends str
           href: row.original.href,
           markerHref: marker,
           category: row.original.category,
-          outlined: isRowHighlighted(hovered, row.original.href, marker),
           flourish: true,
           // Clicks stay on the island; only the row-morph hooks are shared with DetailTable's script.
           onMouseEnter: () => $hovered.set({ marker, row: row.original.href }),
