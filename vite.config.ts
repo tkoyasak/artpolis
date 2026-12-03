@@ -6,6 +6,7 @@ export default defineConfig({
   fmt: {
     sortImports: {},
     sortTailwindcss: {},
+    astro: {},
   },
   lint: {},
   staged: {

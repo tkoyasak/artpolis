@@ -42,9 +42,9 @@ Toolchain gotchas:
 - `vite-plus` pins its own Vite and Vitest: `package.json` `overrides` must
   match the versions the installed `vite-plus` depends on — bump all three
   together.
-- Neither oxfmt nor oxlint parses `.astro`; oxfmt covers everything else here
-  ([language support](https://oxc.rs/docs/guide/usage/formatter/language-support.html)),
-  oxlint only `.ts`/`.tsx`.
+- oxfmt formats everything here, `.astro` included (`fmt.astro`, via
+  prettier-plugin-astro on the `@astrojs/compiler-rs` that `astro` already
+  depends on); oxlint lints only `.ts`/`.tsx`.
 - In `scripts/`, prefer Bun-native APIs over node builtins.
 
 ## Unit tests (`bun run test`)

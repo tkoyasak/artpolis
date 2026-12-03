@@ -1,5 +1,6 @@
 ---
 import { getCollection, render } from "astro:content";
+
 import DetailBody from "../../components/DetailBody.astro";
 import EntryDetailTable from "../../components/EntryDetailTable.astro";
 import StatusDetailTable from "../../components/StatusDetailTable.astro";
@@ -21,10 +22,7 @@ const row = toStatusRow(entry.id, visitedEntry);
 const { Content } = await render(entry);
 ---
 
-<Base
-  title={`Status > ${entry.id}`}
-  mapFocus={entryMapFocus(visitedEntry)}
->
+<Base title={`Status > ${entry.id}`} mapFocus={entryMapFocus(visitedEntry)}>
   <EntryDetailTable slot="entry" rows={[toEntryRow(visitedEntry)]} subject={false} />
   <Fragment slot="status">
     <StatusDetailTable rows={[row]} subject />

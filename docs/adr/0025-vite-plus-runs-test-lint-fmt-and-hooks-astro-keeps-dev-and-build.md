@@ -25,7 +25,8 @@ build:
   `vitest.config.ts` still wraps Astro's `getViteConfig()`.
 - `bun run check` is `vp check && astro check`: format + lint first, then the
   only type check. Type-aware lint and tsrs type checking stay off.
-- `vite.config.ts` holds only the `fmt`, `lint`, and `staged` blocks.
+- `vite.config.ts` holds only the `fmt`, `lint`, and `staged` blocks; `fmt`
+  enables `astro`, so `.astro` files are formatted too.
 - `package.json` `overrides` alias `vite` to `@voidzero-dev/vite-plus-core`
   and pin `vitest` to the versions this `vite-plus` release bundles, so Astro
   and the test runner share one Vite.
@@ -41,4 +42,5 @@ build:
 - Astro builds on `vite-plus-core` instead of upstream `vite`; a `vite-plus`
   upgrade moves the build's Vite too, so it must also bump both overrides to
   the versions in the new release's dependencies.
-- oxfmt still does not parse `.astro`; `vp check` covers the rest of the repo.
+- `fmt.astro` brings `.astro` files under the formatter for the first time
+  (the Nix oxfmt never parsed them); oxlint still skips them.

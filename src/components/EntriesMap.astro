@@ -12,7 +12,14 @@ import "maplibre-gl/dist/maplibre-gl.css";
   import type { Map as MapLibreMap, Marker } from "maplibre-gl";
   // Only the worker's URL; maplibre's ESM build fetches the worker from it.
   import maplibreWorkerUrl from "maplibre-gl/dist/maplibre-gl-worker.mjs?worker&url";
-  import { FULLSCREEN_MAP_PATHS, MAP_LAYER_ID, MAP_MARKERS_URL, MARKER_COLORS, type MapEntry } from "../lib/map.ts";
+
+  import {
+    FULLSCREEN_MAP_PATHS,
+    MAP_LAYER_ID,
+    MAP_MARKERS_URL,
+    MARKER_COLORS,
+    type MapEntry,
+  } from "../lib/map.ts";
   import { normalizePath } from "../lib/routes.ts";
   import { navigateWithRowMorph } from "../lib/row-morph.ts";
   import { $hovered, isMarkerOutlined } from "../lib/stores.ts";
