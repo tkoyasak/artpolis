@@ -91,12 +91,14 @@ docs/findings/0003).
 
 ## Below sm
 
-- The sortable islands render as a fixed bottom panel (`data-table-panel`,
-  `TableView`'s `panel` prop): the map keeps the top 40svh as its interactive
-  strip, the panel scrolls internally under a sticky background-less header —
-  rows fade out as they slide under its band (a scroll-driven animation in
-  `global.css`) — and the fullscreen-map pages have no page scroll
-  (docs/adr/0014). The fade's authoring is pinned by docs/findings/0007,
+- The sortable islands render as a fixed top panel (`data-table-panel`,
+  `TableView`'s `panel` prop) from under the nav bar down to the bottom 40svh,
+  which the map keeps as its interactive strip (docs/adr/0021). The panel
+  scrolls internally under a sticky background-less header — rows fade out as
+  they slide under its band, and likewise across an equal band at the panel's
+  bottom, which its bottom padding reserves (scroll-driven animations in
+  `global.css`) — and
+  the fullscreen-map pages have no page scroll (docs/adr/0014). The fade's authoring is pinned by docs/findings/0007,
   docs/findings/0008, and docs/findings/0009.
 - Column widths switch to `*_MOBILE_COLS` (`src/lib/table.ts`) — in the
   detail tables too, so the morph pair's shapes stay identical. The columns
@@ -106,8 +108,9 @@ docs/findings/0003).
   interleaved desktop links are `display:none` there.
 - The map's initial camera opens centered on Kumamoto Castle at a fixed zoom,
   not fit to every marker (docs/adr/0016) — desktop and below sm alike. Below
-  sm the panel-aware padding frames it into the 40svh strip (measured from the
-  panel when present, derived from the viewport on pages without one); markers
+  sm the panel-aware padding frames it into the bottom 40svh strip (measured
+  from the panel when present, derived from the viewport on pages without
+  one); markers
   outside the frame start off-screen.
 - On `(hover: none)` devices a marker's first tap takes the hover role — sets
   `$hovered`, rings the marker, scrolls the matching `data-row-marker` row

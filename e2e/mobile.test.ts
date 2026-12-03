@@ -3,8 +3,8 @@ import { devices, expect, test } from "@playwright/test";
 import { MAP_LAYER_ID } from "../src/lib/map.ts";
 import { contentIds, firstOf, hydrated, pointableMarkerHref, routeMapStyle } from "./helpers.ts";
 
-// The below-sm layout: a fixed top nav bar, the map strip on top, and the
-// table as a fixed bottom panel with its own scroll (docs/adr/0014). Pixel 7
+// The below-sm layout: a fixed top nav bar, the table as a fixed top panel
+// with its own scroll, and the map strip below it (docs/adr/0021). Pixel 7
 // emulation gives (hover: none), so the markers' two-tap select is live.
 test.use({ ...devices["Pixel 7"] });
 
@@ -14,7 +14,7 @@ test.beforeEach(async ({ page }) => {
   await routeMapStyle(page);
 });
 
-test("below sm the home table is a fixed bottom panel with no horizontal scroll", async ({
+test("below sm the home table is a fixed top panel under the nav bar, leaving the bottom 40svh to the map, with no horizontal scroll (ADR 0021)", async ({
   page,
 }) => {
   await page.goto("/");
@@ -23,6 +23,12 @@ test("below sm the home table is a fixed bottom panel with no horizontal scroll"
   const panel = page.locator("[data-table-panel]");
   await expect(panel).toHaveCSS("position", "fixed");
   expect(await panel.evaluate((el) => el.scrollWidth <= el.clientWidth)).toBe(true);
+
+  const box = (await panel.boundingBox())!;
+  const navBottom = (await page.locator("[data-nav-bar]").boundingBox())!;
+  const viewport = page.viewportSize()!;
+  expect(box.y).toBeGreaterThanOrEqual(navBottom.y + navBottom.height - 1);
+  expect(Math.abs(box.y + box.height - 0.6 * viewport.height)).toBeLessThan(2);
 });
 
 test("below sm the nav is one fixed bar; the interleaved desktop links are gone, so aria-current is unique among visible links", async ({
@@ -126,7 +132,7 @@ test("the below-sm camera opens zoomed in on Kumamoto Castle (ADR 0016) and a de
   });
 });
 
-test("rows fade out as they slide under the background-less sticky header, instead of colliding with its text", async ({
+test("rows fade out as they slide under the background-less sticky header, instead of colliding with its text, and mirror that at the panel's bottom edge, which ends mid-screen over the map — a row is gone before the edge slices it, and the last row still clears the band (ADR 0021)", async ({
   page,
 }) => {
   await page.goto("/");
@@ -142,6 +148,28 @@ test("rows fade out as they slide under the background-less sticky header, inste
   // Rows scrolled past the header band are gone; rows in view stay opaque.
   expect(Math.min(...opacities)).toBeLessThan(0.1);
   expect(Math.max(...opacities)).toBe(1);
+
+  const panel = page.locator("[data-table-panel]");
+  const edgeOpacity = await panel.evaluate((el) => {
+    const bottom = el.getBoundingClientRect().bottom;
+    const row = [...el.querySelectorAll("tbody tr")].find((r) => {
+      const box = r.getBoundingClientRect();
+      return box.top < bottom && box.bottom > bottom;
+    });
+    return row ? Number(getComputedStyle(row).opacity) : null;
+  });
+  expect(edgeOpacity).not.toBeNull();
+  expect(edgeOpacity!).toBeLessThan(0.1);
+
+  await panel.evaluate((el) => {
+    el.scrollTop = el.scrollHeight;
+  });
+  await page.waitForTimeout(100);
+  const lastOpacity = await page
+    .locator("tbody tr")
+    .last()
+    .evaluate((row) => Number(getComputedStyle(row).opacity));
+  expect(lastOpacity).toBe(1);
 });
 
 test("a detail page keeps the cropped map square below sm", async ({ page }) => {

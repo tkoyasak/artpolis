@@ -30,16 +30,15 @@ import "maplibre-gl/dist/maplibre-gl.css";
     return normalizePath(location.pathname);
   }
 
-  // Below sm the fixed table panel covers everything under 40svh; pad the
-  // initial fit so every marker starts inside the visible strip — also on
-  // panel-less pages (a deep-linked detail page), whose camera persists.
+  // Below sm the fixed table panel covers everything above the bottom 40svh;
+  // pad the initial frame into the visible strip — also on panel-less pages
+  // (a deep-linked detail page), whose camera persists.
   function fitPadding(): { top: number; right: number; bottom: number; left: number } {
     if (!matchMedia("(width < 40rem)").matches) return { top: 64, right: 64, bottom: 64, left: 64 };
-    const panelTop =
-      document.querySelector("[data-table-panel]")?.getBoundingClientRect().top ??
-      0.4 * document.documentElement.clientHeight;
-    const navBottom = document.querySelector("[data-nav-bar]")?.getBoundingClientRect().bottom ?? 0;
-    return { top: navBottom + 24, right: 32, bottom: window.innerHeight - panelTop + 16, left: 32 };
+    const panelBottom =
+      document.querySelector("[data-table-panel]")?.getBoundingClientRect().bottom ??
+      0.6 * document.documentElement.clientHeight;
+    return { top: panelBottom + 16, right: 32, bottom: 32, left: 32 };
   }
 
   async function initMap(container: HTMLElement): Promise<MapLibreMap> {
@@ -125,7 +124,7 @@ import "maplibre-gl/dist/maplibre-gl.css";
       markers.set(entry.href, marker);
     }
     // Frame the fixed initial camera panel-aware (below sm the padding reserves
-    // the strip above the table panel). jumpTo is synchronous, so project()
+    // the strip below the table panel). jumpTo is synchronous, so project()
     // (the detail-page clip) is valid as soon as this resolves.
     map.jumpTo({ center: INITIAL_CENTER, zoom: INITIAL_ZOOM, padding: fitPadding() });
 
