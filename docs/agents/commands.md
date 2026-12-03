@@ -1,7 +1,7 @@
 # Commands & toolchain
 
 Use **bun**, never npm/npx/bunx. Tools (`bun`, `oxfmt`, `oxlint`,
-`typescript-go`) come from the Nix flake devShell via direnv; `wrangler` is a
+`typescript-go`) come from the Nix flake devShell via direnv; `cf` (the Cloudflare CLI) is a
 bun devDependency.
 
 - `bun run dev` — dev server
@@ -11,7 +11,8 @@ bun devDependency.
 - `bun run test` — `vitest run` (invariant tests; see below)
 - `bun run e2e` — Playwright (see below)
 - `bun run geocode <address>...` — print the coordinates for a 所在地 and stop; you paste them into the entry (see content-model.md)
-- `bun run deploy` — build + `wrangler deploy --strict`. A push to `main` runs
+- `bun run deploy` — build + `cf deploy dist` (Worker settings in
+  `cloudflare.config.ts`; docs/adr/0018). A push to `main` runs
   this automatically from the CI workflow's `deploy` job once `verify`
   (check/test/e2e) is green; run it by hand only for an out-of-band deploy
   (docs/adr/0015).

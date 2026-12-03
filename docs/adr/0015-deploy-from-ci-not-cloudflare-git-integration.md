@@ -1,5 +1,9 @@
 # Deploy from CI, not Cloudflare's Git integration
 
+Superseded in part by: docs/adr/0018 — the deploy CLI is now `cf`, not
+wrangler. The rest (deploy from the CI job after the full gate, auth via
+GitHub secrets) stands.
+
 Decided 2026-07-20.
 
 ## Context

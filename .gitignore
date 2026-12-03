@@ -12,7 +12,7 @@
 /playwright-report
 
 # cloudflare
-/.wrangler
+/.cloudflare
 .env
 .env.production
 .dev.vars
