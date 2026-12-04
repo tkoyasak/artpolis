@@ -13,3 +13,6 @@ URLs carry no trailing slash: Workers assets serve the directory-built pages at
 the slashless path and redirect the slashed form to it
 (`htmlHandling: "drop-trailing-slash"` in `cloudflare.config.ts` —
 docs/adr/0028, docs/findings/0014).
+
+Hashed build assets (`/_astro/*`) are served `immutable` by `public/_headers`;
+everything else keeps the Workers default `max-age=0, must-revalidate`.
