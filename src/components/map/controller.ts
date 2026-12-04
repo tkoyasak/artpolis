@@ -7,6 +7,7 @@ import type { Map as MapLibreMap, Marker } from "maplibre-gl";
 import maplibreWorkerUrl from "maplibre-gl/dist/maplibre-gl-worker.mjs?worker&url";
 
 import { $hovered, isMarkerOutlined } from "../../lib/hover.ts";
+import { prefetchPage } from "../../lib/prefetch.ts";
 import { normalizePath } from "../../lib/routes.ts";
 import { navigateWithRowMorph } from "../table/row-morph.ts";
 import {
@@ -124,6 +125,8 @@ export function startEntriesMap(container: HTMLElement, layer: HTMLElement): voi
     element.appendChild(dot);
 
     element.addEventListener("mouseenter", () => $hovered.set({ marker: entry.href }));
+    element.addEventListener("pointerenter", () => prefetchPage(entry.href));
+    element.addEventListener("pointerdown", () => prefetchPage(entry.href));
     element.addEventListener("mouseleave", clearHover);
     // Keyboard focus shares the hover highlight, on the marker and its table row.
     element.addEventListener("focus", () => $hovered.set({ marker: entry.href }));

@@ -65,6 +65,16 @@ docs/findings/0003).
   `data-row-marker` (the map's touch-select scrolls to it), and
   `data-row-flourish`.
 
+## Navigation prefetch
+
+`src/lib/prefetch.ts` (installed from `Base.astro`) fetches a page's HTML on
+intent and hands it to the ClientRouter's loader; Astro's own prefetch is off
+(docs/adr/0029, docs/findings/0015). Anchors are covered by its document-level
+`pointerover`/`pointerdown` listener; anything that navigates without an
+anchor calls `prefetchPage(href)` itself — the table rows (`TableView`) and
+the map markers (`controller.ts`). Its `astro:before-preparation` listener is
+captured on `window`, so `restore.ts`'s loader wraps it.
+
 ## Map (`src/components/map/`)
 
 - **`EntriesMap.astro`** hosts the map container and starts

@@ -2,6 +2,7 @@ import type { ComponentChildren } from "preact";
 import { useEffect, useState } from "preact/hooks";
 
 import { $hovered, isRowHighlighted } from "../../lib/hover.ts";
+import { prefetchPage } from "../../lib/prefetch.ts";
 import type { Category } from "../../lib/routes.ts";
 import { installTableRestore } from "./restore.ts";
 import {
@@ -134,6 +135,8 @@ function Row({ row }: { row: TableViewRow }) {
       data-row-marker={row.markerHref}
       data-row-flourish={row.flourish ? "" : undefined}
       style={subject ? { viewTransitionName: rowTransitionName(row.href) } : undefined}
+      onPointerEnter={() => prefetchPage(row.backHref ?? row.href)}
+      onPointerDown={() => prefetchPage(row.backHref ?? row.href)}
       onMouseEnter={
         subject ? undefined : () => $hovered.set({ marker: row.markerHref, row: row.href })
       }

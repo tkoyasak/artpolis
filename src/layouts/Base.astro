@@ -122,3 +122,9 @@ const [navHome, navStatus, navAbout] = navLinks;
     <slot name="about" />
   </body>
 </html>
+
+<script>
+  import { installPagePrefetch } from "../lib/prefetch.ts";
+
+  installPagePrefetch();
+</script>
