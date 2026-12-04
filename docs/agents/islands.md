@@ -82,10 +82,12 @@ docs/findings/0003).
   crops it to a `FOCUS_CLIP_SIZE`px square around the focused marker, shows only
   that marker, and clicking it returns home (docs/adr/0007). Focus coords +
   marker href ride on `<body>` data attributes (`mapFocus` → `base.astro`).
-- `map.ts` holds what is client-safe and pure: the constants shared between
-  the layout, the controller, and CSS (layer id, fullscreen paths, marker
-  colors — pinned against `global.css` by `tests/css-contract.test.ts`), and
-  the unit-tested geometry (`fitPadding`, `focusClipPath`, `focusLngLat`).
+- Two client-safe, pure modules sit beside the controller. `contract.ts` holds
+  what the layout, the `/map-markers.json` endpoint, CSS, and the controller
+  must agree on (markers URL, `MapEntry`, layer id, fullscreen paths, marker
+  colors — pinned against `global.css` by `tests/css-contract.test.ts`).
+  `geometry.ts` holds the unit-tested geometry (`fitPadding`,
+  `focusClipPath`, `focusLngLat`).
 
 ## Linkage (the seam)
 

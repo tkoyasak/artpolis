@@ -9,15 +9,8 @@ import maplibreWorkerUrl from "maplibre-gl/dist/maplibre-gl-worker.mjs?worker&ur
 import { normalizePath } from "../../data/routes.ts";
 import { $hovered, isMarkerOutlined } from "../../hover.ts";
 import { navigateWithRowMorph } from "../table/row-morph.ts";
-import {
-  FULLSCREEN_MAP_PATHS,
-  MAP_MARKERS_URL,
-  MARKER_COLORS,
-  type MapEntry,
-  fitPadding,
-  focusClipPath,
-  focusLngLat,
-} from "./map.ts";
+import { FULLSCREEN_MAP_PATHS, MAP_MARKERS_URL, MARKER_COLORS, type MapEntry } from "./contract.ts";
+import { fitPadding, focusClipPath, focusLngLat } from "./geometry.ts";
 
 type MapLibre = typeof import("maplibre-gl");
 

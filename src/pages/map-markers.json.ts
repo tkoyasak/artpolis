@@ -3,7 +3,7 @@ import type { APIRoute } from "astro";
 import { getCatalogEntries } from "../data/entries.ts";
 import { categoryOf, entryHref } from "../data/routes.ts";
 import { getVisitsByEntry } from "../data/visits.ts";
-import type { MapEntry } from "../features/map/map.ts";
+import type { MapEntry } from "../features/map/contract.ts";
 
 // Prerendered to /map-markers.json: one shared, cacheable asset for the
 // persisted map island, instead of inline JSON duplicated into every page.
