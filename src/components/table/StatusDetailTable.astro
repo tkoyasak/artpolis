@@ -1,10 +1,10 @@
 ---
 import type { StatusRow } from "../../lib/status.ts";
+import DetailTable from "./DetailTable.tsx";
 import { type DetailRow, STATUS_TABLE, statusDetailCells } from "./spec.ts";
-import { DetailTableView } from "./TableView.tsx";
 
 // Static visit-timeline table: /status/<id>'s single row and the entry pages'
-// visit lists (the sortable /status timeline is StatusTable.tsx).
+// visit lists (the sortable /status timeline is StatusListTable.tsx).
 interface Props {
   rows: StatusRow[];
   subject?: boolean;
@@ -21,7 +21,7 @@ const detailRows: DetailRow[] = rows.map((row) => ({
 }));
 ---
 
-<DetailTableView
+<DetailTable
   client:load
   spec={STATUS_TABLE}
   rows={detailRows}

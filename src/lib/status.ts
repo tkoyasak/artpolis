@@ -4,7 +4,7 @@ import type { CatalogEntry } from "./entries.ts";
 import { type Category, categoryOf, entryHref, statusDate, statusHref } from "./routes.ts";
 import { getVisitedEntry } from "./visits.ts";
 
-// Row for the visit timeline (StatusTable); `id` keys both the /status/<id>
+// Row for the visit timeline (StatusListTable); `id` keys both the /status/<id>
 // link and the View Transition morph.
 export type StatusRow = {
   id: string;

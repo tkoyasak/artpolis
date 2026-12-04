@@ -1,5 +1,5 @@
 ---
-import EntriesTable from "../components/table/EntriesTable.tsx";
+import EntryListTable from "../components/table/EntryListTable.tsx";
 import Base from "../layouts/Base.astro";
 import { getEntryRows } from "../lib/entries.ts";
 
@@ -7,5 +7,5 @@ const rows = await getEntryRows();
 ---
 
 <Base>
-  <EntriesTable client:load slot="entry" rows={rows} />
+  <EntryListTable client:load slot="entry" rows={rows} />
 </Base>

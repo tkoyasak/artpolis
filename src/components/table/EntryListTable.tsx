@@ -28,7 +28,7 @@ const columns = [
 
 // The home catalog island. Sorting reorders rows only within each collection
 // group (Projects, then KAP'92 buildings).
-export default function EntriesTable({ rows }: { rows: EntryRow[] }) {
+export default function EntryListTable({ rows }: { rows: EntryRow[] }) {
   return (
     <SortableTable
       rows={rows}

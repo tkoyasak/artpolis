@@ -1,5 +1,5 @@
 ---
-import EntryDetail from "../../components/detail/EntryDetail.astro";
+import EntryPage from "../../components/detail/EntryPage.astro";
 import { entryStaticPaths } from "../../lib/entries.ts";
 
 export async function getStaticPaths() {
@@ -9,4 +9,4 @@ export async function getStaticPaths() {
 const { entry, visits } = Astro.props;
 ---
 
-<EntryDetail entry={entry} visits={visits} />
+<EntryPage entry={entry} visits={visits} />

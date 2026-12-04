@@ -10,13 +10,7 @@ import {
   navigate,
   navigateWithRowMorph,
 } from "./row-morph.ts";
-import {
-  type DetailRow,
-  type TableSpec,
-  outlineClass,
-  rowTransitionName,
-  tableWidth,
-} from "./spec.ts";
+import { type TableSpec, outlineClass, rowTransitionName, tableWidth } from "./spec.ts";
 
 // The single source of the table markup and row behaviors, so a row's two
 // morph snapshots can't drift (docs/adr/0006).
@@ -159,40 +153,5 @@ function Row({ row }: { row: TableViewRow }) {
         </td>
       ))}
     </tr>
-  );
-}
-
-// The detail pages' / visit lists' table island: SortableTable minus sorting
-// (docs/adr/0011). `subject` marks the rows as the page's own subject (a detail
-// page's single row): outlined, named for the morph up front, clicking back to
-// backHref. Off, rows render list-style and click through to their own pages.
-export function DetailTableView({
-  spec,
-  rows,
-  subject = false,
-  backHref,
-}: {
-  spec: TableSpec;
-  rows: DetailRow[];
-  subject?: boolean;
-  backHref: string;
-}) {
-  return (
-    <TableView
-      spec={spec}
-      headers={Object.values(spec.columns).map((column) => ({ node: column.header }))}
-      rows={rows.map((row) => {
-        const target = subject ? backHref : row.href;
-        return {
-          href: row.href,
-          markerHref: row.markerHref ?? row.href,
-          category: row.category,
-          backHref: subject ? backHref : undefined,
-          cells: row.cells.map((cell) =>
-            cell.link ? <RowLink href={target}>{cell.text}</RowLink> : cell.text,
-          ),
-        };
-      })}
-    />
   );
 }

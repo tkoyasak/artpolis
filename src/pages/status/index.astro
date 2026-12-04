@@ -1,5 +1,5 @@
 ---
-import StatusTable from "../../components/table/StatusTable.tsx";
+import StatusListTable from "../../components/table/StatusListTable.tsx";
 import Base from "../../layouts/Base.astro";
 import { getStatusRows } from "../../lib/status.ts";
 
@@ -7,5 +7,5 @@ const rows = await getStatusRows();
 ---
 
 <Base title="Status">
-  <StatusTable client:load slot="status" rows={rows} />
+  <StatusListTable client:load slot="status" rows={rows} />
 </Base>
