@@ -16,3 +16,6 @@ docs/adr/0028, docs/findings/0014).
 
 Astro's ClientRouter prefetch (on by default) does not remove a navigation's
 HTML round trip under the HTML's `max-age=0, must-revalidate` (docs/findings/0015).
+
+Hashed build assets (`/_astro/*`) are served `immutable` by `public/_headers`;
+everything else keeps the Workers default `max-age=0, must-revalidate`.
