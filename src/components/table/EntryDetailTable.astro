@@ -1,7 +1,7 @@
 ---
-import type { EntryRow } from "../lib/entries.ts";
-import { type DetailRow, ENTRY_TABLE, entryDetailCells } from "../lib/table.ts";
-import DetailTable from "./DetailTable.astro";
+import type { EntryRow } from "../../lib/entries.ts";
+import { type DetailRow, ENTRY_TABLE, entryDetailCells } from "./spec.ts";
+import { DetailTableView } from "./TableView.tsx";
 
 // Static counterpart to the home table (EntriesTable.tsx): header + one row.
 interface Props {
@@ -20,4 +20,4 @@ const detailRows: DetailRow[] = rows.map((row) => ({
 }));
 ---
 
-<DetailTable spec={ENTRY_TABLE} rows={detailRows} subject={subject} backHref="/" />
+<DetailTableView client:load spec={ENTRY_TABLE} rows={detailRows} subject={subject} backHref="/" />

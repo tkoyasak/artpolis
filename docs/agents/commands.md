@@ -61,8 +61,10 @@ Placement, in order of preference:
    `import.meta.vitest` away (`define: { "import.meta.vitest": "undefined" }`).
 2. **Colocated `*.test.ts`** for behaviors needing counterfactual fixtures
    (id collisions, dangling references) — these `vi.mock`
-   `astro:content` per file. Under `getViteConfig` the `astro:content`
-   virtual module otherwise resolves for real.
+   `astro:content` per file with the shared in-memory module
+   `tests/astro-content.ts`, and fill its `collections`. Under
+   `getViteConfig` the `astro:content` virtual module otherwise resolves for
+   real.
 3. **`tests/`** for cross-file or route-constrained tests — `src/pages`
    can't hold one; a test file there would become a route.
 

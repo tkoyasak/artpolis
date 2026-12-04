@@ -1,0 +1,15 @@
+---
+// Bundles maplibre's CSS into the page.
+import "maplibre-gl/dist/maplibre-gl.css";
+---
+
+<div id="entries-map" class="h-full w-full"></div>
+
+<script>
+  import { startEntriesMap } from "./controller.ts";
+  import { MAP_LAYER_ID } from "./map.ts";
+
+  const container = document.getElementById("entries-map");
+  const layer = document.getElementById(MAP_LAYER_ID);
+  if (container && layer) startEntriesMap(container, layer);
+</script>

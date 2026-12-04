@@ -1,4 +1,4 @@
-import { normalizePath } from "./routes.ts";
+import { normalizePath } from "../../lib/routes.ts";
 
 // Client-only. A sortable island keeps its sort in a module atom across
 // ClientRouter navigations, but the incoming page is the prerendered HTML in

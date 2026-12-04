@@ -5,7 +5,13 @@ persisted map layer; `getEntryRows()` (`src/lib/entries.ts`) merges both
 collections into the rows. The two islands are independent, linked only by
 shared hover state (docs/adr/0003).
 
-## Tables
+Each feature's components and the client-safe modules only it uses live
+together: `src/components/table/`, `src/components/map/`, and
+`src/components/detail/` (the detail page shell). `src/lib/` holds the domain
+data modules and what several features share — `routes.ts` and the hover
+state, `hover.ts` (docs/adr/0026).
+
+## Tables (`src/components/table/`)
 
 - **`EntriesTable.tsx`** (home catalog) and **`StatusTable.tsx`** (`/status`
   visit timeline) are thin column definitions over **`SortableTable.tsx`**,
@@ -15,22 +21,23 @@ shared hover state (docs/adr/0003).
 - Every column sorts; each table loads sorted by its first column descending —
   the order the server renders. The sort lives in a per-table module atom
   (`sortingStore`, seeded with that order), so it survives ClientRouter
-  navigations; `src/lib/table-restore.ts` rearranges a returning page's table
+  navigations; `restore.ts` rearranges a returning page's table
   to it before the transition starts, so the return morph and hydration both
   see the sorted DOM (docs/adr/0020, docs/findings/0011).
 - The single-row detail-page tables and the entry pages' visit lists are
-  `EntryDetailTable.astro` / `StatusDetailTable.astro` (the per-collection
-  column defs), rendering through **`DetailTable.astro`** — the shared host
-  that wraps the detail island and carries the return-morph script.
+  `EntryDetailTable.astro` / `StatusDetailTable.astro`, each hosting the
+  `DetailTableView` island with its spec.
 - Each table's shape — header label, desktop width, and below-sm width per
   column, plus the header's transition name — is one spec in
-  `src/lib/table.ts` (`ENTRY_TABLE`, `STATUS_TABLE`), shared by the sortable
+  `spec.ts` (`ENTRY_TABLE`, `STATUS_TABLE`), shared by the sortable
   island and its detail counterpart.
 - All tables render through **`TableView.tsx`**, the single source of the
   shared markup, classes, and row behaviors (hover state, ClientRouter
   navigation, row-morph hooks); the name cell is a plain `RowLink` anchor whose
   click the row handles. Both the sortable island (`SortableTable`) and the
   detail island (`DetailTableView`) hydrate `client:load` (docs/adr/0011).
+  `TableView`'s module installs the tables' ClientRouter hooks — the sort
+  restore and the return morph — once (docs/adr/0027).
 
 ## Row morph
 
@@ -39,16 +46,17 @@ ClientRouter's View Transition (docs/adr/0006; the transition's sharp edges are
 docs/findings/0003).
 
 - The header row carries its spec's `headVt`; a row's name is
-  `rowTransitionName(href)` in `src/lib/transitions.ts`. Both modules import
-  no `astro:content`, so the Preact islands can import them.
-- `src/lib/row-morph.ts` is the client-only half: `navigateWithRowMorph(href)`
+  `rowTransitionName(href)`, also in `spec.ts`. It imports no `astro:content`
+  or client-only module, so the islands and Node-side tests can import it.
+- `row-morph.ts` is the client-only half: `navigateWithRowMorph(href)`
   names the row whose `data-row-href` matches, then `navigate()`s. Only the
   clicked row is ever named. It also re-exports the plain `navigate` the subject
   row uses to go back, keeping `astro:transitions/client` out of `TableView`.
 - `DetailTableView` names its header and subject row from first render, as
   inline styles.
-- The return trip is a document-level `astro:before-swap` listener in
-  `DetailTable.astro` (an island can't reach the not-yet-swapped document): it
+- The return trip is a document-level `astro:before-swap` listener,
+  `installReturnMorph()` in `row-morph.ts` (an island can't reach the
+  not-yet-swapped document; docs/adr/0011, docs/adr/0027): it
   names the incoming row for the page being left, adds the `outline` class so
   the snapshot carries it, drops that class off the live row on
   `viewTransition.ready`, and clears the temporary name on `finished`.
@@ -56,9 +64,12 @@ docs/findings/0003).
   `data-row-marker` (the map's touch-select scrolls to it), and
   `data-row-flourish`.
 
-## Map
+## Map (`src/components/map/`)
 
-- **`EntriesMap.astro`** is a plain client script (no framework); maplibre and
+- **`EntriesMap.astro`** hosts the map container and starts
+  `startEntriesMap()` from `controller.ts`, a plain client module (no
+  framework) that owns the map's state, markers, and ClientRouter listeners.
+  maplibre and
   `/map-markers.json` load lazily when the map first shows (docs/adr/0004,
   docs/findings/0001). The dynamic `import("maplibre-gl")` is what keeps
   maplibre in its own, non-preloaded chunk — there is no chunk rule
@@ -70,14 +81,15 @@ docs/findings/0003).
   crops it to a `FOCUS_CLIP_SIZE`px square around the focused marker, shows only
   that marker, and clicking it returns home (docs/adr/0007). Focus coords +
   marker href ride on `<body>` data attributes (`mapFocus` → `Base.astro`).
-- Constants shared between the layout, the map script, and CSS (layer id,
-  fullscreen paths, marker colors) live in `src/lib/map.ts`; the marker colors
-  are pinned against `global.css` by `tests/css-contract.test.ts`.
+- `map.ts` holds what is client-safe and pure: the constants shared between
+  the layout, the controller, and CSS (layer id, fullscreen paths, marker
+  colors — pinned against `global.css` by `tests/css-contract.test.ts`), and
+  the unit-tested geometry (`fitPadding`, `focusClipPath`, `focusLngLat`).
 
 ## Linkage (the seam)
 
 - Islands share hover state via the nanostores atom `$hovered`
-  (`src/lib/stores.ts`): `marker` carries the map marker key (an entry href —
+  (`src/lib/hover.ts`): `marker` carries the map marker key (an entry href —
   for a status row, its _visited entry's_), `row` the hovering row's own href.
 - Rows highlight via `isRowHighlighted`, so hovering one visit of an entry
   doesn't light its sibling visits, while hovering the marker lights them all.
@@ -107,7 +119,7 @@ docs/findings/0003).
   `global.css`) — and
   the fullscreen-map pages have no page scroll (docs/adr/0014). The fade's authoring is pinned by docs/findings/0007,
   docs/findings/0008, and docs/findings/0009.
-- Column widths switch to each spec column's `mobile` class (`src/lib/table.ts`) — in the
+- Column widths switch to each spec column's `mobile` class (`src/components/table/spec.ts`) — in the
   detail tables too, so the morph pair's shapes stay identical. The columns
   themselves are the same as on desktop: entry tables No./Name/Year, status
   Date/Name.
