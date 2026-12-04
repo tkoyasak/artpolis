@@ -13,7 +13,6 @@ import {
 import type { WritableAtom } from "nanostores";
 
 import type { Category } from "../../lib/routes.ts";
-import { installTableRestore } from "./restore.ts";
 import type { TableSpec } from "./spec.ts";
 import TableView from "./TableView.tsx";
 
@@ -29,8 +28,6 @@ export const features = tableFeatures({
   // What the auto sort resolves string columns to; numbers need no registration.
   sortFns: { alphanumeric: sortFn_alphanumeric, text: sortFn_text },
 });
-
-if (typeof document !== "undefined") installTableRestore();
 
 // What every row carries: `href` keys navigation and morphs, `category` the outline color.
 export type TableRow = {

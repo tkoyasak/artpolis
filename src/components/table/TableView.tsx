@@ -3,12 +3,29 @@ import { useEffect, useState } from "preact/hooks";
 
 import { $hovered, isRowHighlighted } from "../../lib/hover.ts";
 import type { Category } from "../../lib/routes.ts";
-import { isModifiedClick, navigate, navigateWithRowMorph } from "./row-morph.ts";
-import { type DetailRow, type TableSpec, outlineClass, tableWidth } from "./spec.ts";
-import { rowTransitionName } from "./transitions.ts";
+import { installTableRestore } from "./restore.ts";
+import {
+  installReturnMorph,
+  isModifiedClick,
+  navigate,
+  navigateWithRowMorph,
+} from "./row-morph.ts";
+import {
+  type DetailRow,
+  type TableSpec,
+  outlineClass,
+  rowTransitionName,
+  tableWidth,
+} from "./spec.ts";
 
 // The single source of the table markup and row behaviors, so a row's two
 // morph snapshots can't drift (docs/adr/0006).
+
+// The tables' ClientRouter hooks; idempotent, and the module is deduped.
+if (typeof document !== "undefined") {
+  installTableRestore();
+  installReturnMorph();
+}
 
 // `outlined` forces the outline on (pinned or hover-linked row); else CSS hover only.
 const rowClass = (category: Category, outlined: boolean): string =>
@@ -146,7 +163,9 @@ function Row({ row }: { row: TableViewRow }) {
 }
 
 // The detail pages' / visit lists' table island: SortableTable minus sorting
-// (docs/adr/0011).
+// (docs/adr/0011). `subject` marks the rows as the page's own subject (a detail
+// page's single row): outlined, named for the morph up front, clicking back to
+// backHref. Off, rows render list-style and click through to their own pages.
 export function DetailTableView({
   spec,
   rows,

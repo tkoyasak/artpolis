@@ -1,7 +1,7 @@
 ---
 import type { StatusRow } from "../../lib/status.ts";
-import DetailTable from "./DetailTable.astro";
 import { type DetailRow, STATUS_TABLE, statusDetailCells } from "./spec.ts";
+import { DetailTableView } from "./TableView.tsx";
 
 // Static visit-timeline table: /status/<id>'s single row and the entry pages'
 // visit lists (the sortable /status timeline is StatusTable.tsx).
@@ -21,4 +21,10 @@ const detailRows: DetailRow[] = rows.map((row) => ({
 }));
 ---
 
-<DetailTable spec={STATUS_TABLE} rows={detailRows} subject={subject} backHref="/status" />
+<DetailTableView
+  client:load
+  spec={STATUS_TABLE}
+  rows={detailRows}
+  subject={subject}
+  backHref="/status"
+/>
