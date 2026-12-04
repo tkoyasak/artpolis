@@ -1,6 +1,6 @@
 import { devices, expect, test } from "@playwright/test";
 
-import { MAP_LAYER_ID } from "../src/lib/map.ts";
+import { MAP_LAYER_ID } from "../src/components/map/map.ts";
 import { contentIds, firstOf, hydrated, pointableMarkerHref, routeMapStyle } from "./helpers.ts";
 
 // The below-sm layout: a fixed top nav bar, the table as a fixed top panel

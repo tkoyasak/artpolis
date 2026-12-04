@@ -1,11 +1,11 @@
 import type { ComponentChildren } from "preact";
 import { useEffect, useState } from "preact/hooks";
 
-import type { Category } from "../lib/routes.ts";
-import { isModifiedClick, navigate, navigateWithRowMorph } from "../lib/row-morph.ts";
-import { $hovered, isRowHighlighted } from "../lib/stores.ts";
-import { type DetailRow, type TableSpec, outlineClass, tableWidth } from "../lib/table.ts";
-import { rowTransitionName } from "../lib/transitions.ts";
+import { $hovered, isRowHighlighted } from "../../lib/hover.ts";
+import type { Category } from "../../lib/routes.ts";
+import { isModifiedClick, navigate, navigateWithRowMorph } from "./row-morph.ts";
+import { type DetailRow, type TableSpec, outlineClass, tableWidth } from "./spec.ts";
+import { rowTransitionName } from "./transitions.ts";
 
 // The single source of the table markup and row behaviors, so a row's two
 // morph snapshots can't drift (docs/adr/0006).

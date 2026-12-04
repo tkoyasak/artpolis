@@ -1,7 +1,7 @@
 import type { APIRoute } from "astro";
 
+import type { MapEntry } from "../components/map/map.ts";
 import { getCatalogEntries } from "../lib/entries.ts";
-import type { MapEntry } from "../lib/map.ts";
 import { categoryOf, entryHref } from "../lib/routes.ts";
 import { getVisitsByEntry } from "../lib/visits.ts";
 

@@ -12,9 +12,9 @@ import {
 } from "@tanstack/preact-table";
 import type { WritableAtom } from "nanostores";
 
-import type { Category } from "../lib/routes.ts";
-import { installTableRestore } from "../lib/table-restore.ts";
-import type { TableSpec } from "../lib/table.ts";
+import type { Category } from "../../lib/routes.ts";
+import { installTableRestore } from "./restore.ts";
+import type { TableSpec } from "./spec.ts";
 import TableView from "./TableView.tsx";
 
 // The sortable table island shared by the home catalog (EntriesTable.tsx) and
@@ -44,7 +44,7 @@ type Props<Row extends TableRow, GroupKey extends string> = {
   columns: ColumnDef<typeof features, Row, any>[];
   // The sort, kept across ClientRouter navigations. Its initial value is the
   // load-time sort the server renders; a returning page's HTML is rearranged
-  // to the stored sort before hydration (table-restore.ts).
+  // to the stored sort before hydration (restore.ts).
   sortingStore: WritableAtom<SortingState>;
   spec: TableSpec;
   // Ordered row groups; sorting reorders only within a group. NoInfer makes

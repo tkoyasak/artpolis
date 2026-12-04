@@ -1,9 +1,9 @@
 ---
 import { getCollection, render } from "astro:content";
 
-import DetailBody from "../../components/DetailBody.astro";
-import EntryDetailTable from "../../components/EntryDetailTable.astro";
-import StatusDetailTable from "../../components/StatusDetailTable.astro";
+import DetailBody from "../../components/detail/DetailBody.astro";
+import EntryDetailTable from "../../components/table/EntryDetailTable.astro";
+import StatusDetailTable from "../../components/table/StatusDetailTable.astro";
 import Base from "../../layouts/Base.astro";
 import { entryMapFocus, toEntryRow } from "../../lib/entries.ts";
 import { toStatusRow } from "../../lib/status.ts";

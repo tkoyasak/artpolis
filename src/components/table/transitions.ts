@@ -1,5 +1,5 @@
 // The row View Transition name shared between list pages and detail pages
-// (header names live in table.ts's specs). No astro:content imports, so safe
+// (header names live in spec.ts). No astro:content imports, so safe
 // to import from the Preact client island.
 
 // Keyed by href (unique site-wide). On a list page apply it only to the row

@@ -1,6 +1,6 @@
-import type { EntryRow } from "./entries.ts";
-import type { Category } from "./routes.ts";
-import type { StatusRow } from "./status.ts";
+import type { EntryRow } from "../../lib/entries.ts";
+import type { Category } from "../../lib/routes.ts";
+import type { StatusRow } from "../../lib/status.ts";
 // (type-only: entries.ts/status.ts import astro:content at runtime, which
 // must never be pulled into this client-safe module)
 

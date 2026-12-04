@@ -1,5 +1,5 @@
 ---
-import type { DetailRow, TableSpec } from "../lib/table.ts";
+import type { DetailRow, TableSpec } from "./spec.ts";
 import { DetailTableView } from "./TableView.tsx";
 
 // Hosts the DetailTableView island; the script below is the one
@@ -20,8 +20,8 @@ const { spec, rows, subject = false, backHref } = Astro.props;
 <DetailTableView client:load spec={spec} rows={rows} subject={subject} backHref={backHref} />
 
 <script>
-  import { normalizePath } from "../lib/routes.ts";
-  import { rowTransitionName } from "../lib/transitions.ts";
+  import { normalizePath } from "../../lib/routes.ts";
+  import { rowTransitionName } from "./transitions.ts";
 
   // The return-morph seam: on swap, name the incoming document's row for the
   // page we leave so it morphs back, then clean up (docs/adr/0006). Runs

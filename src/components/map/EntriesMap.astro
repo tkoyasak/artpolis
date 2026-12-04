@@ -13,16 +13,16 @@ import "maplibre-gl/dist/maplibre-gl.css";
   // Only the worker's URL; maplibre's ESM build fetches the worker from it.
   import maplibreWorkerUrl from "maplibre-gl/dist/maplibre-gl-worker.mjs?worker&url";
 
+  import { $hovered, isMarkerOutlined } from "../../lib/hover.ts";
+  import { normalizePath } from "../../lib/routes.ts";
+  import { navigateWithRowMorph } from "../table/row-morph.ts";
   import {
     FULLSCREEN_MAP_PATHS,
     MAP_LAYER_ID,
     MAP_MARKERS_URL,
     MARKER_COLORS,
     type MapEntry,
-  } from "../lib/map.ts";
-  import { normalizePath } from "../lib/routes.ts";
-  import { navigateWithRowMorph } from "../lib/row-morph.ts";
-  import { $hovered, isMarkerOutlined } from "../lib/stores.ts";
+  } from "./map.ts";
 
   const STYLE_URL = "https://basemaps.cartocdn.com/gl/positron-gl-style/style.json";
   // Side (CSS px) of the square the map is cropped to on detail pages.
