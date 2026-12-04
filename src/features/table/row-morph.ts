@@ -1,6 +1,6 @@
 import { navigate } from "astro:transitions/client";
 
-import { normalizePath } from "../../lib/routes.ts";
+import { normalizePath } from "../../data/routes.ts";
 import { rowTransitionName } from "./spec.ts";
 
 // Re-exported so TableView needn't import astro:transitions/client itself

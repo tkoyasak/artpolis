@@ -1,20 +1,20 @@
 # Islands (tables & map)
 
 `src/pages/index.astro` renders the Preact table island over the layout's
-persisted map layer; `getEntryRows()` (`src/lib/entries.ts`) merges both
+persisted map layer; `getEntryRows()` (`src/data/entries.ts`) merges both
 collections into the rows. The two islands are independent, linked only by
 shared hover state (docs/adr/0003).
 
-Each feature's components and the client-safe modules only it uses live
-together: `src/components/table/`, `src/components/map/`, and
-`src/components/detail/` (the detail page shell). `src/lib/` holds the domain
-data modules and what several features share — `routes.ts` and the hover
-state, `hover.ts` (docs/adr/0026).
+Each island and everything only it uses live together under `src/features/`:
+`table/` and `map/`. The domain layer (`entries`, `status`, `visits`,
+`routes`, `address`) is `src/data/`; the hover state both features share is
+`src/hover.ts`; the detail page shell (`entry-page.astro`, `detail-body.astro`)
+is in `src/layouts/` (docs/adr/0029).
 
-## Tables (`src/components/table/`)
+## Tables (`src/features/table/`)
 
-- **`EntryListTable.tsx`** (home catalog) and **`StatusListTable.tsx`** (`/status`
-  visit timeline) are thin column definitions over **`SortableTable.tsx`**,
+- **`entry-list-table.tsx`** (home catalog) and **`status-list-table.tsx`** (`/status`
+  visit timeline) are thin column definitions over **`sortable-table.tsx`**,
   which owns the tanstack sorting UI. It runs `@tanstack/preact-table`
   natively; its `features` set (sorting plus the registered sort functions) is
   shared with the column helpers (docs/adr/0017).
@@ -25,14 +25,14 @@ state, `hover.ts` (docs/adr/0026).
   to it before the transition starts, so the return morph and hydration both
   see the sorted DOM (docs/adr/0020, docs/findings/0011).
 - The single-row detail-page tables and the entry pages' visit lists are
-  `EntryDetailTable.astro` / `StatusDetailTable.astro`, each hosting the
-  **`DetailTable.tsx`** island (`SortableTable`'s sibling: the same rows,
+  `entry-detail-table.astro` / `status-detail-table.astro`, each hosting the
+  **`detail-table.tsx`** island (`SortableTable`'s sibling: the same rows,
   no sorting) with its spec.
 - Each table's shape — header label, desktop width, and below-sm width per
   column, plus the header's transition name — is one spec in
   `spec.ts` (`ENTRY_TABLE`, `STATUS_TABLE`), shared by the sortable
   island and its detail counterpart.
-- All tables render through **`TableView.tsx`**, the single source of the
+- All tables render through **`table-view.tsx`**, the single source of the
   shared markup, classes, and row behaviors (hover state, ClientRouter
   navigation, row-morph hooks); the name cell is a plain `RowLink` anchor whose
   click the row handles. Both the sortable island (`SortableTable`) and the
@@ -65,9 +65,9 @@ docs/findings/0003).
   `data-row-marker` (the map's touch-select scrolls to it), and
   `data-row-flourish`.
 
-## Map (`src/components/map/`)
+## Map (`src/features/map/`)
 
-- **`EntriesMap.astro`** hosts the map container and starts
+- **`entries-map.astro`** hosts the map container and starts
   `startEntriesMap()` from `controller.ts`, a plain client module (no
   framework) that owns the map's state, markers, and ClientRouter listeners.
   maplibre and
@@ -75,22 +75,24 @@ docs/findings/0003).
   docs/findings/0001). The dynamic `import("maplibre-gl")` is what keeps
   maplibre in its own, non-preloaded chunk — there is no chunk rule
   (docs/adr/0019, docs/findings/0010).
-- The layer lives in `Base.astro` under `transition:persist` (survives
+- The layer lives in `base.astro` under `transition:persist` (survives
   navigation — docs/adr/0005, docs/findings/0002). It is fullscreen only on
   `FULLSCREEN_MAP_PATHS` (`/` and `/status`) and hidden server-side elsewhere.
 - The camera never moves: a detail page keeps the layer put and `clip-path`-
   crops it to a `FOCUS_CLIP_SIZE`px square around the focused marker, shows only
   that marker, and clicking it returns home (docs/adr/0007). Focus coords +
-  marker href ride on `<body>` data attributes (`mapFocus` → `Base.astro`).
-- `map.ts` holds what is client-safe and pure: the constants shared between
-  the layout, the controller, and CSS (layer id, fullscreen paths, marker
-  colors — pinned against `global.css` by `tests/css-contract.test.ts`), and
-  the unit-tested geometry (`fitPadding`, `focusClipPath`, `focusLngLat`).
+  marker href ride on `<body>` data attributes (`mapFocus` → `base.astro`).
+- Two client-safe, pure modules sit beside the controller. `contract.ts` holds
+  what the layout, the `/map-markers.json` endpoint, CSS, and the controller
+  must agree on (markers URL, `MapEntry`, layer id, fullscreen paths, marker
+  colors — pinned against `global.css` by `tests/css-contract.test.ts`).
+  `geometry.ts` holds the unit-tested geometry (`fitPadding`,
+  `focusClipPath`, `focusLngLat`).
 
 ## Linkage (the seam)
 
 - Islands share hover state via the nanostores atom `$hovered`
-  (`src/lib/hover.ts`): `marker` carries the map marker key (an entry href —
+  (`src/hover.ts`): `marker` carries the map marker key (an entry href —
   for a status row, its _visited entry's_), `row` the hovering row's own href.
 - Rows highlight via `isRowHighlighted`, so hovering one visit of an entry
   doesn't light its sibling visits, while hovering the marker lights them all.
@@ -120,11 +122,11 @@ docs/findings/0003).
   `global.css`) — and
   the fullscreen-map pages have no page scroll (docs/adr/0014). The fade's authoring is pinned by docs/findings/0007,
   docs/findings/0008, and docs/findings/0009.
-- Column widths switch to each spec column's `mobile` class (`src/components/table/spec.ts`) — in the
+- Column widths switch to each spec column's `mobile` class (`src/features/table/spec.ts`) — in the
   detail tables too, so the morph pair's shapes stay identical. The columns
   themselves are the same as on desktop: entry tables No./Name/Year, status
   Date/Name.
-- The nav is one fixed horizontal bar on every page (`Base.astro`); the
+- The nav is one fixed horizontal bar on every page (`base.astro`); the
   interleaved desktop links are `display:none` there.
 - The map's initial camera opens centered on Kumamoto Castle at a fixed zoom,
   not fit to every marker (docs/adr/0016) — desktop and below sm alike. Below

@@ -1,6 +1,6 @@
 @import "tailwindcss";
 
-/* Collection colors. Keep in sync with MARKER_COLORS in src/components/map/map.ts
+/* Collection colors. Keep in sync with MARKER_COLORS in src/features/map/contract.ts
    (pinned by tests/css-contract.test.ts). */
 @theme {
   --color-project: #ff5031;

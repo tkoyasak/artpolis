@@ -2,7 +2,7 @@ import { readdirSync } from "node:fs";
 
 import { expect, test } from "vite-plus/test";
 
-import { rowTransitionName } from "../src/components/table/spec.ts";
+import { rowTransitionName } from "../src/features/table/spec.ts";
 
 const idsIn = (dir: string) =>
   readdirSync(new URL(`../src/content/${dir}`, import.meta.url))

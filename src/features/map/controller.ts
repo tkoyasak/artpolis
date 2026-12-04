@@ -6,18 +6,11 @@ import type { Map as MapLibreMap, Marker } from "maplibre-gl";
 // Only the worker's URL; maplibre's ESM build fetches the worker from it.
 import maplibreWorkerUrl from "maplibre-gl/dist/maplibre-gl-worker.mjs?worker&url";
 
-import { $hovered, isMarkerOutlined } from "../../lib/hover.ts";
-import { normalizePath } from "../../lib/routes.ts";
+import { normalizePath } from "../../data/routes.ts";
+import { $hovered, isMarkerOutlined } from "../../hover.ts";
 import { navigateWithRowMorph } from "../table/row-morph.ts";
-import {
-  FULLSCREEN_MAP_PATHS,
-  MAP_MARKERS_URL,
-  MARKER_COLORS,
-  type MapEntry,
-  fitPadding,
-  focusClipPath,
-  focusLngLat,
-} from "./map.ts";
+import { FULLSCREEN_MAP_PATHS, MAP_MARKERS_URL, MARKER_COLORS, type MapEntry } from "./contract.ts";
+import { fitPadding, focusClipPath, focusLngLat } from "./geometry.ts";
 
 type MapLibre = typeof import("maplibre-gl");
 

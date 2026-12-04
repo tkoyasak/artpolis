@@ -22,7 +22,7 @@ body is Markdown, rendered on the detail page through `<Content />`.
   `## 出典` heading), not a frontmatter field.
 - **`lat`/`lng`** are bounded to Kumamoto Prefecture's bounding box; a coordinate
   outside it fails the build.
-- **`municipality`** — derived from `location` (`src/lib/address.ts`), not
+- **`municipality`** — derived from `location` (`src/data/address.ts`), not
   stored. A ward-less 熊本市 address fails the build.
 
 ## Visit records
@@ -62,7 +62,7 @@ Visit records key the same way; their ids are datetimes.
 ## Visit dates
 
 **`status` is the source of truth for visit dates** (docs/adr/0009). Entries don't store their
-own; `getVisitsByEntry()` (`src/lib/visits.ts`) derives them for both
+own; `getVisitsByEntry()` (`src/data/visits.ts`) derives them for both
 collections, keyed by entry href (`/projects/<id>`, `/kap92/<id>`) so ids can't
 collide across collections.
 
