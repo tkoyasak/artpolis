@@ -2,7 +2,7 @@ import { readdirSync, readFileSync } from "node:fs";
 
 import { expect, type Page } from "@playwright/test";
 
-import { type CatalogCollection, entryHref } from "../src/lib/routes.ts";
+import { type CatalogCollection, entryHref } from "../src/data/routes.ts";
 
 // The glob loader keys each entry by its filename, so a collection's ids are
 // its directory's *.md filenames (the _excluded subdir isn't one of them).

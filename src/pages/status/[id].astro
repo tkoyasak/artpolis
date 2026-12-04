@@ -1,13 +1,13 @@
 ---
 import { getCollection, render } from "astro:content";
 
-import DetailBody from "../../components/detail/DetailBody.astro";
-import EntryDetailTable from "../../components/table/EntryDetailTable.astro";
-import StatusDetailTable from "../../components/table/StatusDetailTable.astro";
+import { entryMapFocus, toEntryRow } from "../../data/entries.ts";
+import { toStatusRow } from "../../data/status.ts";
+import { getVisitedEntry } from "../../data/visits.ts";
+import EntryDetailTable from "../../features/table/EntryDetailTable.astro";
+import StatusDetailTable from "../../features/table/StatusDetailTable.astro";
 import Base from "../../layouts/Base.astro";
-import { entryMapFocus, toEntryRow } from "../../lib/entries.ts";
-import { toStatusRow } from "../../lib/status.ts";
-import { getVisitedEntry } from "../../lib/visits.ts";
+import DetailBody from "../../layouts/DetailBody.astro";
 
 // One visit record. The entry slot shows the *visited* entry's row
 // (list-style, linking to its page) rather than the page's own subject.

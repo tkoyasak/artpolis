@@ -2,7 +2,7 @@ import { readFileSync } from "node:fs";
 
 import { expect, test } from "vite-plus/test";
 
-import { MARKER_COLORS } from "../src/components/map/map.ts";
+import { MARKER_COLORS } from "../src/features/map/map.ts";
 
 const css = readFileSync(new URL("../src/styles/global.css", import.meta.url), "utf8");
 

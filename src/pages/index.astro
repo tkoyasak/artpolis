@@ -1,7 +1,7 @@
 ---
-import EntryListTable from "../components/table/EntryListTable.tsx";
+import { getEntryRows } from "../data/entries.ts";
+import EntryListTable from "../features/table/EntryListTable.tsx";
 import Base from "../layouts/Base.astro";
-import { getEntryRows } from "../lib/entries.ts";
 
 const rows = await getEntryRows();
 ---

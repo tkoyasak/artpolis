@@ -1,6 +1,6 @@
 import { expect, test } from "@playwright/test";
 
-import { MAP_LAYER_ID } from "../src/components/map/map.ts";
+import { MAP_LAYER_ID } from "../src/features/map/map.ts";
 import { contentIds, firstOf, hydrated, routeMapStyle } from "./helpers.ts";
 
 const entryCount = contentIds("projects").length + contentIds("kap92").length;

@@ -1,7 +1,7 @@
 import { type SortingState, createColumnHelper } from "@tanstack/preact-table";
 import { atom } from "nanostores";
 
-import type { EntryRow } from "../../lib/entries.ts";
+import type { EntryRow } from "../../data/entries.ts";
 import SortableTable, { features } from "./SortableTable.tsx";
 import { ENTRY_TABLE } from "./spec.ts";
 import { RowLink } from "./TableView.tsx";

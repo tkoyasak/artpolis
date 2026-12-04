@@ -1,8 +1,8 @@
 import type { ComponentChildren } from "preact";
 import { useEffect, useState } from "preact/hooks";
 
-import { $hovered, isRowHighlighted } from "../../lib/hover.ts";
-import type { Category } from "../../lib/routes.ts";
+import type { Category } from "../../data/routes.ts";
+import { $hovered, isRowHighlighted } from "../../hover.ts";
 import { installTableRestore } from "./restore.ts";
 import {
   installReturnMorph,

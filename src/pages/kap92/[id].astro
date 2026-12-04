@@ -1,6 +1,6 @@
 ---
-import EntryPage from "../../components/detail/EntryPage.astro";
-import { entryStaticPaths } from "../../lib/entries.ts";
+import { entryStaticPaths } from "../../data/entries.ts";
+import EntryPage from "../../layouts/EntryPage.astro";
 
 export async function getStaticPaths() {
   return entryStaticPaths("kap92");

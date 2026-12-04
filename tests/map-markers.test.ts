@@ -1,7 +1,7 @@
 import type { APIContext } from "astro";
 import { beforeEach, expect, test, vi } from "vite-plus/test";
 
-import type { MapEntry } from "../src/components/map/map.ts";
+import type { MapEntry } from "../src/features/map/map.ts";
 // Not colocated: a test file in src/pages would itself become a route.
 import { GET } from "../src/pages/map-markers.json.ts";
 import { catalogEntry, collections, resetCollections, visit } from "./astro-content.ts";

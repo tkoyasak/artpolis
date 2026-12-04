@@ -1,3 +1,5 @@
+Superseded by: docs/adr/0029-src-is-laid-out-by-layer-with-features-on-top.md
+
 # Components and their client modules are colocated by feature
 
 Decided 2026-12-04.

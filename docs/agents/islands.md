@@ -1,17 +1,17 @@
 # Islands (tables & map)
 
 `src/pages/index.astro` renders the Preact table island over the layout's
-persisted map layer; `getEntryRows()` (`src/lib/entries.ts`) merges both
+persisted map layer; `getEntryRows()` (`src/data/entries.ts`) merges both
 collections into the rows. The two islands are independent, linked only by
 shared hover state (docs/adr/0003).
 
-Each feature's components and the client-safe modules only it uses live
-together: `src/components/table/`, `src/components/map/`, and
-`src/components/detail/` (the detail page shell). `src/lib/` holds the domain
-data modules and what several features share — `routes.ts` and the hover
-state, `hover.ts` (docs/adr/0026).
+Each island and everything only it uses live together under `src/features/`:
+`table/` and `map/`. The domain layer (`entries`, `status`, `visits`,
+`routes`, `address`) is `src/data/`; the hover state both features share is
+`src/hover.ts`; the detail page shell (`EntryPage.astro`, `DetailBody.astro`)
+is in `src/layouts/` (docs/adr/0029).
 
-## Tables (`src/components/table/`)
+## Tables (`src/features/table/`)
 
 - **`EntryListTable.tsx`** (home catalog) and **`StatusListTable.tsx`** (`/status`
   visit timeline) are thin column definitions over **`SortableTable.tsx`**,
@@ -65,7 +65,7 @@ docs/findings/0003).
   `data-row-marker` (the map's touch-select scrolls to it), and
   `data-row-flourish`.
 
-## Map (`src/components/map/`)
+## Map (`src/features/map/`)
 
 - **`EntriesMap.astro`** hosts the map container and starts
   `startEntriesMap()` from `controller.ts`, a plain client module (no
@@ -90,7 +90,7 @@ docs/findings/0003).
 ## Linkage (the seam)
 
 - Islands share hover state via the nanostores atom `$hovered`
-  (`src/lib/hover.ts`): `marker` carries the map marker key (an entry href —
+  (`src/hover.ts`): `marker` carries the map marker key (an entry href —
   for a status row, its _visited entry's_), `row` the hovering row's own href.
 - Rows highlight via `isRowHighlighted`, so hovering one visit of an entry
   doesn't light its sibling visits, while hovering the marker lights them all.
@@ -120,7 +120,7 @@ docs/findings/0003).
   `global.css`) — and
   the fullscreen-map pages have no page scroll (docs/adr/0014). The fade's authoring is pinned by docs/findings/0007,
   docs/findings/0008, and docs/findings/0009.
-- Column widths switch to each spec column's `mobile` class (`src/components/table/spec.ts`) — in the
+- Column widths switch to each spec column's `mobile` class (`src/features/table/spec.ts`) — in the
   detail tables too, so the morph pair's shapes stay identical. The columns
   themselves are the same as on desktop: entry tables No./Name/Year, status
   Date/Name.

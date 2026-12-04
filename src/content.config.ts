@@ -2,7 +2,7 @@ import { glob } from "astro/loaders";
 import { z } from "astro/zod";
 import { defineCollection, reference } from "astro:content";
 
-import { municipalityOf } from "./lib/address.ts";
+import { municipalityOf } from "./data/address.ts";
 
 // Kumamoto Prefecture's bounding box, with a small margin.
 const LAT = { min: 32.0, max: 33.3 };
