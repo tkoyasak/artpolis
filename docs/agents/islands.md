@@ -13,7 +13,7 @@ state, `hover.ts` (docs/adr/0026).
 
 ## Tables (`src/components/table/`)
 
-- **`EntriesTable.tsx`** (home catalog) and **`StatusTable.tsx`** (`/status`
+- **`EntryListTable.tsx`** (home catalog) and **`StatusListTable.tsx`** (`/status`
   visit timeline) are thin column definitions over **`SortableTable.tsx`**,
   which owns the tanstack sorting UI. It runs `@tanstack/preact-table`
   natively; its `features` set (sorting plus the registered sort functions) is
@@ -26,7 +26,8 @@ state, `hover.ts` (docs/adr/0026).
   see the sorted DOM (docs/adr/0020, docs/findings/0011).
 - The single-row detail-page tables and the entry pages' visit lists are
   `EntryDetailTable.astro` / `StatusDetailTable.astro`, each hosting the
-  `DetailTableView` island with its spec.
+  **`DetailTable.tsx`** island (`SortableTable`'s sibling: the same rows,
+  no sorting) with its spec.
 - Each table's shape — header label, desktop width, and below-sm width per
   column, plus the header's transition name — is one spec in
   `spec.ts` (`ENTRY_TABLE`, `STATUS_TABLE`), shared by the sortable
@@ -35,7 +36,7 @@ state, `hover.ts` (docs/adr/0026).
   shared markup, classes, and row behaviors (hover state, ClientRouter
   navigation, row-morph hooks); the name cell is a plain `RowLink` anchor whose
   click the row handles. Both the sortable island (`SortableTable`) and the
-  detail island (`DetailTableView`) hydrate `client:load` (docs/adr/0011).
+  detail island (`DetailTable`) hydrate `client:load` (docs/adr/0011).
   `TableView`'s module installs the tables' ClientRouter hooks — the sort
   restore and the return morph — once (docs/adr/0027).
 
@@ -52,7 +53,7 @@ docs/findings/0003).
   names the row whose `data-row-href` matches, then `navigate()`s. Only the
   clicked row is ever named. It also re-exports the plain `navigate` the subject
   row uses to go back, keeping `astro:transitions/client` out of `TableView`.
-- `DetailTableView` names its header and subject row from first render, as
+- `DetailTable` names its header and subject row from first render, as
   inline styles.
 - The return trip is a document-level `astro:before-swap` listener,
   `installReturnMorph()` in `row-morph.ts` (an island can't reach the

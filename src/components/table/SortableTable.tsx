@@ -16,8 +16,8 @@ import type { Category } from "../../lib/routes.ts";
 import type { TableSpec } from "./spec.ts";
 import TableView from "./TableView.tsx";
 
-// The sortable table island shared by the home catalog (EntriesTable.tsx) and
-// the /status timeline (StatusTable.tsx): tanstack sorting over TableView, which
+// The sortable table island shared by the home catalog (EntryListTable.tsx) and
+// the /status timeline (StatusListTable.tsx): tanstack sorting over TableView, which
 // owns the markup and row behaviors (docs/agents/islands.md).
 
 // The table feature set, shared with the column helpers so column defs type-check

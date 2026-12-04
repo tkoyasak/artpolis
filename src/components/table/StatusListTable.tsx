@@ -28,7 +28,7 @@ const columns = [
 // The sortable visit timeline on /status. The single-row table on
 // /status/<id> and the entry pages' visit lists stay static
 // (StatusDetailTable.astro).
-export default function StatusTable({ rows }: { rows: StatusRow[] }) {
+export default function StatusListTable({ rows }: { rows: StatusRow[] }) {
   return (
     <SortableTable
       rows={rows}

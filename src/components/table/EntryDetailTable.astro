@@ -1,9 +1,9 @@
 ---
 import type { EntryRow } from "../../lib/entries.ts";
+import DetailTable from "./DetailTable.tsx";
 import { type DetailRow, ENTRY_TABLE, entryDetailCells } from "./spec.ts";
-import { DetailTableView } from "./TableView.tsx";
 
-// Static counterpart to the home table (EntriesTable.tsx): header + one row.
+// Static counterpart to the home table (EntryListTable.tsx): header + one row.
 interface Props {
   rows: EntryRow[];
   // False on /status/<id>, where the row is the *visited* entry, not the page's
@@ -20,4 +20,4 @@ const detailRows: DetailRow[] = rows.map((row) => ({
 }));
 ---
 
-<DetailTableView client:load spec={ENTRY_TABLE} rows={detailRows} subject={subject} backHref="/" />
+<DetailTable client:load spec={ENTRY_TABLE} rows={detailRows} subject={subject} backHref="/" />
