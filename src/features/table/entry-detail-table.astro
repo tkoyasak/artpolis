@@ -1,9 +1,9 @@
 ---
 import type { EntryRow } from "../../data/entries.ts";
-import DetailTable from "./DetailTable.tsx";
+import DetailTable from "./detail-table.tsx";
 import { type DetailRow, ENTRY_TABLE, entryDetailCells } from "./spec.ts";
 
-// Static counterpart to the home table (EntryListTable.tsx): header + one row.
+// Static counterpart to the home table (entry-list-table.tsx): header + one row.
 interface Props {
   rows: EntryRow[];
   // False on /status/<id>, where the row is the *visited* entry, not the page's

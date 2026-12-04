@@ -14,10 +14,10 @@ import type { WritableAtom } from "nanostores";
 
 import type { Category } from "../../data/routes.ts";
 import type { TableSpec } from "./spec.ts";
-import TableView from "./TableView.tsx";
+import TableView from "./table-view.tsx";
 
-// The sortable table island shared by the home catalog (EntryListTable.tsx) and
-// the /status timeline (StatusListTable.tsx): tanstack sorting over TableView, which
+// The sortable table island shared by the home catalog (entry-list-table.tsx) and
+// the /status timeline (status-list-table.tsx): tanstack sorting over TableView, which
 // owns the markup and row behaviors (docs/agents/islands.md).
 
 // The table feature set, shared with the column helpers so column defs type-check

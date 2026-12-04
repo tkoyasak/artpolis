@@ -2,9 +2,9 @@ import { type SortingState, createColumnHelper } from "@tanstack/preact-table";
 import { atom } from "nanostores";
 
 import type { StatusRow } from "../../data/status.ts";
-import SortableTable, { features } from "./SortableTable.tsx";
+import SortableTable, { features } from "./sortable-table.tsx";
 import { STATUS_TABLE } from "./spec.ts";
-import { RowLink } from "./TableView.tsx";
+import { RowLink } from "./table-view.tsx";
 
 const columnHelper = createColumnHelper<typeof features, StatusRow>();
 
@@ -27,7 +27,7 @@ const columns = [
 
 // The sortable visit timeline on /status. The single-row table on
 // /status/<id> and the entry pages' visit lists stay static
-// (StatusDetailTable.astro).
+// (status-detail-table.astro).
 export default function StatusListTable({ rows }: { rows: StatusRow[] }) {
   return (
     <SortableTable

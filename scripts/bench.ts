@@ -49,11 +49,13 @@ function grouper(router: string[]): (url: string) => string {
     if (router.includes(path)) return "astro-router";
     if (/\/(preact|hooks|signals\.module|client)\.[\w-]+\.js$/.test(path)) return "preact";
     if (
-      /\/(SortableTable|EntryListTable|StatusListTable|TableView|row-morph)\.[\w-]+\.js$/.test(path)
+      /\/(sortable-table|entry-list-table|status-list-table|table-view|row-morph)\.[\w-]+\.js$/.test(
+        path,
+      )
     )
       return "table";
     if (path.includes("maplibre")) return "maplibre";
-    if (path.includes("EntriesMap")) return "map-script";
+    if (path.includes("entries-map")) return "map-script";
     return "other-js";
   };
 }
