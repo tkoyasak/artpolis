@@ -8,3 +8,8 @@ Every page is prerendered (static Astro on Cloudflare Workers assets — docs/ad
 - `/about` — about page
 - `/404` — Workers assets serve it for unknown paths (`not_found_handling`)
 - `/map-markers.json` — prerendered endpoint of the map marker data
+
+URLs carry no trailing slash: Workers assets serve the directory-built pages at
+the slashless path and redirect the slashed form to it
+(`htmlHandling: "drop-trailing-slash"` in `cloudflare.config.ts` —
+docs/adr/0028, docs/findings/0014).
