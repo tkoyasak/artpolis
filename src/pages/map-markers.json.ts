@@ -1,20 +1,18 @@
 import type { APIRoute } from "astro";
-import { getCollection } from "astro:content";
 
+import { getCatalogEntries } from "../lib/entries.ts";
 import type { MapEntry } from "../lib/map.ts";
 import { categoryOf, entryHref } from "../lib/routes.ts";
 import { getVisitsByEntry } from "../lib/visits.ts";
 
 // Prerendered to /map-markers.json: one shared, cacheable asset for the
 // persisted map island, instead of inline JSON duplicated into every page.
-// The array is in marker stacking order — the map script registers markers in
-// array order and later ones paint on top, so projects sit above KAP'92.
+// The array is in marker stacking order (getCatalogEntries): the map script
+// registers markers in array order and later ones paint on top.
 export const GET: APIRoute = async () => {
-  const projects = await getCollection("projects");
-  const kap92 = await getCollection("kap92");
-  const visits = await getVisitsByEntry();
+  const [entries, visits] = await Promise.all([getCatalogEntries(), getVisitsByEntry()]);
 
-  const markers: MapEntry[] = [...kap92, ...projects].map((entry) => {
+  const markers: MapEntry[] = entries.map((entry) => {
     const href = entryHref(entry);
     return {
       href,
