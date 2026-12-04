@@ -17,8 +17,7 @@ Every filename under `src/`, `scripts/`, `tests/`, and `e2e/` is kebab-case,
 components included: `entry-list-table.tsx`, `base.astro`. The imported
 binding stays PascalCase (`import EntryListTable from
 "./entry-list-table.tsx"`), as JSX requires. Astro's route params (`[id]`)
-and the hand-named content entries (checked by their own tests) are outside
-the rule. `tests/file-names.test.ts` pins it.
+and the hand-named content entries are outside the rule.
 
 ## Consequences
 
