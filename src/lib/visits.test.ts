@@ -1,45 +1,29 @@
 import { beforeEach, expect, test, vi } from "vite-plus/test";
 
+import { collections, resetCollections, visit } from "../../tests/astro-content.ts";
 import { getVisitsByEntry } from "./visits.ts";
 
-type Ref = { collection: "projects" | "kap92"; id: string };
-type StatusFixture = { id: string; data: { entry: Ref } };
+vi.mock("astro:content", () => import("../../tests/astro-content.ts"));
 
-const fixtures = vi.hoisted(() => ({
-  status: [] as { id: string; data: { entry: { collection: string; id: string } } }[],
-}));
-
-vi.mock("astro:content", () => ({
-  getCollection: async () => fixtures.status,
-  getEntry: async () => undefined,
-}));
-
-const project = (id: string): Ref => ({ collection: "projects", id });
-const kap92 = (id: string): Ref => ({ collection: "kap92", id });
-const visits = (records: StatusFixture[]) => {
-  fixtures.status = records as typeof fixtures.status;
-};
-
-beforeEach(() => {
-  fixtures.status = [];
-});
+beforeEach(resetCollections);
 
 test("visits are keyed by entry href, so the same id in projects and kap92 cannot collide", async () => {
-  visits([
-    { id: "2026-01-10-0900", data: { entry: project("foo") } },
-    { id: "2026-02-20-1400", data: { entry: kap92("foo") } },
-  ]);
+  collections.status = [
+    visit("2026-01-10-0900", { collection: "projects", id: "foo" }),
+    visit("2026-02-20-1400", { collection: "kap92", id: "foo" }),
+  ];
   const byEntry = await getVisitsByEntry();
   expect(byEntry.get("/projects/foo")).toEqual(["2026-01-10-0900"]);
   expect(byEntry.get("/kap92/foo")).toEqual(["2026-02-20-1400"]);
 });
 
 test("an entry's visit ids come newest first, whatever order the records load in", async () => {
-  visits([
-    { id: "2026-01-10-0900", data: { entry: project("foo") } },
-    { id: "2026-03-05-1100", data: { entry: project("foo") } },
-    { id: "2026-02-20-1400", data: { entry: project("foo") } },
-  ]);
+  const foo = { collection: "projects", id: "foo" } as const;
+  collections.status = [
+    visit("2026-01-10-0900", foo),
+    visit("2026-03-05-1100", foo),
+    visit("2026-02-20-1400", foo),
+  ];
   const byEntry = await getVisitsByEntry();
   expect(byEntry.get("/projects/foo")).toEqual([
     "2026-03-05-1100",
