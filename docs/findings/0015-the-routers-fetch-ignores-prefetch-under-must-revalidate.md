@@ -9,14 +9,6 @@ static server that mimics production — HTML sent with Workers assets'
 `Cache-Control: public, max-age=0, must-revalidate` and an ETag, delayed by
 300ms — from pointer press to `viewTransition.ready`, Playwright:
 
-Production HTML differs in one way: it carries no ETag. Cloudflare's
-JavaScript Detections, part of the zone's Bot Fight Mode (on the Free plan it
-cannot be disabled on its own), injects a
-`/cdn-cgi/challenge-platform/scripts/jsd/` script into every HTML response and
-strips the ETag from it; non-HTML assets keep theirs. Without a validator, a
-prefetched copy is refetched in full rather than revalidated — the same
-round trip.
-
 | Setup                                                                            | Chrome, hover → click | Chrome, touch (100ms press) | WebKit, hover → click |
 | -------------------------------------------------------------------------------- | --------------------- | --------------------------- | --------------------- |
 | Astro prefetch (as shipped)                                                      | ~430ms                | ~470ms                      | —                     |
@@ -25,6 +17,14 @@ round trip.
 | in-memory HTML handed to the router's `loader` (prototype, PR #103, not adopted) | ~125ms                | ~370ms (~150ms on revisit)  | ~140ms                |
 
 (Times include the press itself: 80ms for the mouse, 100ms for touch.)
+
+Production HTML differs in one way: it carries no ETag. Cloudflare's
+JavaScript Detections, part of the zone's Bot Fight Mode (on the Free plan it
+cannot be disabled on its own), injects a
+`/cdn-cgi/challenge-platform/scripts/jsd/` script into every HTML response and
+strips the ETag from it; non-HTML assets keep theirs. Without a validator, a
+prefetched copy is refetched in full rather than revalidated — the same
+round trip.
 
 - Chrome's `<link rel=prefetch>` did fetch the page, but the router's own
   `fetch()` still sent a conditional request and waited the full round trip:
