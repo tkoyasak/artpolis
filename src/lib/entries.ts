@@ -1,8 +1,16 @@
-import { getCollection } from "astro:content";
+import { type CollectionEntry, getCollection } from "astro:content";
 
-import type { CatalogEntry } from "./catalog.ts";
 import { type CatalogCollection, type Category, categoryOf, entryHref } from "./routes.ts";
 import { getVisitsByEntry } from "./visits.ts";
+
+export type CatalogEntry = CollectionEntry<"projects"> | CollectionEntry<"kap92">;
+
+// Both collections, KAP'92 buildings first: the map's marker stacking order
+// (later markers paint on top). Every other caller is order-agnostic.
+export async function getCatalogEntries(): Promise<CatalogEntry[]> {
+  const [projects, kap92] = await Promise.all([getCollection("projects"), getCollection("kap92")]);
+  return [...kap92, ...projects];
+}
 
 // One row per catalog entry; `href` links the table row to its map marker.
 export type EntryRow = {
@@ -16,9 +24,7 @@ export type EntryRow = {
 // Unordered: row order and grouping are owned by the table island
 // (SortableTable's `sortingStore`/`groups`), which sorts the same on the server.
 export async function getEntryRows(): Promise<EntryRow[]> {
-  const projects = await getCollection("projects");
-  const kap92 = await getCollection("kap92");
-  return [...projects, ...kap92].map((entry) => toEntryRow(entry));
+  return (await getCatalogEntries()).map((entry) => toEntryRow(entry));
 }
 
 export async function entryStaticPaths(collection: CatalogCollection) {

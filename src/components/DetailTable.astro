@@ -1,15 +1,12 @@
 ---
-import type { DetailRow } from "../lib/table.ts";
+import type { DetailRow, TableSpec } from "../lib/table.ts";
 import { DetailTableView } from "./TableView.tsx";
 
 // Hosts the DetailTableView island; the script below is the one
 // ClientRouter-lifecycle concern it can't own (docs/adr/0011).
 interface Props {
-  headers: string[];
+  spec: TableSpec;
   rows: DetailRow[];
-  colWidths: readonly string[];
-  mobileCols: readonly string[];
-  headVt: string;
   // The row is the page's own subject (a detail page's single row): always
   // outlined, carries its transition name up front, clicks back to backHref.
   // Off, rows render list-style and click through to their own pages.
@@ -17,19 +14,10 @@ interface Props {
   backHref: string;
 }
 
-const { headers, rows, colWidths, mobileCols, headVt, subject = false, backHref } = Astro.props;
+const { spec, rows, subject = false, backHref } = Astro.props;
 ---
 
-<DetailTableView
-  client:load
-  headers={headers}
-  rows={rows}
-  colWidths={colWidths}
-  mobileCols={mobileCols}
-  headVt={headVt}
-  subject={subject}
-  backHref={backHref}
-/>
+<DetailTableView client:load spec={spec} rows={rows} subject={subject} backHref={backHref} />
 
 <script>
   import { normalizePath } from "../lib/routes.ts";
@@ -47,7 +35,7 @@ const { headers, rows, colWidths, mobileCols, headVt, subject = false, backHref 
     const vt = event.viewTransition;
     if (!vt) return;
     const liveRow = () => document.querySelector<HTMLElement>(`[data-row-href="${from}"]`);
-    // data-row-flourish is set only by the islands' rows (SortableTable.tsx).
+    // data-row-flourish is set only by the sortable islands' rows (SortableTable.tsx).
     if (row.hasAttribute("data-row-flourish")) {
       row.classList.add("outline");
       vt.ready.finally(() => liveRow()?.classList.remove("outline"));

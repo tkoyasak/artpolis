@@ -2,9 +2,9 @@ import { type SortingState, createColumnHelper } from "@tanstack/preact-table";
 import { atom } from "nanostores";
 
 import type { StatusRow } from "../lib/status.ts";
-import { STATUS_COL_WIDTHS, STATUS_HEADERS, STATUS_MOBILE_COLS } from "../lib/table.ts";
-import { STATUS_HEAD_VT } from "../lib/transitions.ts";
-import SortableTable, { features, rowLink } from "./SortableTable.tsx";
+import { STATUS_TABLE } from "../lib/table.ts";
+import SortableTable, { features } from "./SortableTable.tsx";
+import { RowLink } from "./TableView.tsx";
 
 const columnHelper = createColumnHelper<typeof features, StatusRow>();
 
@@ -15,13 +15,13 @@ const columns = [
   // order even though only the date is displayed. Newest-first on the first
   // toggle, like a timeline.
   columnHelper.accessor("id", {
-    header: STATUS_HEADERS.date,
+    header: STATUS_TABLE.columns.date.header,
     sortDescFirst: true,
     cell: (info) => info.row.original.date,
   }),
   columnHelper.accessor("name", {
-    header: STATUS_HEADERS.name,
-    cell: (info) => rowLink(info.row.original.href, info.getValue()),
+    header: STATUS_TABLE.columns.name.header,
+    cell: (info) => <RowLink href={info.row.original.href}>{info.getValue()}</RowLink>,
   }),
 ];
 
@@ -34,9 +34,7 @@ export default function StatusTable({ rows }: { rows: StatusRow[] }) {
       rows={rows}
       columns={columns}
       sortingStore={$statusSorting}
-      colWidths={STATUS_COL_WIDTHS}
-      mobileCols={STATUS_MOBILE_COLS}
-      headVt={STATUS_HEAD_VT}
+      spec={STATUS_TABLE}
       markerHref={(row) => row.entryHref}
     />
   );

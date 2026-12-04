@@ -2,8 +2,7 @@
 import { render } from "astro:content";
 
 import Base from "../layouts/Base.astro";
-import type { CatalogEntry } from "../lib/catalog.ts";
-import { entryMapFocus, toEntryRow } from "../lib/entries.ts";
+import { type CatalogEntry, entryMapFocus, toEntryRow } from "../lib/entries.ts";
 import { toStatusRow } from "../lib/status.ts";
 import DetailBody from "./DetailBody.astro";
 import EntryDetailTable from "./EntryDetailTable.astro";
@@ -32,7 +31,7 @@ const { Content } = await render(entry);
   </Fragment>
   <Fragment slot="status">
     {/* Deliberately rendered even with zero visits: the header keeps the
-        status slot's layout and its STATUS_HEAD_VT morph pair present on
+        status slot's layout and its header morph pair present on
         every entry page. */}
     <StatusDetailTable rows={visitRows} />
   </Fragment>

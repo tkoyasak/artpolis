@@ -11,17 +11,15 @@ import {
   useTable,
 } from "@tanstack/preact-table";
 import type { WritableAtom } from "nanostores";
-import type { JSX } from "preact";
 
 import type { Category } from "../lib/routes.ts";
-import { isModifiedClick, navigateWithRowMorph } from "../lib/row-morph.ts";
-import { $hovered } from "../lib/stores.ts";
 import { installTableRestore } from "../lib/table-restore.ts";
+import type { TableSpec } from "../lib/table.ts";
 import TableView from "./TableView.tsx";
 
 // The sortable table island shared by the home catalog (EntriesTable.tsx) and
-// the /status timeline (StatusTable.tsx): tanstack sorting plus the shared row
-// behaviors (docs/agents/islands.md). Markup comes from TableView.
+// the /status timeline (StatusTable.tsx): tanstack sorting over TableView, which
+// owns the markup and row behaviors (docs/agents/islands.md).
 
 // The table feature set, shared with the column helpers so column defs type-check
 // against the same features the table runs with.
@@ -40,25 +38,6 @@ export type TableRow = {
   category: Category;
 };
 
-// Name-cell anchor: works without JS; a plain click upgrades to a ClientRouter nav.
-export function rowLink(href: string, text: string): JSX.Element {
-  return (
-    <a
-      href={href}
-      className="font-medium"
-      onClick={(event) => {
-        event.stopPropagation();
-        // Let the browser handle modified clicks (open in new tab, etc.).
-        if (isModifiedClick(event)) return;
-        event.preventDefault();
-        navigateWithRowMorph(href);
-      }}
-    >
-      {text}
-    </a>
-  );
-}
-
 type Props<Row extends TableRow, GroupKey extends string> = {
   rows: Row[];
   // Heterogeneous value types, so `any` per tanstack convention.
@@ -67,9 +46,7 @@ type Props<Row extends TableRow, GroupKey extends string> = {
   // load-time sort the server renders; a returning page's HTML is rearranged
   // to the stored sort before hydration (table-restore.ts).
   sortingStore: WritableAtom<SortingState>;
-  colWidths: readonly string[];
-  mobileCols: readonly string[];
-  headVt: string;
+  spec: TableSpec;
   // Ordered row groups; sorting reorders only within a group. NoInfer makes
   // `keys` authoritative — a total function that can't drop or duplicate a row.
   groups?: { keys: readonly GroupKey[]; of: (row: Row) => NoInfer<GroupKey> };
@@ -82,9 +59,7 @@ export default function SortableTable<Row extends TableRow, GroupKey extends str
   rows,
   columns,
   sortingStore,
-  colWidths,
-  mobileCols,
-  headVt,
+  spec,
   groups,
   markerHref,
 }: Props<Row, GroupKey>) {
@@ -111,9 +86,7 @@ export default function SortableTable<Row extends TableRow, GroupKey extends str
   return (
     <TableView
       panel
-      colWidths={colWidths}
-      mobileCols={mobileCols}
-      headVt={headVt}
+      spec={spec}
       headers={table.getFlatHeaders().map((header) => {
         const sorted = header.column.getIsSorted();
         return {
@@ -133,26 +106,15 @@ export default function SortableTable<Row extends TableRow, GroupKey extends str
           ),
         };
       })}
-      rows={orderedRows.map((row) => {
-        const marker = markerHref?.(row.original) ?? row.original.href;
-        return {
-          href: row.original.href,
-          markerHref: marker,
-          category: row.original.category,
-          flourish: true,
-          // Clicks stay on the island; only the row-morph hooks are shared with DetailTable's script.
-          onMouseEnter: () => $hovered.set({ marker, row: row.original.href }),
-          onMouseLeave: () => $hovered.set(null),
-          onClick: (event) => {
-            // Modified clicks fall through to the browser, same as the name link.
-            if (isModifiedClick(event)) return;
-            navigateWithRowMorph(row.original.href);
-          },
-          cells: row
-            .getAllCells()
-            .map((cell) => flexRender(cell.column.columnDef.cell, cell.getContext())),
-        };
-      })}
+      rows={orderedRows.map((row) => ({
+        href: row.original.href,
+        markerHref: markerHref?.(row.original) ?? row.original.href,
+        category: row.original.category,
+        flourish: true,
+        cells: row
+          .getAllCells()
+          .map((cell) => flexRender(cell.column.columnDef.cell, cell.getContext())),
+      }))}
     />
   );
 }

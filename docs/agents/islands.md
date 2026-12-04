@@ -9,8 +9,7 @@ shared hover state (docs/adr/0003).
 
 - **`EntriesTable.tsx`** (home catalog) and **`StatusTable.tsx`** (`/status`
   visit timeline) are thin column definitions over **`SortableTable.tsx`**,
-  which owns the tanstack sorting UI and the row behaviors (hover state,
-  ClientRouter navigation, row-morph hooks). It runs `@tanstack/preact-table`
+  which owns the tanstack sorting UI. It runs `@tanstack/preact-table`
   natively; its `features` set (sorting plus the registered sort functions) is
   shared with the column helpers (docs/adr/0017).
 - Every column sorts; each table loads sorted by its first column descending —
@@ -23,8 +22,14 @@ shared hover state (docs/adr/0003).
   `EntryDetailTable.astro` / `StatusDetailTable.astro` (the per-collection
   column defs), rendering through **`DetailTable.astro`** — the shared host
   that wraps the detail island and carries the return-morph script.
+- Each table's shape — header label, desktop width, and below-sm width per
+  column, plus the header's transition name — is one spec in
+  `src/lib/table.ts` (`ENTRY_TABLE`, `STATUS_TABLE`), shared by the sortable
+  island and its detail counterpart.
 - All tables render through **`TableView.tsx`**, the single source of the
-  shared markup and classes; both the sortable island (`SortableTable`) and the
+  shared markup, classes, and row behaviors (hover state, ClientRouter
+  navigation, row-morph hooks); the name cell is a plain `RowLink` anchor whose
+  click the row handles. Both the sortable island (`SortableTable`) and the
   detail island (`DetailTableView`) hydrate `client:load` (docs/adr/0011).
 
 ## Row morph
@@ -33,9 +38,9 @@ Clicking a row morphs it into the detail page's subject row and back, over the
 ClientRouter's View Transition (docs/adr/0006; the transition's sharp edges are
 docs/findings/0003).
 
-- `src/lib/transitions.ts` holds the shared names — `ENTRY_HEAD_VT` for the
-  header row (carried by every table) and `rowTransitionName(href)` for a row.
-  It imports no `astro:content`, so the Preact islands can import it.
+- The header row carries its spec's `headVt`; a row's name is
+  `rowTransitionName(href)` in `src/lib/transitions.ts`. Both modules import
+  no `astro:content`, so the Preact islands can import them.
 - `src/lib/row-morph.ts` is the client-only half: `navigateWithRowMorph(href)`
   names the row whose `data-row-href` matches, then `navigate()`s. Only the
   clicked row is ever named. It also re-exports the plain `navigate` the subject
@@ -102,7 +107,7 @@ docs/findings/0003).
   `global.css`) — and
   the fullscreen-map pages have no page scroll (docs/adr/0014). The fade's authoring is pinned by docs/findings/0007,
   docs/findings/0008, and docs/findings/0009.
-- Column widths switch to `*_MOBILE_COLS` (`src/lib/table.ts`) — in the
+- Column widths switch to each spec column's `mobile` class (`src/lib/table.ts`) — in the
   detail tables too, so the morph pair's shapes stay identical. The columns
   themselves are the same as on desktop: entry tables No./Name/Year, status
   Date/Name.

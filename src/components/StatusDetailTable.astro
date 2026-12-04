@@ -1,13 +1,6 @@
 ---
 import type { StatusRow } from "../lib/status.ts";
-import {
-  type DetailRow,
-  STATUS_COL_WIDTHS,
-  STATUS_HEADERS,
-  STATUS_MOBILE_COLS,
-  statusDetailCells,
-} from "../lib/table.ts";
-import { STATUS_HEAD_VT } from "../lib/transitions.ts";
+import { type DetailRow, STATUS_TABLE, statusDetailCells } from "../lib/table.ts";
 import DetailTable from "./DetailTable.astro";
 
 // Static visit-timeline table: /status/<id>'s single row and the entry pages'
@@ -19,8 +12,6 @@ interface Props {
 
 const { rows, subject = false } = Astro.props;
 
-const headers = Object.values(STATUS_HEADERS);
-
 // No markerHref here: each row keys to its own href, so the entry page's one
 // subject marker doesn't outline its whole visit list. → docs/adr/0010
 const detailRows: DetailRow[] = rows.map((row) => ({
@@ -30,12 +21,4 @@ const detailRows: DetailRow[] = rows.map((row) => ({
 }));
 ---
 
-<DetailTable
-  headers={headers}
-  rows={detailRows}
-  colWidths={STATUS_COL_WIDTHS}
-  mobileCols={STATUS_MOBILE_COLS}
-  headVt={STATUS_HEAD_VT}
-  subject={subject}
-  backHref="/status"
-/>
+<DetailTable spec={STATUS_TABLE} rows={detailRows} subject={subject} backHref="/status" />
