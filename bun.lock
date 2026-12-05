@@ -3,7 +3,7 @@
   "configVersion": 1,
   "workspaces": {
     "": {
-      "name": "kumamoto-artpolis",
+      "name": "artpolis",
       "dependencies": {
         "@astrojs/preact": "6.1.6",
         "@nanostores/preact": "1.1.1",
