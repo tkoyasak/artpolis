@@ -8,8 +8,8 @@ morph — lives in `src/lib/`; neither island imports the other.
 
 ## Tables (`src/components/table/`)
 
-- **`entry-list-table.tsx`** (home catalog) and **`status-list-table.tsx`** (`/status`
-  visit timeline) are thin column definitions over **`sortable-table.tsx`**,
+- **`EntryListTable.tsx`** (home catalog) and **`StatusListTable.tsx`** (`/status`
+  visit timeline) are thin column definitions over **`SortableTable.tsx`**,
   which owns the `@tanstack/preact-table` sorting UI.
 - Every column sorts; each table loads sorted by its first column descending —
   the order the server renders. The sort lives in a per-table module atom
@@ -20,14 +20,14 @@ morph — lives in `src/lib/`; neither island imports the other.
   page's, and the panel's own below sm — on `astro:after-swap`, after the
   router's reset.
 - The single-row detail-page tables and the entry pages' visit lists are
-  `entry-detail-table.astro` / `status-detail-table.astro`, each hosting the
-  **`detail-table.tsx`** island (`SortableTable`'s sibling: the same rows,
+  `EntryDetailTable.astro` / `StatusDetailTable.astro`, each hosting the
+  **`DetailTable.tsx`** island (`SortableTable`'s sibling: the same rows,
   no sorting) with its spec.
 - Each table's shape — header label, desktop width, and below-sm width per
   column, plus the header's transition name — is one spec in
   `spec.ts` (`ENTRY_TABLE`, `STATUS_TABLE`), shared by the sortable
   island and its detail counterpart.
-- All tables render through **`table-view.tsx`**, the single source of the
+- All tables render through **`TableView.tsx`**, the single source of the
   shared markup, classes, and row behaviors (hover state, ClientRouter
   navigation, row-morph hooks); the name cell is a plain `RowLink` anchor whose
   click the row handles. Both the sortable island (`SortableTable`) and the
@@ -63,20 +63,20 @@ docs/findings/0003).
 
 ## Map (`src/components/map/`)
 
-- **`entries-map.astro`** hosts the map container and starts
+- **`EntriesMap.astro`** hosts the map container and starts
   `startEntriesMap()` from `controller.ts`, a plain client module (no
   framework) that owns the map's state, markers, and ClientRouter listeners.
   maplibre and
   `/map-markers.json` load lazily when the map first shows (docs/findings/0001). The dynamic `import("maplibre-gl")` is what keeps
   maplibre in its own, non-preloaded chunk — there is no chunk rule
   (docs/findings/0010).
-- The layer lives in `base.astro` under `transition:persist` (survives
+- The layer lives in `Base.astro` under `transition:persist` (survives
   navigation — docs/findings/0002). It is fullscreen only on
   `FULLSCREEN_MAP_PATHS` (`/` and `/status`) and hidden server-side elsewhere.
 - The camera never moves: a detail page keeps the layer put and `clip-path`-
   crops it to a `FOCUS_CLIP_SIZE`px square around the focused marker, shows only
   that marker, and clicking it returns home. Focus coords +
-  marker href ride on `<body>` data attributes (`mapFocus` → `base.astro`).
+  marker href ride on `<body>` data attributes (`mapFocus` → `Base.astro`).
 - `contract.ts` holds what the layout, the `/map-markers.json` endpoint, CSS,
   and the controller must agree on; `geometry.ts` the pure camera geometry.
   The marker data's shape and builder are `MapEntry` / `getMapEntries()`

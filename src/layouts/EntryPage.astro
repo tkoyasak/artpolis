@@ -1,12 +1,12 @@
 ---
 import { render } from "astro:content";
 
-import EntryDetailTable from "../components/table/entry-detail-table.astro";
-import StatusDetailTable from "../components/table/status-detail-table.astro";
+import EntryDetailTable from "../components/table/EntryDetailTable.astro";
+import StatusDetailTable from "../components/table/StatusDetailTable.astro";
 import { type CatalogEntry, entryMapFocus, toEntryRow } from "../data/entries.ts";
 import { toStatusRow } from "../data/status.ts";
-import Base from "./base.astro";
-import DetailBody from "./detail-body.astro";
+import Base from "./Base.astro";
+import DetailBody from "./DetailBody.astro";
 
 // Shared shell for an Entry's detail page (/projects/<id>, /kap92/<id>).
 interface Props {
