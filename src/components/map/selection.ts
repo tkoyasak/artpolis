@@ -8,7 +8,6 @@ export type SelectionDeps = {
   revealRow: (href: string) => void;
 };
 
-// The map's writes to $hovered, and the touch two-tap latch that moves with them.
 export function createSelection(deps: SelectionDeps) {
   let armed: string | null = null;
 

@@ -2,33 +2,26 @@ import type { EntryRow } from "../../data/entries.ts";
 import type { StatusRow } from "../../data/status.ts";
 import type { Category } from "../../lib/routes.ts";
 
-// What every row carries: `href` keys navigation and morphs, `category` the outline color.
 export type TableRow = {
   href: string;
   category: Category;
 };
 
-// One column, everywhere it renders: the sortable island and the detail tables.
 export type TableColumn<Row> = {
   header: string;
-  // Desktop width, inline on the <col>.
-  width: string;
-  // Below-sm width class (`!` beats the inline desktop width).
-  mobile: string;
+  desktopWidth: string;
+  // `!` so it beats the inline desktop width.
+  mobileClass: string;
   text: (row: Row) => string;
-  // Renders as the row's name link.
   link?: true;
   sortValue: (row: Row) => string | number | undefined;
   sortDescFirst?: true;
   sortUndefined?: "last";
 };
 
-// Key order is column order; the sortable island's column ids are the keys.
 export type TableSpec<Row> = {
-  // View Transition name of the header row, the same on list and detail pages.
-  headVt: string;
-  // Where a detail page's subject row goes back to.
-  home: string;
+  headTransitionName: string;
+  backHref: string;
   columns: Record<string, TableColumn<Row>>;
 };
 
@@ -36,28 +29,28 @@ export type TableSpec<Row> = {
 export type AnyTableSpec = TableSpec<never>;
 
 export const ENTRY_TABLE = {
-  headVt: "entry-head",
-  home: "/",
+  headTransitionName: "entry-head",
+  backHref: "/",
   columns: {
     number: {
       header: "No.",
-      width: "5rem",
-      mobile: "max-sm:w-16!",
+      desktopWidth: "5rem",
+      mobileClass: "max-sm:w-16!",
       text: (row) => String(row.number),
       sortValue: (row) => row.number,
     },
     name: {
       header: "Name",
-      width: "20rem",
-      mobile: "max-sm:w-auto!",
+      desktopWidth: "20rem",
+      mobileClass: "max-sm:w-auto!",
       text: (row) => row.name,
       link: true,
       sortValue: (row) => row.name,
     },
     completedYear: {
       header: "Year",
-      width: "6rem",
-      mobile: "max-sm:w-14!",
+      desktopWidth: "6rem",
+      mobileClass: "max-sm:w-14!",
       text: (row) => (row.completedYear === null ? "" : String(row.completedYear)),
       sortValue: (row) => row.completedYear ?? undefined,
       sortUndefined: "last",
@@ -66,21 +59,21 @@ export const ENTRY_TABLE = {
 } satisfies TableSpec<EntryRow>;
 
 export const STATUS_TABLE = {
-  headVt: "status-head",
-  home: "/status",
+  headTransitionName: "status-head",
+  backHref: "/status",
   columns: {
     date: {
       header: "Date",
-      width: "8rem",
-      mobile: "max-sm:w-28!",
+      desktopWidth: "8rem",
+      mobileClass: "max-sm:w-28!",
       text: (row) => row.date,
       sortValue: (row) => row.id,
       sortDescFirst: true,
     },
     name: {
       header: "Name",
-      width: "20rem",
-      mobile: "max-sm:w-auto!",
+      desktopWidth: "20rem",
+      mobileClass: "max-sm:w-auto!",
       text: (row) => row.name,
       link: true,
       sortValue: (row) => row.name,
@@ -88,12 +81,11 @@ export const STATUS_TABLE = {
   },
 } satisfies TableSpec<StatusRow>;
 
-// Colors live in global.css; the shared markup contract is TableView.tsx.
 export const outlineClass = (category: Category): string =>
   category === "kap92" ? "outline-kap92" : "outline-project";
 
-export const tableWidth = (columns: readonly { width: string }[]): string =>
-  `${columns.reduce((sum, column) => sum + Number.parseFloat(column.width), 0)}rem`;
+export const tableWidth = (columns: readonly { desktopWidth: string }[]): string =>
+  `${columns.reduce((sum, column) => sum + Number.parseFloat(column.desktopWidth), 0)}rem`;
 
 if (import.meta.vitest) {
   const { expect, test } = import.meta.vitest;
@@ -108,7 +100,7 @@ if (import.meta.vitest) {
   });
 
   test("tableWidth sums the fixed columns into a definite rem width: table-layout fixed only truncates under a definite width", () => {
-    expect(tableWidth([{ width: "4rem" }, { width: "20rem" }])).toBe("24rem");
+    expect(tableWidth([{ desktopWidth: "4rem" }, { desktopWidth: "20rem" }])).toBe("24rem");
   });
 
   test("the row outline follows the collection, mirroring the map marker colors", () => {

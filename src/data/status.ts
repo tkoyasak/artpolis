@@ -3,8 +3,7 @@ import { type CollectionEntry, getCollection, getEntry } from "astro:content";
 import { type Category, categoryOf, entryHref, statusDate, statusHref } from "../lib/routes.ts";
 import type { CatalogEntry } from "./entries.ts";
 
-// Astro's `reference()` only shapes an id into a lookup; it never checks that
-// the entry exists.
+// `reference()` never checks that the entry exists.
 export async function getVisitedEntry(visit: CollectionEntry<"status">): Promise<CatalogEntry> {
   const ref = visit.data.entry;
   const entry = await getEntry(ref);
@@ -13,8 +12,6 @@ export async function getVisitedEntry(visit: CollectionEntry<"status">): Promise
   return entry;
 }
 
-// Visit ids per entry, newest first, keyed by entry href. Entries
-// with no visits are absent.
 export async function getVisitsByEntry(): Promise<Map<string, string[]>> {
   const status = await getCollection("status");
   const byEntry = new Map<string, string[]>();
@@ -32,21 +29,15 @@ export async function getVisitsByEntry(): Promise<Map<string, string[]>> {
   return byEntry;
 }
 
-// Row for the visit timeline (StatusListTable); `id` keys both the /status/<id>
-// link and the View Transition morph.
 export type StatusRow = {
   id: string;
   date: string;
   href: string;
   name: string;
   category: Category;
-  // The visited entry's href — the map marker key, so hovering a timeline row
-  // can highlight that entry's marker.
   entryHref: string;
 };
 
-// Takes the bare id (not the status record) so callers holding only visit ids
-// — the entry detail pages — can build rows too.
 export function toStatusRow(id: string, entry: CatalogEntry): StatusRow {
   return {
     id,
@@ -58,8 +49,6 @@ export function toStatusRow(id: string, entry: CatalogEntry): StatusRow {
   };
 }
 
-// Unordered: display order is owned by the table island (SortableTable's
-// `sortingStore`), which sorts the same way on the server render.
 export async function getStatusRows(): Promise<StatusRow[]> {
   const status = await getCollection("status");
   return Promise.all(

@@ -11,7 +11,7 @@ morph — lives in `src/lib/`; neither island imports the other.
 - Each table's columns are defined once, in its spec in `spec.ts`
   (`ENTRY_TABLE`, `STATUS_TABLE`): header, desktop and below-sm widths, the
   cell text, whether it is the name link, and the sort key and options — plus
-  the header's transition name and `home`, where a subject row goes back to.
+  the header's transition name and `backHref`, where a subject row goes back to.
   The sortable island and the detail tables both render from it, so a morph
   pair's shapes and cells can't drift.
 - **`EntryListTable.tsx`** (home catalog) and **`StatusListTable.tsx`** (`/status`
@@ -19,7 +19,9 @@ morph — lives in `src/lib/`; neither island imports the other.
   which derives the `@tanstack/preact-table` columns from the spec (column ids
   are the spec's keys).
 - Every column sorts; each table loads sorted by its first column descending —
-  the order the server renders. The sort lives in a per-table module atom
+  the order the server renders. A header click toggles descending ↔
+  ascending only, never back to unsorted. Sorting reorders rows only within
+  a group: the home catalog keeps Projects, then KAP'92 buildings. The sort lives in a per-table module atom
   (`sortingStore`, seeded with that order), so it survives ClientRouter
   navigations; `restore.ts` rearranges a returning page's table
   to it before the transition starts, so the return morph and hydration both
@@ -32,7 +34,8 @@ morph — lives in `src/lib/`; neither island imports the other.
   `subject` makes its rows the page's own: the entry row on an entry page and
   the visit row on `/status/<id>`. The visited entry's row on `/status/<id>`
   and an entry page's visit list are not subjects; they click through to
-  their own pages.
+  their own pages. An entry page renders its visit table even with zero
+  visits, so the status slot's header and its morph pair are always there.
 - All tables render through **`TableView.tsx`**, the single source of the
   shared markup, classes, and row behaviors (hover state, ClientRouter
   navigation, row-morph hooks), and of `renderCell`; the name cell is a plain
@@ -47,7 +50,7 @@ Clicking a row morphs it into the detail page's subject row and back, over the
 ClientRouter's View Transition (its sharp edges are
 docs/findings/0003).
 
-- The header row carries its spec's `headVt`; a row's name is
+- The header row carries its spec's `headTransitionName`; a row's name is
   `rowTransitionName(href)` (`src/lib/transition-name.ts`). It imports no
   `astro:content` or client-only module, so the islands and Node-side tests
   can import it.
@@ -86,15 +89,15 @@ docs/findings/0003).
   navigation — docs/findings/0002). It is fullscreen only on
   `FULLSCREEN_MAP_PATHS` (`/` and `/status`) and hidden server-side elsewhere.
 - The camera never moves: a detail page keeps the layer put and `clip-path`-
-  crops it to a `FOCUS_CLIP_SIZE`px square around the focused marker, shows only
+  crops it to a `FOCUS_CLIP_PX`px square around the focused marker, shows only
   that marker, and clicking it returns home. On the map's first show over a
   detail page the layer stays fully clipped until that crop is computed, so
   the empty layer never blocks the page's links. Focus coords +
   marker href ride on `<body>` data attributes (`mapFocus` → `Base.astro`).
 - `contract.ts` holds what the layout, the `/map-markers.json` endpoint, CSS,
   and the controller must agree on; `geometry.ts` the pure camera geometry.
-  The marker data's shape and builder are `MapEntry` / `getMapEntries()`
-  (`src/data/map-entries.ts`); the endpoint only serializes it.
+  The marker data's shape and builder are `MapMarker` / `getMapMarkers()`
+  (`src/data/map-markers.ts`); the endpoint only serializes it.
 
 ## Linkage (the seam)
 
@@ -126,7 +129,7 @@ docs/findings/0003).
   `global.css`) — and
   the fullscreen-map pages have no page scroll. The fade's authoring is pinned by docs/findings/0007,
   docs/findings/0008, and docs/findings/0009.
-- Column widths switch to each spec column's `mobile` class (`src/components/table/spec.ts`) — in the
+- Column widths switch to each spec column's `mobileClass` (`src/components/table/spec.ts`) — in the
   detail tables too, so the morph pair's shapes stay identical. The columns
   themselves are the same as on desktop: entry tables No./Name/Year, status
   Date/Name — no column is hidden with `display:none` under `table-fixed`

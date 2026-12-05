@@ -1,4 +1,4 @@
-import type { MapEntry } from "../../data/map-entries.ts";
+import type { MapMarker } from "../../data/map-markers.ts";
 import { MARKER_COLORS } from "./contract.ts";
 
 export type MarkerHandlers = {
@@ -7,17 +7,17 @@ export type MarkerHandlers = {
   activate: () => void;
 };
 
-export function createMarkerElement(entry: MapEntry, on: MarkerHandlers): HTMLElement {
+export function createMarkerElement(marker: MapMarker, on: MarkerHandlers): HTMLElement {
   const element = document.createElement("div");
   element.className = "map-marker";
   element.setAttribute("role", "button");
   element.setAttribute("tabindex", "0");
-  element.setAttribute("aria-label", entry.name);
-  element.dataset.href = entry.href;
+  element.setAttribute("aria-label", marker.name);
+  element.dataset.href = marker.href;
 
   const dot = document.createElement("div");
-  dot.className = entry.visited ? "map-marker-dot map-marker-visited" : "map-marker-dot";
-  dot.style.setProperty("--marker-color", MARKER_COLORS[entry.category]);
+  dot.className = marker.visited ? "map-marker-dot map-marker-visited" : "map-marker-dot";
+  dot.style.setProperty("--marker-color", MARKER_COLORS[marker.category]);
   element.appendChild(dot);
 
   element.addEventListener("mouseenter", on.enter);

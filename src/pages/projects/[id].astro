@@ -6,7 +6,7 @@ export async function getStaticPaths() {
   return entryStaticPaths("projects");
 }
 
-const { entry, visits } = Astro.props;
+const { entry, visitIds } = Astro.props;
 ---
 
-<EntryPage entry={entry} visits={visits} />
+<EntryPage entry={entry} visitIds={visitIds} />

@@ -7,8 +7,6 @@ import { ENTRY_TABLE } from "./spec.ts";
 
 const $entrySorting = atom<SortingState>([{ id: "number", desc: true }]);
 
-// The home catalog island. Sorting reorders rows only within each collection
-// group (Projects, then KAP'92 buildings).
 export default function EntryListTable({ rows }: { rows: EntryRow[] }) {
   return (
     <SortableTable

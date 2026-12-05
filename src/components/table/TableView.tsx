@@ -9,16 +9,11 @@ import { rowTransitionName } from "../../lib/transition-name.ts";
 import { installTableRestore } from "./restore.ts";
 import { type AnyTableSpec, type TableColumn, outlineClass, tableWidth } from "./spec.ts";
 
-// The single source of the table markup and row behaviors, so a row's two
-// morph snapshots can't drift.
-
-// The tables' ClientRouter hooks; idempotent, and the module is deduped.
 if (typeof document !== "undefined") {
   installTableRestore();
   installReturnMorph();
 }
 
-// `outlined` forces the outline on (pinned or hover-linked row); else CSS hover only.
 const rowClass = (category: Category, outlined: boolean): string =>
   `cursor-pointer -outline-offset-1 ${outlineClass(category)} ${
     outlined ? "outline" : "hover:outline"
@@ -30,16 +25,11 @@ export type TableHeader = {
 };
 
 export type TableViewRow = {
-  // data-row-href: navigation target + View Transition pairing key.
   href: string;
-  // data-row-marker: the map's touch-select scrolls the matching row into view.
   markerHref: string;
   category: Category;
   cells: ComponentChildren[];
-  // data-row-flourish: a return morph flashes this row's outline.
   flourish?: boolean;
-  // Set on a detail page's subject row: outline pinned on, named for the morph
-  // up front, no hover linkage, and a click goes back here.
   backHref?: string | undefined;
 };
 
@@ -47,18 +37,13 @@ type Props = {
   spec: AnyTableSpec;
   headers: TableHeader[];
   rows: TableViewRow[];
-  // The fullscreen pages' island: below sm it becomes the fixed top panel
-  // (the map keeps the bottom 40svh) with its own scroll and a sticky header.
   panel?: boolean;
 };
 
-// Shared cell classes, kept whitespace-delimited for Tailwind's scanner
-// (docs/findings/0007).
+// Whitespace-delimited for Tailwind's scanner (docs/findings/0007).
 const CELL = "truncate py-1 pr-4 text-sm first:pl-4 max-sm:pr-2 max-sm:first:pl-2";
 const STICKY_HEAD = "max-sm:sticky max-sm:top-0 max-sm:h-(--sticky-head)";
 
-// A row's name cell. Works without JS; a plain click bubbles to the row, which
-// cancels it and navigates client-side to keep the persisted map alive.
 export function RowLink({ href, children }: { href: string; children: ComponentChildren }) {
   return (
     <a href={href} className="font-medium">
@@ -67,7 +52,6 @@ export function RowLink({ href, children }: { href: string; children: ComponentC
   );
 }
 
-// A column's cell for one row; a link cell points at `href`.
 export function renderCell<Row>(column: TableColumn<Row>, row: Row, href: string) {
   const text = column.text(row);
   return column.link ? <RowLink href={href}>{text}</RowLink> : text;
@@ -76,7 +60,6 @@ export function renderCell<Row>(column: TableColumn<Row>, row: Row, href: string
 export default function TableView({ spec, headers, rows, panel }: Props) {
   const columns = Object.values(spec.columns);
   return (
-    // Margins sit outside `max-w-full`, so the max-width subtracts the gutter.
     <section
       data-table-panel={panel ? "" : undefined}
       className={
@@ -91,11 +74,11 @@ export default function TableView({ spec, headers, rows, panel }: Props) {
       >
         <colgroup>
           {columns.map((column, i) => (
-            <col key={i} className={column.mobile} style={{ width: column.width }} />
+            <col key={i} className={column.mobileClass} style={{ width: column.desktopWidth }} />
           ))}
         </colgroup>
         <thead>
-          <tr className="text-left" style={{ viewTransitionName: spec.headVt }}>
+          <tr className="text-left" style={{ viewTransitionName: spec.headTransitionName }}>
             {headers.map((header, i) => (
               <th
                 key={i}
@@ -118,7 +101,7 @@ export default function TableView({ spec, headers, rows, panel }: Props) {
 }
 
 function useRowHighlighted(href: string, markerHref: string): boolean {
-  // Starts as the server rendered it: hydration doesn't patch attributes (docs/findings/0003).
+  // Hydration doesn't patch attributes (docs/findings/0003).
   const [highlighted, setHighlighted] = useState(false);
   useEffect(
     () =>
@@ -163,7 +146,6 @@ function Row({ row }: { row: TableViewRow }) {
       data-row-flourish={row.flourish ? "" : undefined}
       {...handlers}
       onClick={(event) => {
-        // Modified clicks fall through to the browser (new tab, window, download).
         if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
         event.preventDefault();
         go();

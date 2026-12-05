@@ -7,7 +7,6 @@ import { STATUS_TABLE } from "./spec.ts";
 
 const $statusSorting = atom<SortingState>([{ id: "date", desc: true }]);
 
-// The sortable visit timeline on /status.
 export default function StatusListTable({ rows }: { rows: StatusRow[] }) {
   return (
     <SortableTable

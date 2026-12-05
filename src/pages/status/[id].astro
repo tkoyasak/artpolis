@@ -7,20 +7,18 @@ import { getVisitedEntry, toStatusRow } from "../../data/status.ts";
 import Base from "../../layouts/Base.astro";
 import DetailBody from "../../layouts/DetailBody.astro";
 
-// One visit record. The entry slot shows the *visited* entry's row
-// (list-style, linking to its page) rather than the page's own subject.
 export async function getStaticPaths() {
   const status = await getCollection("status");
-  return status.map((entry) => ({ params: { id: entry.id }, props: { entry } }));
+  return status.map((visit) => ({ params: { id: visit.id }, props: { visit } }));
 }
 
-const { entry } = Astro.props;
-const visitedEntry = await getVisitedEntry(entry);
-const row = toStatusRow(entry.id, visitedEntry);
-const { Content } = await render(entry);
+const { visit } = Astro.props;
+const visitedEntry = await getVisitedEntry(visit);
+const row = toStatusRow(visit.id, visitedEntry);
+const { Content } = await render(visit);
 ---
 
-<Base title={`Status > ${entry.id}`} mapFocus={entryMapFocus(visitedEntry)}>
+<Base title={`Status > ${visit.id}`} mapFocus={entryMapFocus(visitedEntry)}>
   <DetailTable client:load slot="entry" table="entry" rows={[toEntryRow(visitedEntry)]} />
   <Fragment slot="status">
     <DetailTable client:load table="status" rows={[row]} subject />
