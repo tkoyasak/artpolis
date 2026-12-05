@@ -11,26 +11,16 @@ import "../styles/global.css";
 interface Props {
   title?: string;
   description?: string;
-  // Set by detail pages: the focused entry's coordinates and marker key,
-  // carried on <body> data attributes for the map script (EntriesMap.astro).
   mapFocus?: { lat: number; lng: number; href: string };
 }
 
 const { title = "Kumamoto Artpolis", description = "くまもとアートポリス", mapFocus } = Astro.props;
 
-// Exact match through normalizePath, so aria-current holds under the
-// trailing-slash URLs Astro's directory build emits (/about/, /status/) but
-// never claims a section's subpages.
 const path = normalizePath(Astro.url.pathname);
 const ariaCurrent = (href: string): "page" | undefined => (path === href ? "page" : undefined);
 
-// The map layer lives in the layout so its maplibre instance survives
-// navigation; hidden server-side off the fullscreen pages
-// (client-side-only hiding blocked clicks until the script ran).
 const fullscreenMap = FULLSCREEN_MAP_PATHS.includes(path);
 
-// The nav destinations, rendered twice: the below-sm fixed bar and the
-// interleaved desktop links (NavLink).
 const navLinks = [
   { href: "/", label: "Kumamoto Artpolis", transitionName: "nav-home" },
   { href: "/status", label: "Status", transitionName: "nav-status" },
@@ -64,9 +54,6 @@ const [navHome, navStatus, navAbout] = navLinks;
       <EntriesMap />
     </div>
 
-    {/* The below-sm nav: one fixed bar on every page (the interleaved links
-        below are display:none there). No background, like the desktop links;
-        pointer-events pass through the bar to the map except on the links. */}
     <nav
       data-nav-bar
       class="pointer-events-none fixed inset-x-0 top-0 z-20 flex items-baseline gap-x-4 px-4 py-3 sm:hidden"

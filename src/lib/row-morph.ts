@@ -3,9 +3,6 @@ import { navigate } from "astro:transitions/client";
 import { normalizePath } from "./routes.ts";
 import { rowTransitionName } from "./transition-name.ts";
 
-// Navigate via the ClientRouter — window.location would full-reload and
-// rebuild the persisted map. Tag the matching row on the current page first,
-// so it morphs into its counterpart on the destination page.
 export function navigateWithRowMorph(href: string): void {
   rowAt(document, href)?.style.setProperty("view-transition-name", rowTransitionName(href));
   navigate(href);
@@ -16,9 +13,6 @@ const rowAt = (doc: Document, href: string) =>
 
 let installed = false;
 
-// The return trip: on swap, name the incoming document's row for the page we
-// leave so it morphs back, then clean up. A document-level
-// listener, since the incoming island hydrates only after the snapshot.
 export function installReturnMorph(): void {
   if (installed) return;
   installed = true;
@@ -28,12 +22,14 @@ export function installReturnMorph(): void {
     if (!row) return;
     row.style.setProperty("view-transition-name", rowTransitionName(from));
 
-    const vt = event.viewTransition;
-    if (!vt) return;
+    const transition = event.viewTransition;
+    if (!transition) return;
     if (row.hasAttribute("data-row-flourish")) {
       row.classList.add("outline");
-      vt.ready.finally(() => rowAt(document, from)?.classList.remove("outline"));
+      transition.ready.finally(() => rowAt(document, from)?.classList.remove("outline"));
     }
-    vt.finished.finally(() => rowAt(document, from)?.style.removeProperty("view-transition-name"));
+    transition.finished.finally(() =>
+      rowAt(document, from)?.style.removeProperty("view-transition-name"),
+    );
   });
 }

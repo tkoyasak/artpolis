@@ -65,7 +65,7 @@ test("hovering a timeline row does not ring its visited entry's marker — on /s
   const row = page.locator(`tbody tr[data-row-href="/status/${id}"]`);
   await row.hover();
   await expect(row).toHaveClass(/(?:^|\s)outline(?:\s|$)/);
-  await expect(marker).not.toHaveClass(/marker-active/);
+  await expect(marker).not.toHaveClass(/marker-outlined/);
 });
 
 test("on an entry page, hovering its subject marker does not outline the visit list — the marker is the page's subject, the visits are its own history", async ({
@@ -83,7 +83,7 @@ test("on an entry page, hovering its subject marker does not outline the visit l
   // The subject marker rings at rest and on hover; the visit list is this
   // entry's own history, so a marker hover must not spill an outline onto it.
   await marker.hover();
-  await expect(marker).toHaveClass(/marker-active/);
+  await expect(marker).toHaveClass(/marker-outlined/);
   await expect(visitRow).not.toHaveClass(/(?:^|\s)outline(?:\s|$)/);
 });
 
@@ -101,18 +101,18 @@ test("on /status/<id> the visited entry's row and marker light each other, like 
   await expect(entryRow).toBeVisible();
 
   // At rest the marker is context only: shown and clipped, but not ringed.
-  await expect(marker).not.toHaveClass(/marker-active/);
+  await expect(marker).not.toHaveClass(/marker-outlined/);
 
   // Row → marker: hovering the entry row rings its marker.
   await entryRow.hover();
-  await expect(marker).toHaveClass(/marker-active/);
+  await expect(marker).toHaveClass(/marker-outlined/);
 
   await page.mouse.move(5, 5);
-  await expect(marker).not.toHaveClass(/marker-active/);
+  await expect(marker).not.toHaveClass(/marker-outlined/);
 
   // Marker → row: hovering the marker outlines the entry row.
   await marker.hover();
   await expect(entryRow).toHaveClass(/(?:^|\s)outline(?:\s|$)/);
   // A direct marker hover rings it even on the detail page.
-  await expect(marker).toHaveClass(/marker-active/);
+  await expect(marker).toHaveClass(/marker-outlined/);
 });

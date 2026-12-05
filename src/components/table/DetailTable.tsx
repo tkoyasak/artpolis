@@ -3,16 +3,11 @@ import type { StatusRow } from "../../data/status.ts";
 import { ENTRY_TABLE, STATUS_TABLE, type TableRow, type TableSpec } from "./spec.ts";
 import TableView, { renderCell } from "./TableView.tsx";
 
-// The island takes the table by name: its spec holds functions, which can't be
-// serialized as island props.
+// By name: a spec holds functions, which island props can't serialize.
 type Props = ({ table: "entry"; rows: EntryRow[] } | { table: "status"; rows: StatusRow[] }) & {
-  // The rows are the page's own subject (a detail page's single row): outline
-  // pinned, named for the morph up front, clicking back to the spec's `home`.
-  // Off, rows render list-style and click through to their own pages.
   subject?: boolean;
 };
 
-// The detail pages' and visit lists' table island: SortableTable minus sorting.
 export default function DetailTable(props: Props) {
   const subject = props.subject ?? false;
   return props.table === "entry"
@@ -30,8 +25,8 @@ function detailTable<Row extends TableRow>(spec: TableSpec<Row>, rows: Row[], su
         href: row.href,
         markerHref: row.href,
         category: row.category,
-        backHref: subject ? spec.home : undefined,
-        cells: columns.map((column) => renderCell(column, row, subject ? spec.home : row.href)),
+        backHref: subject ? spec.backHref : undefined,
+        cells: columns.map((column) => renderCell(column, row, subject ? spec.backHref : row.href)),
       }))}
     />
   );

@@ -19,6 +19,6 @@ test("--font-sans leads with a Japanese family — CJK text left to fallback pay
   expect(families[0]).toMatch(/Hiragino|Noto Sans (JP|CJK)|Yu Gothic|Meiryo/);
 });
 
-test("the .marker-active class the map script toggles exists in map.css", () => {
-  expect(mapCss).toContain(".marker-active");
+test("the .marker-outlined class the map script toggles exists in map.css", () => {
+  expect(mapCss).toContain(".marker-outlined");
 });

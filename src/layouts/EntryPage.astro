@@ -7,17 +7,15 @@ import { toStatusRow } from "../data/status.ts";
 import Base from "./Base.astro";
 import DetailBody from "./DetailBody.astro";
 
-// Shared shell for an Entry's detail page (/projects/<id>, /kap92/<id>).
 interface Props {
   entry: CatalogEntry;
-  // Status ids that visited this entry, newest first.
-  visits?: string[];
+  visitIds?: string[];
 }
 
-const { entry, visits = [] } = Astro.props;
+const { entry, visitIds = [] } = Astro.props;
 
 const row = toEntryRow(entry);
-const visitRows = visits.map((id) => toStatusRow(id, entry));
+const visitRows = visitIds.map((id) => toStatusRow(id, entry));
 const { Content } = await render(entry);
 ---
 
@@ -29,9 +27,6 @@ const { Content } = await render(entry);
     </DetailBody>
   </Fragment>
   <Fragment slot="status">
-    {/* Deliberately rendered even with zero visits: the header keeps the
-        status slot's layout and its header morph pair present on
-        every entry page. */}
     <DetailTable client:load table="status" rows={visitRows} />
   </Fragment>
 </Base>

@@ -212,10 +212,10 @@ test("one marker per entry; hovering a table row highlights its marker and unhov
 
   const marker = page.locator(`.map-marker[data-href="${firstProjectHref}"]`);
   await page.locator(`tbody tr[data-row-href="${firstProjectHref}"]`).hover();
-  await expect(marker).toHaveClass(/marker-active/);
+  await expect(marker).toHaveClass(/marker-outlined/);
 
   await page.mouse.move(5, 5);
-  await expect(marker).not.toHaveClass(/marker-active/);
+  await expect(marker).not.toHaveClass(/marker-outlined/);
 });
 
 test("focusing a marker highlights it and outlines its table row — keyboard focus shares the hover highlight", async ({
@@ -225,7 +225,7 @@ test("focusing a marker highlights it and outlines its table row — keyboard fo
 
   const marker = page.locator(`.map-marker[data-href="${firstProjectHref}"]`);
   await marker.focus();
-  await expect(marker).toHaveClass(/marker-active/);
+  await expect(marker).toHaveClass(/marker-outlined/);
   await expect(page.locator(`tbody tr[data-row-href="${firstProjectHref}"]`)).toHaveClass(
     /(^|\s)outline(\s|$)/,
   );

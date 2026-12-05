@@ -25,7 +25,7 @@ test("entryStaticPaths keys each page by entry id and hands it its visits — an
   collections.projects = [seen, catalogEntry("projects", "unseen")];
   collections.status = [visit("2026-01-10-0900", seen)];
   const paths = await entryStaticPaths("projects");
-  const byId = new Map(paths.map((p) => [p.params.id, p.props.visits]));
+  const byId = new Map(paths.map((p) => [p.params.id, p.props.visitIds]));
   expect(byId.get("seen")).toEqual(["2026-01-10-0900"]);
   expect(byId.get("unseen")).toEqual([]);
 });

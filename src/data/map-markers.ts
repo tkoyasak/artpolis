@@ -2,9 +2,8 @@ import { type Category, categoryOf, entryHref } from "../lib/routes.ts";
 import { getCatalogEntries } from "./entries.ts";
 import { getVisitsByEntry } from "./status.ts";
 
-// One marker per entry, served to the vanilla map island.
-export type MapEntry = {
-  href: string; // shared key with the table row
+export type MapMarker = {
+  href: string;
   name: string;
   category: Category;
   visited: boolean;
@@ -12,9 +11,7 @@ export type MapEntry = {
   lng: number;
 };
 
-// In marker stacking order (getCatalogEntries): the map script registers
-// markers in array order and later ones paint on top.
-export async function getMapEntries(): Promise<MapEntry[]> {
+export async function getMapMarkers(): Promise<MapMarker[]> {
   const [entries, visits] = await Promise.all([getCatalogEntries(), getVisitsByEntry()]);
   return entries.map((entry) => {
     const href = entryHref(entry);

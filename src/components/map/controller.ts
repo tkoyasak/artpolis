@@ -3,7 +3,7 @@ import type { Map as MapLibreMap, Marker } from "maplibre-gl";
 // Only the worker's URL; maplibre's ESM build fetches the worker from it.
 import maplibreWorkerUrl from "maplibre-gl/dist/maplibre-gl-worker.mjs?worker&url";
 
-import type { MapEntry } from "../../data/map-entries.ts";
+import type { MapMarker } from "../../data/map-markers.ts";
 import { $hovered, isMarkerOutlined } from "../../lib/hover.ts";
 import { normalizePath } from "../../lib/routes.ts";
 import { navigateWithRowMorph } from "../../lib/row-morph.ts";
@@ -13,8 +13,7 @@ import { createMarkerElement } from "./marker.ts";
 import { createSelection } from "./selection.ts";
 
 const STYLE_URL = "https://basemaps.cartocdn.com/gl/positron-gl-style/style.json";
-// Side, in CSS px, of the detail pages' crop square.
-const FOCUS_CLIP_SIZE = 256;
+const FOCUS_CLIP_PX = 256;
 const INITIAL_CENTER: [number, number] = [130.7059, 32.8062]; // Kumamoto Castle
 const INITIAL_ZOOM = 11;
 
@@ -58,7 +57,7 @@ export function startEntriesMap(container: HTMLElement, layer: HTMLElement): voi
     for (const [key, marker] of markers) {
       const element = marker.getElement();
       element.classList.toggle(
-        "marker-active",
+        "marker-outlined",
         isMarkerOutlined(key, hovered, focused, pendingPath, path),
       );
       element.style.display = focused && key !== focused ? "none" : "";
@@ -70,14 +69,14 @@ export function startEntriesMap(container: HTMLElement, layer: HTMLElement): voi
     if (!map) return;
     const focus = currentFocus();
     layer.style.clipPath = focus
-      ? focusClipPath(map.project(focus), container.getBoundingClientRect(), FOCUS_CLIP_SIZE)
+      ? focusClipPath(map.project(focus), container.getBoundingClientRect(), FOCUS_CLIP_PX)
       : "";
   };
 
   const createMap = async (): Promise<MapLibreMap> => {
-    const [maplibregl, entries] = await Promise.all([
+    const [maplibregl, mapMarkers] = await Promise.all([
       import("maplibre-gl"),
-      fetch(MAP_MARKERS_URL).then((res) => res.json() as Promise<MapEntry[]>),
+      fetch(MAP_MARKERS_URL).then((res) => res.json() as Promise<MapMarker[]>),
     ]);
 
     maplibregl.setWorkerUrl(maplibreWorkerUrl);
@@ -95,15 +94,15 @@ export function startEntriesMap(container: HTMLElement, layer: HTMLElement): voi
     container.querySelector(".maplibregl-ctrl-attrib")?.classList.add("maplibregl-compact");
 
     // Later markers paint on top.
-    for (const entry of entries) {
-      const element = createMarkerElement(entry, {
-        enter: () => selection.hover(entry.href),
+    for (const marker of mapMarkers) {
+      const element = createMarkerElement(marker, {
+        enter: () => selection.hover(marker.href),
         leave: selection.clear,
-        activate: () => selection.activate(entry.href),
+        activate: () => selection.activate(marker.href),
       });
       markers.set(
-        entry.href,
-        new maplibregl.Marker({ element }).setLngLat([entry.lng, entry.lat]).addTo(created),
+        marker.href,
+        new maplibregl.Marker({ element }).setLngLat([marker.lng, marker.lat]).addTo(created),
       );
     }
     // Synchronous, so project() is valid for applyClip once this resolves.

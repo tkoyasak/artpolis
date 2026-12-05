@@ -1,6 +1,3 @@
-// A row's View Transition name, keyed by href (unique site-wide). On a list page apply it only to the row
-// being clicked — rows sharing a name would each become their own transition
-// group; a detail page applies it to its single row.
 export function rowTransitionName(href: string): string {
   return `row${href.replace(/[^a-zA-Z0-9]+/g, "-")}`;
 }

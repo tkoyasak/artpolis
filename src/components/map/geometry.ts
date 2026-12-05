@@ -1,9 +1,5 @@
 export type Padding = { top: number; right: number; bottom: number; left: number };
 
-// The initial camera's padding. Below sm the fixed table panel covers
-// everything above the bottom 40svh, so the frame is padded into the strip
-// under it — also on panel-less pages (a deep-linked detail page), whose
-// camera persists, by deriving the panel's bottom from the viewport.
 export function fitPadding(
   belowSm: boolean,
   panelBottom: number | null,
@@ -13,8 +9,6 @@ export function fitPadding(
   return { top: (panelBottom ?? 0.6 * viewportHeight) + 16, right: 32, bottom: 32, left: 32 };
 }
 
-// The clip-path that crops the map layer to a `side`-px square centered on the
-// focused marker's on-screen point.
 export function focusClipPath(
   point: { x: number; y: number },
   layer: { width: number; height: number },
@@ -27,8 +21,6 @@ export function focusClipPath(
   );
 }
 
-// The focused entry's coordinates from <body>'s data attributes (set by
-// Base.astro's `mapFocus`), as maplibre's [lng, lat]; null off detail pages.
 export function focusLngLat(dataset: DOMStringMap): [number, number] | null {
   const { mapLat, mapLng } = dataset;
   if (mapLat === undefined || mapLng === undefined) return null;

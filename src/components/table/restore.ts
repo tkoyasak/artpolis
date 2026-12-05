@@ -1,19 +1,8 @@
 import { normalizePath } from "../../lib/routes.ts";
 
-// Client-only. A sortable island keeps its sort in a module atom across
-// ClientRouter navigations, but the incoming page is the prerendered HTML in
-// the initial order, and the island hydrates only after the View Transition's
-// snapshot. So the incoming table is rearranged to the island's last rendered
-// state before the transition starts — its order on load, its scroll once
-// swapped: the return morph lands on the sorted slot in view, and hydration
-// finds DOM matching its first render.
-
 type TableSnapshot = {
-  // The header row's markup (sort arrows, aria-sort).
-  head: string;
-  // Row hrefs in rendered order.
-  order: string[];
-  // The page's scroll, and the panel's own (below sm).
+  headMarkup: string;
+  rowHrefs: string[];
   pageScroll: number;
   panelScroll: number;
 };
@@ -25,10 +14,15 @@ function capture(doc: Document): TableSnapshot | null {
   const panel = doc.querySelector(PANEL);
   const head = panel?.querySelector("thead tr");
   if (!panel || !head) return null;
-  const order = [...doc.querySelectorAll<HTMLElement>(`${PANEL} tbody tr`)].map(
+  const rowHrefs = [...doc.querySelectorAll<HTMLElement>(`${PANEL} tbody tr`)].map(
     (row) => row.dataset.rowHref ?? "",
   );
-  return { head: head.innerHTML, order, pageScroll: scrollY, panelScroll: panel.scrollTop };
+  return {
+    headMarkup: head.innerHTML,
+    rowHrefs,
+    pageScroll: scrollY,
+    panelScroll: panel.scrollTop,
+  };
 }
 
 function apply(doc: Document, snapshot: TableSnapshot): boolean {
@@ -38,12 +32,14 @@ function apply(doc: Document, snapshot: TableSnapshot): boolean {
   const rows = new Map(
     [...body.querySelectorAll<HTMLElement>(":scope > tr")].map((row) => [row.dataset.rowHref, row]),
   );
-  // A changed row set means a stale snapshot; keep the server's order.
-  if (rows.size !== snapshot.order.length || !snapshot.order.every((href) => rows.has(href))) {
+  if (
+    rows.size !== snapshot.rowHrefs.length ||
+    !snapshot.rowHrefs.every((href) => rows.has(href))
+  ) {
     return false;
   }
-  head.innerHTML = snapshot.head;
-  for (const href of snapshot.order) body.append(rows.get(href)!);
+  head.innerHTML = snapshot.headMarkup;
+  for (const href of snapshot.rowHrefs) body.append(rows.get(href)!);
   return true;
 }
 

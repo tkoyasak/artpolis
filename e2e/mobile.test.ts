@@ -95,7 +95,7 @@ test("with no hover, a marker's first tap selects it (ring + row outline, no nav
 
   const marker = page.locator(`.map-marker[data-href="${href}"]`);
   await marker.tap();
-  await expect(marker).toHaveClass(/marker-active/);
+  await expect(marker).toHaveClass(/marker-outlined/);
   await expect(page.locator(`tbody tr[data-row-marker="${href}"]`).first()).toHaveClass(
     /(?:^|\s)outline(?:\s|$)/,
   );
@@ -116,19 +116,19 @@ test("tapping outside the map clears the ring and disarms the two-tap latch toge
   const href = await pointableMarkerHref(page);
   const marker = page.locator(`.map-marker[data-href="${href}"]`);
   await marker.tap();
-  await expect(marker).toHaveClass(/marker-active/);
+  await expect(marker).toHaveClass(/marker-outlined/);
 
   // A tap on the panel's edge gutter: outside the map, on no row.
   const panel = await page.locator("[data-table-panel]").boundingBox();
   if (!panel) throw new Error("no panel box");
   await page.touchscreen.tap(panel.x + 2, panel.y + panel.height / 2);
-  await expect(marker).not.toHaveClass(/marker-active/);
+  await expect(marker).not.toHaveClass(/marker-outlined/);
 
   await marker.tap();
   // Give a wrongly-triggered navigation time to happen, then assert it didn't.
   await page.waitForTimeout(300);
   await expect(page).toHaveURL("/");
-  await expect(marker).toHaveClass(/marker-active/);
+  await expect(marker).toHaveClass(/marker-outlined/);
 });
 
 test("the below-sm camera opens zoomed in on Kumamoto Castle and a detail round-trip never moves it — detail pages crop, they don't move the camera", async ({

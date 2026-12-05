@@ -4,17 +4,16 @@ import { defineCollection, reference } from "astro:content";
 
 import { municipalityOf } from "./lib/address.ts";
 
-// Kumamoto Prefecture's bounding box, with a small margin.
-const LAT = { min: 32.0, max: 33.3 };
-const LNG = { min: 129.9, max: 131.4 };
+const KUMAMOTO_LAT = { min: 32.0, max: 33.3 };
+const KUMAMOTO_LNG = { min: 129.9, max: 131.4 };
 
 const catalogSchema = z
   .object({
     number: z.number().int().positive(),
     name: z.string().min(1),
     location: z.string().min(1),
-    lat: z.number().min(LAT.min).max(LAT.max),
-    lng: z.number().min(LNG.min).max(LNG.max),
+    lat: z.number().min(KUMAMOTO_LAT.min).max(KUMAMOTO_LAT.max),
+    lng: z.number().min(KUMAMOTO_LNG.min).max(KUMAMOTO_LNG.max),
     architects: z.array(z.string().min(1)),
     completedYear: z.number().int().positive().optional(),
     use: z.string().min(1),
@@ -42,7 +41,6 @@ const kap92 = defineCollection({
   schema: catalogSchema,
 });
 
-// Official-list rows with no building — their own collection, never entries.
 const excluded = defineCollection({
   loader: glob({ pattern: "*.md", base: "./src/content/projects/_excluded" }),
   schema: z.object({
@@ -52,8 +50,7 @@ const excluded = defineCollection({
   }),
 });
 
-// The glob loader slugifies the filename into the id, so a visit's filename is
-// kept to lowercase/digits/dashes and survives it unchanged.
+// The glob loader slugifies filenames into ids.
 const statusSchema = z.xor(
   [z.object({ entry: reference("projects") }), z.object({ entry: reference("kap92") })],
   "a status record's entry is one { collection, id } naming a projects or kap92 entry",
