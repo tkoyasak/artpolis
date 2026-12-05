@@ -52,17 +52,7 @@ export type DetailRow = {
   href: string;
   category: Category;
   cells: DetailCell[];
-  // Marker key when it differs from `href`: a status row highlights its
-  // *visited entry's* marker, not /status/<id>.
-  markerHref?: string;
 };
-
-// A row's View Transition name, keyed by href (unique site-wide). On a list page apply it only to the row
-// being clicked — rows sharing a name would each become their own transition
-// group; a detail page applies it to its single row.
-export function rowTransitionName(href: string): string {
-  return `row${href.replace(/[^a-zA-Z0-9]+/g, "-")}`;
-}
 
 // Colors live in global.css; the shared markup contract is table-view.tsx.
 export const outlineClass = (category: Category): string =>
@@ -116,15 +106,5 @@ if (import.meta.vitest) {
       completedYear: 2000,
     });
     expect(cells.map((cell) => cell.text)).toEqual(["1", "Foo", "2000"]);
-  });
-
-  test("a row's transition name is a CSS-safe ident: hrefs contain slashes, which view-transition-name forbids", () => {
-    const name = rowTransitionName("/projects/foo-bar");
-    expect(name).toBe("row-projects-foo-bar");
-    expect(name).toMatch(/^[a-zA-Z][a-zA-Z0-9-]*$/);
-  });
-
-  test("same-id rows in different collections get distinct transition names, so a morph can't pair the wrong rows", () => {
-    expect(rowTransitionName("/projects/foo")).not.toBe(rowTransitionName("/kap92/foo"));
   });
 }

@@ -1,10 +1,7 @@
 import { navigate } from "astro:transitions/client";
 
 import { normalizePath } from "../../data/routes.ts";
-import { rowTransitionName } from "./spec.ts";
-
-// Re-exported so TableView needn't import astro:transitions/client itself.
-export { navigate };
+import { rowTransitionName } from "./transition-name.ts";
 
 // Navigate via the ClientRouter — window.location would full-reload and
 // rebuild the persisted map. Tag the matching row on the current page first,
@@ -12,14 +9,6 @@ export { navigate };
 export function navigateWithRowMorph(href: string): void {
   rowAt(document, href)?.style.setProperty("view-transition-name", rowTransitionName(href));
   navigate(href);
-}
-
-// A modified click asks the browser for its own behavior (new tab, window,
-// download); client-side navigation must stand aside.
-export function isModifiedClick(
-  event: Pick<MouseEvent, "metaKey" | "ctrlKey" | "shiftKey" | "altKey">,
-): boolean {
-  return event.metaKey || event.ctrlKey || event.shiftKey || event.altKey;
 }
 
 const rowAt = (doc: Document, href: string) =>

@@ -1,16 +1,13 @@
+import { navigate } from "astro:transitions/client";
 import type { ComponentChildren } from "preact";
 import { useEffect, useState } from "preact/hooks";
 
 import type { Category } from "../../data/routes.ts";
-import { $hovered, isRowHighlighted } from "../../hover.ts";
+import { $hovered, isRowHighlighted } from "../linkage/hover.ts";
+import { installReturnMorph, navigateWithRowMorph } from "../linkage/row-morph.ts";
+import { rowTransitionName } from "../linkage/transition-name.ts";
 import { installTableRestore } from "./restore.ts";
-import {
-  installReturnMorph,
-  isModifiedClick,
-  navigate,
-  navigateWithRowMorph,
-} from "./row-morph.ts";
-import { type TableSpec, outlineClass, rowTransitionName, tableWidth } from "./spec.ts";
+import { type TableSpec, outlineClass, tableWidth } from "./spec.ts";
 
 // The single source of the table markup and row behaviors, so a row's two
 // morph snapshots can't drift.
@@ -140,7 +137,7 @@ function Row({ row }: { row: TableViewRow }) {
       onMouseLeave={subject ? undefined : () => $hovered.set(null)}
       onClick={(event) => {
         // Modified clicks fall through to the browser (new tab, window, download).
-        if (isModifiedClick(event)) return;
+        if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
         event.preventDefault();
         if (row.backHref !== undefined) navigate(row.backHref);
         else navigateWithRowMorph(row.href);

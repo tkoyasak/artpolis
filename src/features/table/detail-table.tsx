@@ -24,7 +24,7 @@ export default function DetailTable({
         const target = subject ? backHref : row.href;
         return {
           href: row.href,
-          markerHref: row.markerHref ?? row.href,
+          markerHref: row.href,
           category: row.category,
           backHref: subject ? backHref : undefined,
           cells: row.cells.map((cell) =>

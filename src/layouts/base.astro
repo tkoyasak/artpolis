@@ -4,6 +4,7 @@ import { ClientRouter } from "astro:transitions";
 import { normalizePath } from "../data/routes.ts";
 import { FULLSCREEN_MAP_PATHS, MAP_LAYER_ID } from "../features/map/contract.ts";
 import EntriesMap from "../features/map/entries-map.astro";
+import NavLink from "./nav-link.astro";
 
 import "../styles/global.css";
 
@@ -28,18 +29,12 @@ const ariaCurrent = (href: string): "page" | undefined => (path === href ? "page
 // (client-side-only hiding blocked clicks until the script ran).
 const fullscreenMap = FULLSCREEN_MAP_PATHS.includes(path);
 
-// `w-fit` leaves the rest of each line click-through to the map layer below;
-// `z-20` paints the text above it. Below sm the interleaved links give way to
-// the fixed nav bar; display:none keeps their transition names out of the
-// view transition there.
-const navLink = "relative z-20 hidden w-fit font-medium text-base sm:block";
-
 // The nav destinations, rendered twice: the below-sm fixed bar and the
-// interleaved desktop links.
+// interleaved desktop links (NavLink).
 const navLinks = [
-  { href: "/", label: "Kumamoto Artpolis" },
-  { href: "/status", label: "Status" },
-  { href: "/about", label: "About" },
+  { href: "/", label: "Kumamoto Artpolis", transitionName: "nav-home" },
+  { href: "/status", label: "Status", transitionName: "nav-status" },
+  { href: "/about", label: "About", transitionName: "nav-about" },
 ] as const;
 const [navHome, navStatus, navAbout] = navLinks;
 ---
@@ -89,36 +84,13 @@ const [navHome, navStatus, navAbout] = navLinks;
 
     <slot name="top" />
 
-    {/* Stable transition names so the nav links morph to their new vertical
-        position as each page injects content between them. */}
-    <a
-      href={navHome.href}
-      transition:name="nav-home"
-      aria-current={ariaCurrent(navHome.href)}
-      class:list={[navLink, "px-4 py-4 sm:px-8"]}
-    >
-      {navHome.label}
-    </a>
+    <NavLink {...navHome} ariaCurrent={ariaCurrent(navHome.href)} />
     <slot name="entry" />
 
-    <a
-      href={navStatus.href}
-      transition:name="nav-status"
-      aria-current={ariaCurrent(navStatus.href)}
-      class:list={[navLink, "px-4 py-4 sm:px-8"]}
-    >
-      {navStatus.label}
-    </a>
+    <NavLink {...navStatus} ariaCurrent={ariaCurrent(navStatus.href)} />
     <slot name="status" />
 
-    <a
-      href={navAbout.href}
-      transition:name="nav-about"
-      aria-current={ariaCurrent(navAbout.href)}
-      class:list={[navLink, "px-4 py-4 sm:px-8"]}
-    >
-      {navAbout.label}
-    </a>
+    <NavLink {...navAbout} ariaCurrent={ariaCurrent(navAbout.href)} />
     <slot name="about" />
   </body>
 </html>

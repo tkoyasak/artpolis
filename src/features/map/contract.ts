@@ -13,13 +13,3 @@ export const MARKER_COLORS: Record<Category, string> = {
   project: "#ff5031",
   kap92: "#0009f3",
 };
-
-// One marker per entry, served to the vanilla map island.
-export type MapEntry = {
-  href: string; // shared key with the table row
-  name: string;
-  category: Category;
-  visited: boolean;
-  lat: number;
-  lng: number;
-};
