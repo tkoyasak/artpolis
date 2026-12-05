@@ -8,9 +8,16 @@ morph — lives in `src/lib/`; neither island imports the other.
 
 ## Tables (`src/components/table/`)
 
+- Each table's columns are defined once, in its spec in `spec.ts`
+  (`ENTRY_TABLE`, `STATUS_TABLE`): header, desktop and below-sm widths, the
+  cell text, whether it is the name link, and the sort key and options — plus
+  the header's transition name and `home`, where a subject row goes back to.
+  The sortable island and the detail tables both render from it, so a morph
+  pair's shapes and cells can't drift.
 - **`EntryListTable.tsx`** (home catalog) and **`StatusListTable.tsx`** (`/status`
-  visit timeline) are thin column definitions over **`SortableTable.tsx`**,
-  which owns the `@tanstack/preact-table` sorting UI.
+  visit timeline) pass their spec and sort store to **`SortableTable.tsx`**,
+  which derives the `@tanstack/preact-table` columns from the spec (column ids
+  are the spec's keys).
 - Every column sorts; each table loads sorted by its first column descending —
   the order the server renders. The sort lives in a per-table module atom
   (`sortingStore`, seeded with that order), so it survives ClientRouter
@@ -19,18 +26,17 @@ morph — lives in `src/lib/`; neither island imports the other.
   see the sorted DOM (docs/findings/0011). It also restores the scroll — the
   page's, and the panel's own below sm — on `astro:after-swap`, after the
   router's reset.
-- The single-row detail-page tables and the entry pages' visit lists are
-  `EntryDetailTable.astro` / `StatusDetailTable.astro`, each hosting the
-  **`DetailTable.tsx`** island (`SortableTable`'s sibling: the same rows,
-  no sorting) with its spec.
-- Each table's shape — header label, desktop width, and below-sm width per
-  column, plus the header's transition name — is one spec in
-  `spec.ts` (`ENTRY_TABLE`, `STATUS_TABLE`), shared by the sortable
-  island and its detail counterpart.
+- The single-row detail-page tables and the entry pages' visit lists are the
+  **`DetailTable.tsx`** island (`SortableTable`'s sibling: the same rows, no
+  sorting), named by `table="entry" | "status"` rather than handed a spec.
+  `subject` makes its rows the page's own: the entry row on an entry page and
+  the visit row on `/status/<id>`. The visited entry's row on `/status/<id>`
+  and an entry page's visit list are not subjects; they click through to
+  their own pages.
 - All tables render through **`TableView.tsx`**, the single source of the
   shared markup, classes, and row behaviors (hover state, ClientRouter
-  navigation, row-morph hooks); the name cell is a plain `RowLink` anchor whose
-  click the row handles. Both the sortable island (`SortableTable`) and the
+  navigation, row-morph hooks), and of `renderCell`; the name cell is a plain
+  `RowLink` anchor whose click the row handles. Both the sortable island (`SortableTable`) and the
   detail island (`DetailTable`) hydrate `client:load`.
   `TableView`'s module installs the tables' ClientRouter hooks — the sort
   restore and the return morph — once.
@@ -69,7 +75,9 @@ docs/findings/0003).
   marker painting, and the ClientRouter listeners. `marker.ts` builds a
   marker's element — a focusable `role="button"` whose focus mirrors hover
   and whose Enter/Space activates it, like a table link; `selection.ts` owns
-  the map's writes to `$hovered` together with the touch two-tap latch.
+  the map's writes to `$hovered` together with the touch two-tap latch;
+  `map.css`, imported beside maplibre's own CSS, styles the markers and the
+  controls.
   maplibre and
   `/map-markers.json` load lazily when the map first shows (docs/findings/0001). The dynamic `import("maplibre-gl")` is what keeps
   maplibre in its own, non-preloaded chunk — there is no chunk rule
