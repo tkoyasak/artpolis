@@ -1,6 +1,6 @@
 # Routing
 
-Every page is prerendered (static Astro on Cloudflare Workers assets — docs/adr/0001).
+Every page is prerendered (static Astro on Cloudflare Workers assets).
 
 - `/` — home (table + fullscreen map)
 - `/projects/<id>`, `/kap92/<id>` — prerendered detail pages (`getStaticPaths`)
@@ -12,7 +12,7 @@ Every page is prerendered (static Astro on Cloudflare Workers assets — docs/ad
 URLs carry no trailing slash: Workers assets serve the directory-built pages at
 the slashless path and redirect the slashed form to it
 (`htmlHandling: "drop-trailing-slash"` in `cloudflare.config.ts` —
-docs/adr/0028, docs/findings/0014).
+docs/findings/0014).
 
 Astro's ClientRouter prefetch (on by default) does not remove a navigation's
 HTML round trip under the HTML's `max-age=0, must-revalidate` (docs/findings/0015).

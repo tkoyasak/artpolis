@@ -5,7 +5,7 @@
 @theme {
   --color-project: #ff5031;
   --color-kap92: #0009f3;
-  /* Japanese families named first (docs/adr/0022). */
+  /* Japanese families named first. */
   --font-sans:
     "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Noto Sans JP", "Noto Sans CJK JP",
     "Yu Gothic UI", Meiryo, sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol",
@@ -28,9 +28,8 @@
 
 /* Below sm (Tailwind's 40rem) rows fade out while sliding under the panel's
    background-less sticky header band, and fade in across an equal band at its
-   bottom (the panel's bottom padding, so the last row clears it) —
-   docs/adr/0014, docs/adr/0021. @supports-gated so
-   engines without scroll-driven animations just overlap instead of hiding
+   bottom (the panel's bottom padding, so the last row clears it).
+   @supports-gated so engines without scroll-driven animations just overlap instead of hiding
    every row (docs/findings/0009). */
 @media (width < 40rem) {
   @supports (animation-timeline: view()) {

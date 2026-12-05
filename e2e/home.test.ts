@@ -13,7 +13,7 @@ test.beforeEach(async ({ page }) => {
   await hydrated(page);
 });
 
-test("every catalog entry surfaces as a home table row linking its detail page — an entry's id is its URL (ADR 0012)", async ({
+test("every catalog entry surfaces as a home table row linking its detail page — an entry's id is its URL", async ({
   page,
 }) => {
   for (const id of projectIds) {
@@ -36,7 +36,7 @@ test("the home table shows only No./Name/Year on desktop too, matching the below
   await expect(page.locator("thead th")).toHaveText([/^No\./, /^Name/, /^Year/]);
 });
 
-test("maplibre loads as its own chunk, fetched by the map island and never head-preloaded (ADR 0004, docs/findings/0001)", async ({
+test("maplibre loads as its own chunk, fetched by the map island and never head-preloaded (docs/findings/0001)", async ({
   page,
 }) => {
   const chunk = page.waitForRequest((request) =>

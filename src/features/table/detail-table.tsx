@@ -1,8 +1,8 @@
 import type { DetailRow, TableSpec } from "./spec.ts";
 import TableView, { RowLink } from "./table-view.tsx";
 
-// The detail pages' / visit lists' table island: SortableTable minus sorting
-// (docs/adr/0011). `subject` marks the rows as the page's own subject (a detail
+// The detail pages' / visit lists' table island: SortableTable minus sorting.
+// `subject` marks the rows as the page's own subject (a detail
 // page's single row): outlined, named for the morph up front, clicking back to
 // backHref. Off, rows render list-style and click through to their own pages.
 export default function DetailTable({

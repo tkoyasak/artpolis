@@ -19,8 +19,7 @@ by hover state.
   no data module, no generation step. Excluded official rows live in
   `src/content/projects/_excluded/`.
 - **Every source filename is kebab-case**, components included
-  (`entry-list-table.tsx`); the imported name stays PascalCase
-  (docs/adr/0030).
+  (`entry-list-table.tsx`); the imported name stays PascalCase.
 - **The filename is the id and it is the URL** — a stable slug carrying no
   number; `number` is display/sort only, and entries may share one. An entry's
   links go in its Markdown body, not the frontmatter.
@@ -38,5 +37,4 @@ Everything else lives one pointer away:
 - [`docs/agents/content-model.md`](docs/agents/content-model.md) — the typed catalog, the visit records, their schema, and the id/visit-date facts in full.
 - [`docs/agents/routing.md`](docs/agents/routing.md) — the page inventory.
 - [`docs/agents/islands.md`](docs/agents/islands.md) — the table and map islands and the hover-state seam linking them (sorting + row-morph, map persistence + detail clip-crop, the subjecthood ring).
-- **`docs/adr/`** — the frozen decision log: _why_ the code is shaped this way. Bodies are never rewritten; an overturned ADR gets a `Superseded by:` marker.
 - **`docs/findings/`** — frozen empirical findings: benchmarks, browser behavior. An outdated finding gets an `Invalidated by:` marker.

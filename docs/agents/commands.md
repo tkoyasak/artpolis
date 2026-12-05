@@ -2,10 +2,9 @@
 
 Use **bun**, never npm/npx/bunx. Non-npm tools (`bun`, `node`, `betterleaks`,
 `zizmor`, `pinact`) come from `mise.toml` — bun/node pinned, the rest
-`latest`, under a 7-day `minimum_release_age` (docs/adr/0024). `vite-plus`
+`latest`, under a 7-day `minimum_release_age`. `vite-plus`
 (`vp`: Vitest, oxfmt, oxlint, git hooks) and `cf` (the Cloudflare CLI) are
-bun devDependencies; dev/build/preview stay `astro` commands
-(docs/adr/0025).
+bun devDependencies; dev/build/preview stay `astro` commands.
 
 - `bun run dev` — dev server
 - `bun run build` — production build to `dist/`
@@ -22,10 +21,9 @@ bun devDependencies; dev/build/preview stay `astro` commands
   events for repeated sorts or hovers, `FONT=` to try a font stack
   (docs/findings/0012). Compare builds by running each against its own `dist/`.
 - `bun run deploy` — build + `cf deploy dist` (Worker settings in
-  `cloudflare.config.ts`; docs/adr/0018). A push to `main` runs
+  `cloudflare.config.ts`). A push to `main` runs
   this automatically from the CI workflow's `deploy` job once `verify`
-  (check/test/e2e) is green; run it by hand only for an out-of-band deploy
-  (docs/adr/0015).
+  (check/test/e2e) is green; run it by hand only for an out-of-band deploy.
 - `bun run clean` — remove Astro caches, the Vite dep-optimizer cache
   (`node_modules/.vite`), and `dist/`. Clearing `.vite` is the fix for a dev
   server serving `504 Outdated Optimize Dep` (stale pre-bundle → islands stop

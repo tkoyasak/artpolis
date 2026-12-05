@@ -13,7 +13,7 @@ import {
 import { type TableSpec, outlineClass, rowTransitionName, tableWidth } from "./spec.ts";
 
 // The single source of the table markup and row behaviors, so a row's two
-// morph snapshots can't drift (docs/adr/0006).
+// morph snapshots can't drift.
 
 // The tables' ClientRouter hooks; idempotent, and the module is deduped.
 if (typeof document !== "undefined") {

@@ -14,7 +14,7 @@ export function fitPadding(
 }
 
 // The clip-path that crops the map layer to a `side`-px square centered on the
-// focused marker's on-screen point (docs/adr/0007).
+// focused marker's on-screen point.
 export function focusClipPath(
   point: { x: number; y: number },
   layer: { width: number; height: number },

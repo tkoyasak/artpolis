@@ -1,5 +1,5 @@
 // The map island's client half. Lazy: maplibre and the markers load on first
-// show (docs/adr/0004). The type-only imports below are erased at build, so
+// show. The type-only imports below are erased at build, so
 // they don't pull the chunk.
 import { type TransitionBeforePreparationEvent, navigate } from "astro:transitions/client";
 import type { Map as MapLibreMap, Marker } from "maplibre-gl";
@@ -18,7 +18,7 @@ const STYLE_URL = "https://basemaps.cartocdn.com/gl/positron-gl-style/style.json
 // Side (CSS px) of the square the map is cropped to on detail pages.
 const FOCUS_CLIP_SIZE = 256;
 // The initial camera opens centered on Kumamoto Castle at a fixed zoom rather
-// than fitting every marker (docs/adr/0016); entries near the edges start
+// than fitting every marker; entries near the edges start
 // off-screen — panning reveals them. fitPadding frames it panel-aware below sm.
 const INITIAL_CENTER: [number, number] = [130.7059, 32.8062]; // Kumamoto Castle
 const INITIAL_ZOOM = 11;
@@ -39,7 +39,7 @@ const currentPadding = () =>
 
 let started = false;
 
-// Runs once — the layer persists across navigation (docs/adr/0005). The camera
+// Runs once — the layer persists across navigation. The camera
 // never moves: a detail page keeps the layer put and clips it to a square
 // around the focused marker (coords on <body> data attrs).
 export function startEntriesMap(container: HTMLElement, layer: HTMLElement): void {
@@ -90,7 +90,7 @@ export function startEntriesMap(container: HTMLElement, layer: HTMLElement): voi
       return;
     }
     // Touch two-tap: the first tap takes the hover role (ring + row highlight
-    // + scroll the row into view), a second tap navigates (docs/adr/0014).
+    // + scroll the row into view), a second tap navigates.
     if (matchMedia("(hover: none)").matches && touchSelected !== href) {
       touchSelected = href;
       $hovered.set({ marker: href });
