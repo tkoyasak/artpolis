@@ -3,7 +3,8 @@
 `src/pages/index.astro` renders the Preact table island over the layout's
 persisted map layer; `getEntryRows()` (`src/data/entries.ts`) merges both
 collections into the rows. The two islands are independent, linked only by
-shared hover state (`src/hover.ts`).
+shared hover state. What both islands depend on — the hover atom and the row
+morph — lives in `src/features/linkage/`; neither island imports the other.
 
 ## Tables (`src/features/table/`)
 
@@ -41,16 +42,17 @@ ClientRouter's View Transition (its sharp edges are
 docs/findings/0003).
 
 - The header row carries its spec's `headVt`; a row's name is
-  `rowTransitionName(href)`, also in `spec.ts`. It imports no `astro:content`
-  or client-only module, so the islands and Node-side tests can import it.
-- `row-morph.ts` is the client-only half: `navigateWithRowMorph(href)`
+  `rowTransitionName(href)` (`linkage/transition-name.ts`). It imports no
+  `astro:content` or client-only module, so the islands and Node-side tests
+  can import it.
+- `linkage/row-morph.ts` is the client-only half: `navigateWithRowMorph(href)`
   names the row whose `data-row-href` matches, then `navigate()`s. Only the
-  clicked row is ever named. It also re-exports the plain `navigate` the subject
-  row uses to go back, keeping `astro:transitions/client` out of `TableView`.
+  clicked row is ever named. Both a table row and a map marker navigate
+  through it.
 - `DetailTable` names its header and subject row from first render, as
   inline styles.
 - The return trip is a document-level `astro:before-swap` listener,
-  `installReturnMorph()` in `row-morph.ts` (an island can't reach the
+  `installReturnMorph()` in `linkage/row-morph.ts` (an island can't reach the
   not-yet-swapped document): it
   names the incoming row for the page being left, adds the `outline` class so
   the snapshot carries it, drops that class off the live row on
@@ -77,18 +79,21 @@ docs/findings/0003).
   marker href ride on `<body>` data attributes (`mapFocus` → `base.astro`).
 - `contract.ts` holds what the layout, the `/map-markers.json` endpoint, CSS,
   and the controller must agree on; `geometry.ts` the pure camera geometry.
+  The marker data's shape and builder are `MapEntry` / `getMapEntries()`
+  (`src/data/map-entries.ts`); the endpoint only serializes it.
 
 ## Linkage (the seam)
 
 - Islands share hover state via the nanostores atom `$hovered`
-  (`src/hover.ts`): `marker` carries the map marker key (an entry href —
+  (`src/features/linkage/hover.ts`): `marker` carries the map marker key (an entry href —
   for a status row, its _visited entry's_), `row` the hovering row's own href.
 - Rows highlight via `isRowHighlighted`, so hovering one visit of an entry
   doesn't light its sibling visits, while hovering the marker lights them all.
   Each `TableView` row subscribes to `$hovered` itself (`useRowHighlighted`),
   holding only that boolean; the tables never subscribe, so a hover re-renders
   only the rows whose highlight flips. The detail rows join
-  the same linkage (marker key defaulting to the row's own href); a detail
+  the same linkage, each keyed to its own href — never its entry's, so an entry
+  page's subject marker doesn't light its whole visit list; a detail
   page's subject row is `pinned` outlined.
 - A marker draws its outline ring only when the entry is the _subject_ of the
   interaction; `isMarkerOutlined` gates it over (hover source × page context).

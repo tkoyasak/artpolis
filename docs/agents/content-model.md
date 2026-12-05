@@ -34,7 +34,7 @@ The glob loader slugifies each filename into the id (see the glossary's **Id**).
 `tests/catalog-data.test.ts` pins the id/URL shape and that no number is both
 catalogued and excluded.
 
-`getVisitsByEntry()` (`src/data/visits.ts`) derives visit dates for both
+`getVisitsByEntry()` (`src/data/status.ts`) derives visit dates for both
 collections, keyed by entry href (`/projects/<id>`, `/kap92/<id>`) so ids can't
 collide across collections.
 

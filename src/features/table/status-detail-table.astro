@@ -12,8 +12,6 @@ interface Props {
 
 const { rows, subject = false } = Astro.props;
 
-// No markerHref here: each row keys to its own href, so the entry page's one
-// subject marker doesn't outline its whole visit list.
 const detailRows: DetailRow[] = rows.map((row) => ({
   href: row.href,
   category: row.category,

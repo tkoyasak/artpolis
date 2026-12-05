@@ -1,7 +1,7 @@
 import { type CollectionEntry, getCollection } from "astro:content";
 
 import { type CatalogCollection, type Category, categoryOf, entryHref } from "./routes.ts";
-import { getVisitsByEntry } from "./visits.ts";
+import { getVisitsByEntry } from "./status.ts";
 
 export type CatalogEntry = CollectionEntry<"projects"> | CollectionEntry<"kap92">;
 
