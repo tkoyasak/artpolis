@@ -7,9 +7,9 @@ import type { Map as MapLibreMap, Marker } from "maplibre-gl";
 import maplibreWorkerUrl from "maplibre-gl/dist/maplibre-gl-worker.mjs?worker&url";
 
 import type { MapEntry } from "../../data/map-entries.ts";
-import { normalizePath } from "../../data/routes.ts";
-import { $hovered, isMarkerOutlined } from "../linkage/hover.ts";
-import { navigateWithRowMorph } from "../linkage/row-morph.ts";
+import { $hovered, isMarkerOutlined } from "../../lib/hover.ts";
+import { normalizePath } from "../../lib/routes.ts";
+import { navigateWithRowMorph } from "../../lib/row-morph.ts";
 import { FULLSCREEN_MAP_PATHS, MAP_MARKERS_URL, MARKER_COLORS } from "./contract.ts";
 import { fitPadding, focusClipPath, focusLngLat } from "./geometry.ts";
 

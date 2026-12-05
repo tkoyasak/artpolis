@@ -12,7 +12,7 @@ import {
 } from "@tanstack/preact-table";
 import type { WritableAtom } from "nanostores";
 
-import type { Category } from "../../data/routes.ts";
+import type { Category } from "../../lib/routes.ts";
 import type { TableSpec } from "./spec.ts";
 import TableView from "./table-view.tsx";
 

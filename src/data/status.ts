@@ -1,7 +1,7 @@
 import { type CollectionEntry, getCollection, getEntry } from "astro:content";
 
+import { type Category, categoryOf, entryHref, statusDate, statusHref } from "../lib/routes.ts";
 import type { CatalogEntry } from "./entries.ts";
-import { type Category, categoryOf, entryHref, statusDate, statusHref } from "./routes.ts";
 
 // Astro's `reference()` only shapes an id into a lookup; it never checks that
 // the entry exists.

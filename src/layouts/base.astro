@@ -1,9 +1,9 @@
 ---
 import { ClientRouter } from "astro:transitions";
 
-import { normalizePath } from "../data/routes.ts";
-import { FULLSCREEN_MAP_PATHS, MAP_LAYER_ID } from "../features/map/contract.ts";
-import EntriesMap from "../features/map/entries-map.astro";
+import { FULLSCREEN_MAP_PATHS, MAP_LAYER_ID } from "../components/map/contract.ts";
+import EntriesMap from "../components/map/entries-map.astro";
+import { normalizePath } from "../lib/routes.ts";
 import NavLink from "./nav-link.astro";
 
 import "../styles/global.css";

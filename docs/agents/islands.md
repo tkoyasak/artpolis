@@ -4,9 +4,9 @@
 persisted map layer; `getEntryRows()` (`src/data/entries.ts`) merges both
 collections into the rows. The two islands are independent, linked only by
 shared hover state. What both islands depend on — the hover atom and the row
-morph — lives in `src/features/linkage/`; neither island imports the other.
+morph — lives in `src/lib/`; neither island imports the other.
 
-## Tables (`src/features/table/`)
+## Tables (`src/components/table/`)
 
 - **`entry-list-table.tsx`** (home catalog) and **`status-list-table.tsx`** (`/status`
   visit timeline) are thin column definitions over **`sortable-table.tsx`**,
@@ -42,17 +42,17 @@ ClientRouter's View Transition (its sharp edges are
 docs/findings/0003).
 
 - The header row carries its spec's `headVt`; a row's name is
-  `rowTransitionName(href)` (`linkage/transition-name.ts`). It imports no
+  `rowTransitionName(href)` (`src/lib/transition-name.ts`). It imports no
   `astro:content` or client-only module, so the islands and Node-side tests
   can import it.
-- `linkage/row-morph.ts` is the client-only half: `navigateWithRowMorph(href)`
+- `src/lib/row-morph.ts` is the client-only half: `navigateWithRowMorph(href)`
   names the row whose `data-row-href` matches, then `navigate()`s. Only the
   clicked row is ever named. Both a table row and a map marker navigate
   through it.
 - `DetailTable` names its header and subject row from first render, as
   inline styles.
 - The return trip is a document-level `astro:before-swap` listener,
-  `installReturnMorph()` in `linkage/row-morph.ts` (an island can't reach the
+  `installReturnMorph()` in `src/lib/row-morph.ts` (an island can't reach the
   not-yet-swapped document): it
   names the incoming row for the page being left, adds the `outline` class so
   the snapshot carries it, drops that class off the live row on
@@ -61,7 +61,7 @@ docs/findings/0003).
   `data-row-marker` (the map's touch-select scrolls to it), and
   `data-row-flourish`.
 
-## Map (`src/features/map/`)
+## Map (`src/components/map/`)
 
 - **`entries-map.astro`** hosts the map container and starts
   `startEntriesMap()` from `controller.ts`, a plain client module (no
@@ -85,7 +85,7 @@ docs/findings/0003).
 ## Linkage (the seam)
 
 - Islands share hover state via the nanostores atom `$hovered`
-  (`src/features/linkage/hover.ts`): `marker` carries the map marker key (an entry href —
+  (`src/lib/hover.ts`): `marker` carries the map marker key (an entry href —
   for a status row, its _visited entry's_), `row` the hovering row's own href.
 - Rows highlight via `isRowHighlighted`, so hovering one visit of an entry
   doesn't light its sibling visits, while hovering the marker lights them all.
@@ -112,7 +112,7 @@ docs/findings/0003).
   `global.css`) — and
   the fullscreen-map pages have no page scroll. The fade's authoring is pinned by docs/findings/0007,
   docs/findings/0008, and docs/findings/0009.
-- Column widths switch to each spec column's `mobile` class (`src/features/table/spec.ts`) — in the
+- Column widths switch to each spec column's `mobile` class (`src/components/table/spec.ts`) — in the
   detail tables too, so the morph pair's shapes stay identical. The columns
   themselves are the same as on desktop: entry tables No./Name/Year, status
   Date/Name — no column is hidden with `display:none` under `table-fixed`
