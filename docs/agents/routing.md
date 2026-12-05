@@ -3,11 +3,11 @@
 Every page is prerendered (static Astro on Cloudflare Workers assets).
 
 - `/` — home (table + fullscreen map)
-- `/projects/<id>`, `/kap92/<id>` — prerendered detail pages (`getStaticPaths`)
+- `/projects/<id>`, `/kap92/<id>` — detail pages
 - `/status`, `/status/<id>` — visit timeline (also fullscreen map) / one visit's record (id is a datetime)
 - `/about` — about page
 - `/404` — Workers assets serve it for unknown paths (`not_found_handling`)
-- `/map-markers.json` — prerendered endpoint of the map marker data
+- `/map-markers.json` — the map marker data
 
 URLs carry no trailing slash: Workers assets serve the directory-built pages at
 the slashless path and redirect the slashed form to it

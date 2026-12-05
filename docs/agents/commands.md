@@ -1,14 +1,8 @@
 # Commands & toolchain
 
-Use **bun**, never npm/npx/bunx. Non-npm tools (`bun`, `node`, `betterleaks`,
-`zizmor`, `pinact`) come from `mise.toml` — bun/node pinned, the rest
-`latest`, under a 7-day `minimum_release_age`. `vite-plus`
-(`vp`: Vitest, oxfmt, oxlint, git hooks) and `cf` (the Cloudflare CLI) are
-bun devDependencies; dev/build/preview stay `astro` commands.
+`vite-plus` (`vp`: Vitest, oxfmt, oxlint, git hooks) and `cf` (the Cloudflare
+CLI) are bun devDependencies, not mise tools.
 
-- `bun run dev` — dev server
-- `bun run build` — production build to `dist/`
-- `bun run preview` — serve `dist/` (what the e2e suite runs against)
 - `bun run check` — `vp check` (oxfmt + oxlint) then `astro check`
   (TypeScript + content schema; the only type check)
 - `bun run test` — `vp test` (Vitest; invariant tests, see below)
@@ -34,9 +28,7 @@ bun devDependencies; dev/build/preview stay `astro` commands.
 The pre-commit hook (`.vite-hooks/pre-commit`, installed by `bun install`'s
 `prepare` script) runs `vp staged` — `vp check --fix` on staged files, which
 formats (incl. Markdown; sorts imports + Tailwind classes) and lints, plus
-zizmor on staged workflows — then betterleaks. Don't format/lint manually before
-a commit. Format/lint/staged config lives in `vite.config.ts`; Vitest's in
-`vitest.config.ts`.
+zizmor on staged workflows — then betterleaks.
 
 Toolchain gotchas:
 
@@ -51,14 +43,13 @@ Toolchain gotchas:
 ## Unit tests (`bun run test`)
 
 Vitest through Astro's `getViteConfig()`; import test APIs from
-`vite-plus/test`, not `vitest`. Tests pin invariants, with the
-_why_ in the test name.
+`vite-plus/test`, not `vitest`.
 
 Placement, in order of preference:
 
 1. **In-source** (`import.meta.vitest`) inside the very module they pin.
-   Production bundles carry none of it: `astro.config.ts` defines
-   `import.meta.vitest` away (`define: { "import.meta.vitest": "undefined" }`).
+   `astro.config.ts` defines `import.meta.vitest` away, so production bundles
+   carry none of it.
 2. **Colocated `*.test.ts`** for behaviors needing counterfactual fixtures
    (id collisions, dangling references) — these `vi.mock`
    `astro:content` per file with the shared in-memory module
