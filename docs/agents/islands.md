@@ -125,7 +125,8 @@ docs/findings/0003).
 - Column widths switch to each spec column's `mobile` class (`src/features/table/spec.ts`) — in the
   detail tables too, so the morph pair's shapes stay identical. The columns
   themselves are the same as on desktop: entry tables No./Name/Year, status
-  Date/Name.
+  Date/Name — no column is hidden with `display:none` under `table-fixed`
+  (docs/findings/0005).
 - The nav is one fixed horizontal bar on every page (`base.astro`); the
   interleaved desktop links are `display:none` there.
 - The map's initial camera opens centered on Kumamoto Castle at a fixed zoom,

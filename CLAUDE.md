@@ -19,7 +19,8 @@ by hover state.
   no data module, no generation step. Excluded official rows live in
   `src/content/projects/_excluded/`.
 - **Every source filename is kebab-case**, components included
-  (`entry-list-table.tsx`); the imported name stays PascalCase.
+  (`entry-list-table.tsx`); the imported name stays PascalCase
+  (docs/adr/0030).
 - **The filename is the id and it is the URL** — a stable slug carrying no
   number; `number` is display/sort only, and entries may share one. An entry's
   links go in its Markdown body, not the frontmatter.
