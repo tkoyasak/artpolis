@@ -42,7 +42,8 @@ type Props = {
 
 // Whitespace-delimited for Tailwind's scanner (docs/findings/0007).
 const CELL = "truncate py-1 pr-4 text-sm first:pl-4 max-sm:pr-2 max-sm:first:pl-2";
-const STICKY_HEAD = "max-sm:sticky max-sm:top-0 max-sm:h-(--sticky-head)";
+// On the thead, not the th: the header tr's view-transition-name traps a th z-index (docs/findings/0016).
+const STICKY_HEAD = "max-sm:sticky max-sm:top-0 max-sm:z-1";
 
 export function RowLink({ href, children }: { href: string; children: ComponentChildren }) {
   return (
@@ -77,13 +78,13 @@ export default function TableView({ spec, headers, rows, panel }: Props) {
             <col key={i} className={column.mobileClass} style={{ width: column.desktopWidth }} />
           ))}
         </colgroup>
-        <thead>
+        <thead className={panel ? STICKY_HEAD : undefined}>
           <tr className="text-left" style={{ viewTransitionName: spec.headTransitionName }}>
             {headers.map((header, i) => (
               <th
                 key={i}
                 aria-sort={header.ariaSort}
-                className={`${CELL} font-normal ${panel ? STICKY_HEAD : ""}`.trim()}
+                className={`${CELL} font-normal ${panel ? "max-sm:h-(--sticky-head)" : ""}`.trim()}
               >
                 {header.node}
               </th>
