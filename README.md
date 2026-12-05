@@ -1,4 +1,4 @@
-# kumamoto-artpolis
+# artpolis
 
 A static site cataloging the buildings and structures of the [Kumamoto
 Artpolis](https://www.pref.kumamoto.jp/soshiki/115/85889.html) architecture
