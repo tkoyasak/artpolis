@@ -5,6 +5,7 @@ import { expect, test } from "vite-plus/test";
 import { MARKER_COLORS } from "../src/components/map/contract.ts";
 
 const css = readFileSync(new URL("../src/styles/global.css", import.meta.url), "utf8");
+const mapCss = readFileSync(new URL("../src/components/map/map.css", import.meta.url), "utf8");
 
 test("global.css theme colors match the marker colors the map script hardcodes — neither build nor TS checks this", () => {
   expect(css).toContain(`--color-project: ${MARKER_COLORS.project}`);
@@ -18,6 +19,6 @@ test("--font-sans leads with a Japanese family — CJK text left to fallback pay
   expect(families[0]).toMatch(/Hiragino|Noto Sans (JP|CJK)|Yu Gothic|Meiryo/);
 });
 
-test("the .marker-active class the map script toggles exists in global.css", () => {
-  expect(css).toContain(".marker-active");
+test("the .marker-active class the map script toggles exists in map.css", () => {
+  expect(mapCss).toContain(".marker-active");
 });

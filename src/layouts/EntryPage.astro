@@ -1,8 +1,7 @@
 ---
 import { render } from "astro:content";
 
-import EntryDetailTable from "../components/table/EntryDetailTable.astro";
-import StatusDetailTable from "../components/table/StatusDetailTable.astro";
+import DetailTable from "../components/table/DetailTable.tsx";
 import { type CatalogEntry, entryMapFocus, toEntryRow } from "../data/entries.ts";
 import { toStatusRow } from "../data/status.ts";
 import Base from "./Base.astro";
@@ -24,7 +23,7 @@ const { Content } = await render(entry);
 
 <Base title={`Kumamoto Artpolis > ${entry.data.name}`} mapFocus={entryMapFocus(entry)}>
   <Fragment slot="entry">
-    <EntryDetailTable rows={[row]} />
+    <DetailTable client:load table="entry" rows={[row]} subject />
     <DetailBody>
       <Content />
     </DetailBody>
@@ -33,6 +32,6 @@ const { Content } = await render(entry);
     {/* Deliberately rendered even with zero visits: the header keeps the
         status slot's layout and its header morph pair present on
         every entry page. */}
-    <StatusDetailTable rows={visitRows} />
+    <DetailTable client:load table="status" rows={visitRows} />
   </Fragment>
 </Base>

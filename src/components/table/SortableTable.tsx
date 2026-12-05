@@ -2,6 +2,7 @@ import { useStore } from "@nanostores/preact";
 import {
   type ColumnDef,
   type SortingState,
+  createColumnHelper,
   createSortedRowModel,
   flexRender,
   rowSortingFeature,
@@ -11,39 +12,29 @@ import {
   useTable,
 } from "@tanstack/preact-table";
 import type { WritableAtom } from "nanostores";
+import { useMemo } from "preact/hooks";
 
-import type { Category } from "../../lib/routes.ts";
-import type { TableSpec } from "./spec.ts";
-import TableView from "./TableView.tsx";
+import type { TableRow, TableSpec } from "./spec.ts";
+import TableView, { renderCell } from "./TableView.tsx";
 
 // The sortable table island shared by the home catalog (EntryListTable.tsx) and
 // the /status timeline (StatusListTable.tsx): tanstack sorting over TableView, which
 // owns the markup and row behaviors (docs/agents/islands.md).
 
-// The table feature set, shared with the column helpers so column defs type-check
-// against the same features the table runs with.
-export const features = tableFeatures({
+const features = tableFeatures({
   rowSortingFeature,
   sortedRowModel: createSortedRowModel(),
   // What the auto sort resolves string columns to; numbers need no registration.
   sortFns: { alphanumeric: sortFn_alphanumeric, text: sortFn_text },
 });
 
-// What every row carries: `href` keys navigation and morphs, `category` the outline color.
-export type TableRow = {
-  href: string;
-  category: Category;
-};
-
 type Props<Row extends TableRow, GroupKey extends string> = {
   rows: Row[];
-  // Heterogeneous value types, so `any` per tanstack convention.
-  columns: ColumnDef<typeof features, Row, any>[];
   // The sort, kept across ClientRouter navigations. Its initial value is the
   // load-time sort the server renders; a returning page's HTML is rearranged
   // to the stored sort before hydration (restore.ts).
   sortingStore: WritableAtom<SortingState>;
-  spec: TableSpec;
+  spec: TableSpec<Row>;
   // Ordered row groups; sorting reorders only within a group. NoInfer makes
   // `keys` authoritative — a total function that can't drop or duplicate a row.
   groups?: { keys: readonly GroupKey[]; of: (row: Row) => NoInfer<GroupKey> };
@@ -52,15 +43,31 @@ type Props<Row extends TableRow, GroupKey extends string> = {
   markerHref?: (row: Row) => string;
 };
 
+// Heterogeneous value types, so `any` per tanstack convention.
+function columnsOf<Row extends TableRow>(
+  spec: TableSpec<Row>,
+): ColumnDef<typeof features, Row, any>[] {
+  const helper = createColumnHelper<typeof features, Row>();
+  return Object.entries(spec.columns).map(([id, column]) =>
+    helper.accessor(column.sortValue, {
+      id,
+      header: column.header,
+      cell: (info) => renderCell(column, info.row.original, info.row.original.href),
+      ...(column.sortDescFirst && { sortDescFirst: true }),
+      ...(column.sortUndefined && { sortUndefined: column.sortUndefined }),
+    }),
+  );
+}
+
 export default function SortableTable<Row extends TableRow, GroupKey extends string = string>({
   rows,
-  columns,
   sortingStore,
   spec,
   groups,
   markerHref,
 }: Props<Row, GroupKey>) {
   const sorting = useStore(sortingStore);
+  const columns = useMemo(() => columnsOf(spec), [spec]);
 
   const table = useTable({
     features,

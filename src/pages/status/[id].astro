@@ -1,8 +1,7 @@
 ---
 import { getCollection, render } from "astro:content";
 
-import EntryDetailTable from "../../components/table/EntryDetailTable.astro";
-import StatusDetailTable from "../../components/table/StatusDetailTable.astro";
+import DetailTable from "../../components/table/DetailTable.tsx";
 import { entryMapFocus, toEntryRow } from "../../data/entries.ts";
 import { getVisitedEntry, toStatusRow } from "../../data/status.ts";
 import Base from "../../layouts/Base.astro";
@@ -22,9 +21,9 @@ const { Content } = await render(entry);
 ---
 
 <Base title={`Status > ${entry.id}`} mapFocus={entryMapFocus(visitedEntry)}>
-  <EntryDetailTable slot="entry" rows={[toEntryRow(visitedEntry)]} subject={false} />
+  <DetailTable client:load slot="entry" table="entry" rows={[toEntryRow(visitedEntry)]} />
   <Fragment slot="status">
-    <StatusDetailTable rows={[row]} subject />
+    <DetailTable client:load table="status" rows={[row]} subject />
     <DetailBody>
       <Content />
     </DetailBody>

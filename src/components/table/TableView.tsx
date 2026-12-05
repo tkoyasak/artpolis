@@ -7,7 +7,7 @@ import type { Category } from "../../lib/routes.ts";
 import { installReturnMorph, navigateWithRowMorph } from "../../lib/row-morph.ts";
 import { rowTransitionName } from "../../lib/transition-name.ts";
 import { installTableRestore } from "./restore.ts";
-import { type TableSpec, outlineClass, tableWidth } from "./spec.ts";
+import { type AnyTableSpec, type TableColumn, outlineClass, tableWidth } from "./spec.ts";
 
 // The single source of the table markup and row behaviors, so a row's two
 // morph snapshots can't drift.
@@ -44,7 +44,7 @@ export type TableViewRow = {
 };
 
 type Props = {
-  spec: TableSpec;
+  spec: AnyTableSpec;
   headers: TableHeader[];
   rows: TableViewRow[];
   // The fullscreen pages' island: below sm it becomes the fixed top panel
@@ -65,6 +65,12 @@ export function RowLink({ href, children }: { href: string; children: ComponentC
       {children}
     </a>
   );
+}
+
+// A column's cell for one row; a link cell points at `href`.
+export function renderCell<Row>(column: TableColumn<Row>, row: Row, href: string) {
+  const text = column.text(row);
+  return column.link ? <RowLink href={href}>{text}</RowLink> : text;
 }
 
 export default function TableView({ spec, headers, rows, panel }: Props) {
@@ -122,27 +128,47 @@ function useRowHighlighted(href: string, markerHref: string): boolean {
   return highlighted;
 }
 
+type RowBehavior = {
+  pinned: boolean;
+  style?: { viewTransitionName: string };
+  onMouseEnter?: () => void;
+  onMouseLeave?: () => void;
+  go: () => void;
+};
+
+function rowBehavior(row: TableViewRow): RowBehavior {
+  const { backHref } = row;
+  if (backHref !== undefined) {
+    return {
+      pinned: true,
+      style: { viewTransitionName: rowTransitionName(row.href) },
+      go: () => navigate(backHref),
+    };
+  }
+  return {
+    pinned: false,
+    onMouseEnter: () => $hovered.set({ marker: row.markerHref, row: row.href }),
+    onMouseLeave: () => $hovered.set(null),
+    go: () => navigateWithRowMorph(row.href),
+  };
+}
+
 function Row({ row }: { row: TableViewRow }) {
   const highlighted = useRowHighlighted(row.href, row.markerHref);
-  const subject = row.backHref !== undefined;
+  const { pinned, go, ...handlers } = rowBehavior(row);
   return (
     <tr
       data-row-href={row.href}
       data-row-marker={row.markerHref}
       data-row-flourish={row.flourish ? "" : undefined}
-      style={subject ? { viewTransitionName: rowTransitionName(row.href) } : undefined}
-      onMouseEnter={
-        subject ? undefined : () => $hovered.set({ marker: row.markerHref, row: row.href })
-      }
-      onMouseLeave={subject ? undefined : () => $hovered.set(null)}
+      {...handlers}
       onClick={(event) => {
         // Modified clicks fall through to the browser (new tab, window, download).
         if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
         event.preventDefault();
-        if (row.backHref !== undefined) navigate(row.backHref);
-        else navigateWithRowMorph(row.href);
+        go();
       }}
-      className={rowClass(row.category, subject || highlighted)}
+      className={rowClass(row.category, pinned || highlighted)}
     >
       {row.cells.map((cell, i) => (
         <td key={i} className={CELL}>

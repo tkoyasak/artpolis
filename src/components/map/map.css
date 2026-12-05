@@ -1,0 +1,44 @@
+/* Custom map markers: color = collection (project = #ff5031, KAP'92 = #0009f3),
+   fill = visited (solid = visited, outline only = not visited). */
+.map-marker {
+  cursor: pointer;
+}
+.map-marker-dot {
+  width: 12px;
+  height: 12px;
+  border: 1px solid var(--marker-color);
+}
+.map-marker-visited {
+  background-color: var(--marker-color);
+}
+
+/* Lay the bottom-right controls (attribution badge, navigation) in a row. */
+.maplibregl-ctrl-bottom-right {
+  display: flex;
+  align-items: flex-end;
+}
+
+/* Lay the navigation buttons out horizontally. */
+.maplibregl-ctrl-bottom-right .maplibregl-ctrl-group {
+  display: flex;
+}
+.maplibregl-ctrl-bottom-right .maplibregl-ctrl-group button + button {
+  border-top: 0;
+  border-left: 1px solid #ddd;
+}
+.maplibregl-ctrl-bottom-right .maplibregl-ctrl-group button:focus:first-child {
+  border-radius: 4px 0 0 4px;
+}
+.maplibregl-ctrl-bottom-right .maplibregl-ctrl-group button:focus:last-child {
+  border-radius: 0 4px 4px 0;
+}
+
+/* Highlight when the marker or its table row is hovered: surround it with an
+   outline ring in the collection color (mirrors the table row hover). */
+.marker-active {
+  z-index: 1;
+}
+.marker-active .map-marker-dot {
+  outline: 1px solid var(--marker-color);
+  outline-offset: 5px;
+}
