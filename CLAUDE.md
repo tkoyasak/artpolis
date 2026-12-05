@@ -24,8 +24,7 @@ by hover state.
   `tests/client-boundary.test.ts`); `components/<name>/` holds UI plus the
   helpers only it uses.
 - **Components (`.astro`/`.tsx` outside `src/pages/`) are PascalCase**
-  (`EntryListTable.tsx`); every other filename is kebab-case (pinned by
-  `tests/filenames.test.ts`).
+  (`EntryListTable.tsx`); every other filename is kebab-case.
 - **The filename is the id and it is the URL** — a stable slug carrying no
   number; `number` is display/sort only, and entries may share one. An entry's
   links go in its Markdown body, not the frontmatter.
