@@ -1,5 +1,8 @@
 # Head-preloading maplibre does not make the map appear sooner
 
+Invalidated in part by: docs/findings/0010 — the separate maplibre chunk comes
+from the dynamic import, not the `manualChunks` rule; the preload result stands.
+
 Found 2026-06-16.
 
 maplibre (~1 MB) is by far the largest asset on the home page. Three loading

@@ -3,8 +3,7 @@ import { navigate } from "astro:transitions/client";
 import { normalizePath } from "../../data/routes.ts";
 import { rowTransitionName } from "./spec.ts";
 
-// Re-exported so TableView needn't import astro:transitions/client itself
-// (docs/adr/0011).
+// Re-exported so TableView needn't import astro:transitions/client itself.
 export { navigate };
 
 // Navigate via the ClientRouter — window.location would full-reload and
@@ -29,9 +28,8 @@ const rowAt = (doc: Document, href: string) =>
 let installed = false;
 
 // The return trip: on swap, name the incoming document's row for the page we
-// leave so it morphs back, then clean up (docs/adr/0006). A document-level
-// listener, since the incoming island hydrates only after the snapshot
-// (docs/adr/0011).
+// leave so it morphs back, then clean up. A document-level
+// listener, since the incoming island hydrates only after the snapshot.
 export function installReturnMorph(): void {
   if (installed) return;
   installed = true;

@@ -4,7 +4,7 @@ import { MAP_LAYER_ID } from "../src/features/map/contract.ts";
 import { contentIds, firstOf, hydrated, pointableMarkerHref, routeMapStyle } from "./helpers.ts";
 
 // The below-sm layout: a fixed top nav bar, the table as a fixed top panel
-// with its own scroll, and the map strip below it (docs/adr/0021). Pixel 7
+// with its own scroll, and the map strip below it. Pixel 7
 // emulation gives (hover: none), so the markers' two-tap select is live.
 test.use({ ...devices["Pixel 7"] });
 
@@ -14,7 +14,7 @@ test.beforeEach(async ({ page }) => {
   await routeMapStyle(page);
 });
 
-test("below sm the home table is a fixed top panel under the nav bar, leaving the bottom 40svh to the map, with no horizontal scroll (ADR 0021)", async ({
+test("below sm the home table is a fixed top panel under the nav bar, leaving the bottom 40svh to the map, with no horizontal scroll", async ({
   page,
 }) => {
   await page.goto("/");
@@ -131,7 +131,7 @@ test("tapping outside the map clears the ring and disarms the two-tap latch toge
   await expect(marker).toHaveClass(/marker-active/);
 });
 
-test("the below-sm camera opens zoomed in on Kumamoto Castle (ADR 0016) and a detail round-trip never moves it — detail pages crop, they don't move the camera (ADR 0007)", async ({
+test("the below-sm camera opens zoomed in on Kumamoto Castle and a detail round-trip never moves it — detail pages crop, they don't move the camera", async ({
   page,
 }) => {
   const total = contentIds("projects").length + contentIds("kap92").length;
@@ -174,7 +174,7 @@ test("the below-sm camera opens zoomed in on Kumamoto Castle (ADR 0016) and a de
   });
 });
 
-test("rows fade out as they slide under the background-less sticky header, instead of colliding with its text, and mirror that at the panel's bottom edge, which ends mid-screen over the map — a row is gone before the edge slices it, and the last row still clears the band (ADR 0021)", async ({
+test("rows fade out as they slide under the background-less sticky header, instead of colliding with its text, and mirror that at the panel's bottom edge, which ends mid-screen over the map — a row is gone before the edge slices it, and the last row still clears the band", async ({
   page,
 }) => {
   await page.goto("/");

@@ -54,11 +54,10 @@ Small site, deliberately over-built. A few pieces I'm happy with:
 
 ## Docs
 
-The `docs/` tree carries the project's working context and its reasoning:
+The `docs/` tree carries the project's working context and what was measured:
 
 - [`docs/agents/`](docs/agents) — current-state working context: the domain
   glossary, content model, routing, and the table/map islands.
-- [`docs/adr/`](docs/adr) — the decision log: _why_ the code is shaped this way.
 - [`docs/findings/`](docs/findings) — empirical findings: benchmarks and browser
   behavior worth not rediscovering.
 

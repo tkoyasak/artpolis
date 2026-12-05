@@ -24,7 +24,7 @@ const path = normalizePath(Astro.url.pathname);
 const ariaCurrent = (href: string): "page" | undefined => (path === href ? "page" : undefined);
 
 // The map layer lives in the layout so its maplibre instance survives
-// navigation (docs/adr/0005); hidden server-side off the fullscreen pages
+// navigation; hidden server-side off the fullscreen pages
 // (client-side-only hiding blocked clicks until the script ran).
 const fullscreenMap = FULLSCREEN_MAP_PATHS.includes(path);
 
