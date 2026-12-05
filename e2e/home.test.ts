@@ -135,6 +135,38 @@ test("a sort survives a detail round-trip, its rows already in place when the re
   ]);
 });
 
+test("the page scroll survives a detail round-trip, already in place when the return morph snapshots — the router resets it to the top on every push navigation", async ({
+  page,
+}) => {
+  await page.evaluate(() => window.scrollTo(0, 600));
+  await expect.poll(() => page.evaluate(() => scrollY)).toBe(600);
+  const target = await page.evaluate(() => {
+    const row = [...document.querySelectorAll<HTMLElement>("tbody tr")].find(
+      (r) => r.getBoundingClientRect().top > 100,
+    )!;
+    return row.dataset.rowHref!;
+  });
+
+  await page.evaluate(() => {
+    const w = window as typeof window & { snapshotScroll?: number };
+    document.addEventListener("astro:before-swap", (event) => {
+      void event.viewTransition?.ready.then(() => (w.snapshotScroll = scrollY));
+    });
+  });
+  await page.locator(`tbody tr[data-row-href="${target}"]`).click();
+  await expect(page).toHaveURL(target);
+  await page.locator(`tbody tr[data-row-href="${target}"]`).click();
+  await expect(page).toHaveURL("/");
+  await hydrated(page);
+
+  expect(
+    await page.evaluate(
+      () => (window as typeof window & { snapshotScroll?: number }).snapshotScroll,
+    ),
+  ).toBe(600);
+  expect(await page.evaluate(() => scrollY)).toBe(600);
+});
+
 test("the attribution badge sits left of the navigation control in the bottom-right corner and opens collapsed — maplibre would otherwise expand it once attributions arrive", async ({
   page,
 }) => {

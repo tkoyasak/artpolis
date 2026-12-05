@@ -15,7 +15,9 @@ shared hover state (`src/hover.ts`).
   (`sortingStore`, seeded with that order), so it survives ClientRouter
   navigations; `restore.ts` rearranges a returning page's table
   to it before the transition starts, so the return morph and hydration both
-  see the sorted DOM (docs/findings/0011).
+  see the sorted DOM (docs/findings/0011). It also restores the scroll — the
+  page's, and the panel's own below sm — on `astro:after-swap`, after the
+  router's reset.
 - The single-row detail-page tables and the entry pages' visit lists are
   `entry-detail-table.astro` / `status-detail-table.astro`, each hosting the
   **`detail-table.tsx`** island (`SortableTable`'s sibling: the same rows,

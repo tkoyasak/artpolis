@@ -174,6 +174,45 @@ test("the below-sm camera opens zoomed in on Kumamoto Castle and a detail round-
   });
 });
 
+test("the panel's own scroll survives a detail round-trip, already in place when the return morph snapshots — the incoming panel is a fresh element scrolled to its top", async ({
+  page,
+}) => {
+  await page.goto("/");
+  await hydrated(page);
+  const panel = page.locator("[data-table-panel]");
+  await panel.evaluate((el) => {
+    el.scrollTop = 400;
+  });
+  const target = await panel.evaluate((el) => {
+    const top = el.getBoundingClientRect().top + 80;
+    const row = [...el.querySelectorAll<HTMLElement>("tbody tr")].find(
+      (r) => r.getBoundingClientRect().top > top,
+    )!;
+    return row.dataset.rowHref!;
+  });
+
+  await page.evaluate(() => {
+    const w = window as typeof window & { snapshotScroll?: number };
+    document.addEventListener("astro:before-swap", (event) => {
+      void event.viewTransition?.ready.then(
+        () => (w.snapshotScroll = document.querySelector("[data-table-panel]")!.scrollTop),
+      );
+    });
+  });
+  await page.locator(`tbody tr[data-row-href="${target}"]`).tap();
+  await expect(page).toHaveURL(target);
+  await page.locator(`tbody tr[data-row-href="${target}"]`).tap();
+  await expect(page).toHaveURL("/");
+  await hydrated(page);
+
+  expect(
+    await page.evaluate(
+      () => (window as typeof window & { snapshotScroll?: number }).snapshotScroll,
+    ),
+  ).toBe(400);
+  expect(await panel.evaluate((el) => el.scrollTop)).toBe(400);
+});
+
 test("rows fade out as they slide under the background-less sticky header, instead of colliding with its text, and mirror that at the panel's bottom edge, which ends mid-screen over the map — a row is gone before the edge slices it, and the last row still clears the band", async ({
   page,
 }) => {
