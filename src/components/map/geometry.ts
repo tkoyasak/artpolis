@@ -28,7 +28,7 @@ export function focusClipPath(
 }
 
 // The focused entry's coordinates from <body>'s data attributes (set by
-// base.astro's `mapFocus`), as maplibre's [lng, lat]; null off detail pages.
+// Base.astro's `mapFocus`), as maplibre's [lng, lat]; null off detail pages.
 export function focusLngLat(dataset: DOMStringMap): [number, number] | null {
   const { mapLat, mapLng } = dataset;
   if (mapLat === undefined || mapLng === undefined) return null;

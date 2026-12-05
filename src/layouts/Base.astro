@@ -2,9 +2,9 @@
 import { ClientRouter } from "astro:transitions";
 
 import { FULLSCREEN_MAP_PATHS, MAP_LAYER_ID } from "../components/map/contract.ts";
-import EntriesMap from "../components/map/entries-map.astro";
+import EntriesMap from "../components/map/EntriesMap.astro";
 import { normalizePath } from "../lib/routes.ts";
-import NavLink from "./nav-link.astro";
+import NavLink from "./NavLink.astro";
 
 import "../styles/global.css";
 
@@ -12,7 +12,7 @@ interface Props {
   title?: string;
   description?: string;
   // Set by detail pages: the focused entry's coordinates and marker key,
-  // carried on <body> data attributes for the map script (entries-map.astro).
+  // carried on <body> data attributes for the map script (EntriesMap.astro).
   mapFocus?: { lat: number; lng: number; href: string };
 }
 

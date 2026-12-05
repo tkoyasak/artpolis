@@ -52,7 +52,7 @@ export type DetailRow = {
   cells: DetailCell[];
 };
 
-// Colors live in global.css; the shared markup contract is table-view.tsx.
+// Colors live in global.css; the shared markup contract is TableView.tsx.
 export const outlineClass = (category: Category): string =>
   category === "kap92" ? "outline-kap92" : "outline-project";
 

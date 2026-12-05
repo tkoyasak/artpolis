@@ -1,5 +1,5 @@
 import type { DetailRow, TableSpec } from "./spec.ts";
-import TableView, { RowLink } from "./table-view.tsx";
+import TableView, { RowLink } from "./TableView.tsx";
 
 // The detail pages' / visit lists' table island: SortableTable minus sorting.
 // `subject` marks the rows as the page's own subject (a detail
