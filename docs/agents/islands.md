@@ -3,21 +3,13 @@
 `src/pages/index.astro` renders the Preact table island over the layout's
 persisted map layer; `getEntryRows()` (`src/data/entries.ts`) merges both
 collections into the rows. The two islands are independent, linked only by
-shared hover state.
-
-Each island and everything only it uses live together under `src/features/`:
-`table/` and `map/`. The domain layer (`entries`, `status`, `visits`,
-`routes`, `address`) is `src/data/`; the hover state both features share is
-`src/hover.ts`; the detail page shell (`entry-page.astro`, `detail-body.astro`)
-is in `src/layouts/`.
+shared hover state (`src/hover.ts`).
 
 ## Tables (`src/features/table/`)
 
 - **`entry-list-table.tsx`** (home catalog) and **`status-list-table.tsx`** (`/status`
   visit timeline) are thin column definitions over **`sortable-table.tsx`**,
-  which owns the tanstack sorting UI. It runs `@tanstack/preact-table`
-  natively; its `features` set (sorting plus the registered sort functions) is
-  shared with the column helpers.
+  which owns the `@tanstack/preact-table` sorting UI.
 - Every column sorts; each table loads sorted by its first column descending —
   the order the server renders. The sort lives in a per-table module atom
   (`sortingStore`, seeded with that order), so it survives ClientRouter
@@ -81,12 +73,8 @@ docs/findings/0003).
   crops it to a `FOCUS_CLIP_SIZE`px square around the focused marker, shows only
   that marker, and clicking it returns home. Focus coords +
   marker href ride on `<body>` data attributes (`mapFocus` → `base.astro`).
-- Two client-safe, pure modules sit beside the controller. `contract.ts` holds
-  what the layout, the `/map-markers.json` endpoint, CSS, and the controller
-  must agree on (markers URL, `MapEntry`, layer id, fullscreen paths, marker
-  colors — pinned against `global.css` by `tests/css-contract.test.ts`).
-  `geometry.ts` holds the unit-tested geometry (`fitPadding`,
-  `focusClipPath`, `focusLngLat`).
+- `contract.ts` holds what the layout, the `/map-markers.json` endpoint, CSS,
+  and the controller must agree on; `geometry.ts` the pure camera geometry.
 
 ## Linkage (the seam)
 
@@ -102,9 +90,6 @@ docs/findings/0003).
   page's subject row is `pinned` outlined.
 - A marker draws its outline ring only when the entry is the _subject_ of the
   interaction; `isMarkerOutlined` gates it over (hover source × page context).
-- The ring is an `outline` on the inner `.map-marker-dot` in the collection
-  color; `.marker-active` (`src/styles/global.css`), toggled on the marker root,
-  applies it and raises the marker's `z-index`.
 - Hover state has to survive a client swap, and two swap behaviors fight it —
   `syncVisibility` re-seeds from the persisted markers, `pendingPath` bridges
   the in-flight ring (docs/findings/0004).
@@ -125,8 +110,6 @@ docs/findings/0003).
   themselves are the same as on desktop: entry tables No./Name/Year, status
   Date/Name — no column is hidden with `display:none` under `table-fixed`
   (docs/findings/0005).
-- The nav is one fixed horizontal bar on every page (`base.astro`); the
-  interleaved desktop links are `display:none` there.
 - The map's initial camera opens centered on Kumamoto Castle at a fixed zoom,
   not fit to every marker — desktop and below sm alike. Below
   sm the panel-aware padding frames it into the bottom 40svh strip (measured
