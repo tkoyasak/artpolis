@@ -128,7 +128,8 @@ docs/findings/0003).
   bottom, which its bottom padding reserves (scroll-driven animations in
   `global.css`) — and
   the fullscreen-map pages have no page scroll. The fade's authoring is pinned by docs/findings/0007,
-  docs/findings/0008, and docs/findings/0009.
+  docs/findings/0008, and docs/findings/0009; the sticky, raised element is the `thead`, so the
+  fading rows stay beneath it (docs/findings/0016).
 - Column widths switch to each spec column's `mobileClass` (`src/components/table/spec.ts`) — in the
   detail tables too, so the morph pair's shapes stay identical. The columns
   themselves are the same as on desktop: entry tables No./Name/Year, status

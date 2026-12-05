@@ -253,6 +253,24 @@ test("rows fade out as they slide under the background-less sticky header, inste
   expect(lastOpacity).toBe(1);
 });
 
+test("a header tap still sorts once rows have scrolled under the sticky header — a fading row is its own stacking context and would otherwise paint, and take the tap, above the header", async ({
+  page,
+}) => {
+  for (const path of ["/", "/status"]) {
+    await page.goto(path);
+    await hydrated(page);
+
+    await page.locator("[data-table-panel]").evaluate((el) => {
+      el.scrollTop = 300;
+    });
+    await page.waitForTimeout(100);
+    const lastTh = page.locator("thead th").last();
+    await lastTh.locator("button").tap({ force: true });
+    await expect(lastTh).toHaveAttribute("aria-sort", /./);
+    await expect(page).toHaveURL(path);
+  }
+});
+
 test("a detail page keeps the cropped map square below sm", async ({ page }) => {
   await page.goto(firstProjectHref);
 
