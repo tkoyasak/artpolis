@@ -1,6 +1,6 @@
 import { navigate } from "astro:transitions/client";
 
-import { normalizePath } from "../../data/routes.ts";
+import { normalizePath } from "./routes.ts";
 import { rowTransitionName } from "./transition-name.ts";
 
 // Navigate via the ClientRouter — window.location would full-reload and

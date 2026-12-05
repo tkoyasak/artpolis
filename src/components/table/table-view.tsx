@@ -2,10 +2,10 @@ import { navigate } from "astro:transitions/client";
 import type { ComponentChildren } from "preact";
 import { useEffect, useState } from "preact/hooks";
 
-import type { Category } from "../../data/routes.ts";
-import { $hovered, isRowHighlighted } from "../linkage/hover.ts";
-import { installReturnMorph, navigateWithRowMorph } from "../linkage/row-morph.ts";
-import { rowTransitionName } from "../linkage/transition-name.ts";
+import { $hovered, isRowHighlighted } from "../../lib/hover.ts";
+import type { Category } from "../../lib/routes.ts";
+import { installReturnMorph, navigateWithRowMorph } from "../../lib/row-morph.ts";
+import { rowTransitionName } from "../../lib/transition-name.ts";
 import { installTableRestore } from "./restore.ts";
 import { type TableSpec, outlineClass, tableWidth } from "./spec.ts";
 

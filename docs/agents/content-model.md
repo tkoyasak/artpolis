@@ -13,7 +13,7 @@
 An entry's body is Markdown, rendered on the detail page through `<Content />`.
 
 - **Links live in the body**, by convention under a `## 出典` heading.
-- **`municipality`** — derived from `location` (`src/data/address.ts`), not
+- **`municipality`** — derived from `location` (`src/lib/address.ts`), not
   stored. A ward-less 熊本市 address fails the build.
 
 ## Visit records

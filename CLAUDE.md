@@ -18,6 +18,11 @@ by hover state.
   `src/content/projects/` and `src/content/kap92/`, read by Astro's glob loader;
   no data module, no generation step. Excluded official rows live in
   `src/content/projects/_excluded/`.
+- **`src/` splits by what a module may import**: `data/` reads
+  `astro:content` (build-time only); `lib/` is shared code that never does,
+  nor imports `data/` beyond `import type` (pinned by
+  `tests/client-boundary.test.ts`); `components/<name>/` holds UI plus the
+  helpers only it uses.
 - **Every source filename is kebab-case**, components included
   (`entry-list-table.tsx`); the imported name stays PascalCase.
 - **The filename is the id and it is the URL** — a stable slug carrying no

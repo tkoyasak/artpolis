@@ -1,4 +1,4 @@
-import type { Category } from "../../data/routes.ts";
+import type { Category } from "../../lib/routes.ts";
 
 export const MAP_MARKERS_URL = "/map-markers.json";
 

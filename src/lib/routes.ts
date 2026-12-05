@@ -1,5 +1,4 @@
-// The id/URL-derived facts of the site, in one place (client-safe: no
-// astro:content imports).
+// The id/URL-derived facts of the site, in one place.
 
 export type CatalogCollection = "projects" | "kap92";
 export type Category = "project" | "kap92";

@@ -1,5 +1,5 @@
+import { type Category, categoryOf, entryHref } from "../lib/routes.ts";
 import { getCatalogEntries } from "./entries.ts";
-import { type Category, categoryOf, entryHref } from "./routes.ts";
 import { getVisitsByEntry } from "./status.ts";
 
 // One marker per entry, served to the vanilla map island.

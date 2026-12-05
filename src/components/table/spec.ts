@@ -1,10 +1,8 @@
 import type { EntryRow } from "../../data/entries.ts";
-import type { Category } from "../../data/routes.ts";
 import type { StatusRow } from "../../data/status.ts";
-// (type-only: entries.ts/status.ts import astro:content at runtime, which
-// must never be pulled into this client-safe module)
+import type { Category } from "../../lib/routes.ts";
 
-// Presentation types/helpers for the fixed-layout tables (client-safe).
+// Presentation types/helpers for the fixed-layout tables.
 
 export type TableColumn = {
   header: string;
