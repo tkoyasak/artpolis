@@ -65,7 +65,11 @@ docs/findings/0003).
 
 - **`EntriesMap.astro`** hosts the map container and starts
   `startEntriesMap()` from `controller.ts`, a plain client module (no
-  framework) that owns the map's state, markers, and ClientRouter listeners.
+  framework) that owns the map's lifecycle: lazy creation, the detail crop,
+  marker painting, and the ClientRouter listeners. `marker.ts` builds a
+  marker's element — a focusable `role="button"` whose focus mirrors hover
+  and whose Enter/Space activates it, like a table link; `selection.ts` owns
+  the map's writes to `$hovered` together with the touch two-tap latch.
   maplibre and
   `/map-markers.json` load lazily when the map first shows (docs/findings/0001). The dynamic `import("maplibre-gl")` is what keeps
   maplibre in its own, non-preloaded chunk — there is no chunk rule
@@ -75,7 +79,9 @@ docs/findings/0003).
   `FULLSCREEN_MAP_PATHS` (`/` and `/status`) and hidden server-side elsewhere.
 - The camera never moves: a detail page keeps the layer put and `clip-path`-
   crops it to a `FOCUS_CLIP_SIZE`px square around the focused marker, shows only
-  that marker, and clicking it returns home. Focus coords +
+  that marker, and clicking it returns home. On the map's first show over a
+  detail page the layer stays fully clipped until that crop is computed, so
+  the empty layer never blocks the page's links. Focus coords +
   marker href ride on `<body>` data attributes (`mapFocus` → `Base.astro`).
 - `contract.ts` holds what the layout, the `/map-markers.json` endpoint, CSS,
   and the controller must agree on; `geometry.ts` the pure camera geometry.
@@ -98,7 +104,7 @@ docs/findings/0003).
 - A marker draws its outline ring only when the entry is the _subject_ of the
   interaction; `isMarkerOutlined` gates it over (hover source × page context).
 - Hover state has to survive a client swap, and two swap behaviors fight it —
-  `syncVisibility` re-seeds from the persisted markers, `pendingPath` bridges
+  `onPageSwap` re-seeds from the persisted markers, `pendingPath` bridges
   the in-flight ring (docs/findings/0004).
 
 ## Below sm
