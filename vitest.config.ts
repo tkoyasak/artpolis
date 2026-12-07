@@ -3,6 +3,7 @@ import { configDefaults } from "vite-plus/test/config";
 
 export default getViteConfig({
   test: {
+    pool: "threads",
     // In-source tests (import.meta.vitest) live inside the modules they pin.
     // scripts/ entry points guard their main with import.meta.main, so
     // importing them here runs no IO.
