@@ -16,14 +16,7 @@ export const isMarkerOutlined = (
   hovered: Hovered,
   focused: string | null,
   pending: string | null,
-  path: string,
-): boolean => {
-  if (hovered !== null && key === hovered.marker) {
-    return hovered.row === undefined || hovered.row === hovered.marker;
-  }
-  if (focused !== null && key === focused) return path === focused;
-  return hovered === null && key === pending;
-};
+): boolean => key === hovered?.marker || key === focused || (hovered === null && key === pending);
 
 if (import.meta.vitest) {
   const { expect, test } = import.meta.vitest;
@@ -37,23 +30,14 @@ if (import.meta.vitest) {
     expect(isRowHighlighted(null, "/status/a", marker)).toBe(false);
   });
 
-  test("a marker rings only as an entry subject — a /status row hover and the /status/<id> page at rest suppress the ring, though a direct marker hover always rings; the home hover, the entry's own page, and the in-flight target keep it", () => {
+  test("a marker rings whenever its entry is involved — a home row hover, a /status row hover (its visited entry), a direct marker hover, the focused marker of an entry or /status/<id> page at rest, and the in-flight target", () => {
     const entry = "/projects/foo";
-    // Home catalog: a row hover (row === marker) and a direct marker hover ring it.
-    expect(isMarkerOutlined(entry, { marker: entry, row: entry }, null, null, "/")).toBe(true);
-    expect(isMarkerOutlined(entry, { marker: entry }, null, null, "/")).toBe(true);
-    // /status row hover: the row href differs from the marker key → no ring.
-    expect(
-      isMarkerOutlined(entry, { marker: entry, row: "/status/a" }, null, null, "/status"),
-    ).toBe(false);
-    // The entry's own detail page rings it; a different marker stays dark.
-    expect(isMarkerOutlined(entry, null, entry, null, entry)).toBe(true);
-    expect(isMarkerOutlined("/projects/bar", { marker: entry }, null, null, "/")).toBe(false);
-    // /status/<id>: focus is the visited entry (path !== focus), so at rest it
-    // stays dark — but hovering that marker directly still rings it.
-    expect(isMarkerOutlined(entry, null, entry, null, "/status/a")).toBe(false);
-    expect(isMarkerOutlined(entry, { marker: entry }, entry, null, "/status/a")).toBe(true);
-    // Nothing hovered: the in-flight navigation target keeps its ring.
-    expect(isMarkerOutlined(entry, null, null, entry, "/")).toBe(true);
+    expect(isMarkerOutlined(entry, { marker: entry, row: entry }, null, null)).toBe(true);
+    expect(isMarkerOutlined(entry, { marker: entry, row: "/status/a" }, null, null)).toBe(true);
+    expect(isMarkerOutlined(entry, { marker: entry }, null, null)).toBe(true);
+    expect(isMarkerOutlined("/projects/bar", { marker: entry }, null, null)).toBe(false);
+    expect(isMarkerOutlined(entry, null, entry, null)).toBe(true);
+    expect(isMarkerOutlined(entry, null, null, entry)).toBe(true);
+    expect(isMarkerOutlined(entry, null, null, null)).toBe(false);
   });
 }

@@ -37,7 +37,7 @@ export function startEntriesMap(container: HTMLElement, layer: HTMLElement): voi
   let map: MapLibreMap | null = null;
   let loading = false;
   // docs/findings/0004
-  let pendingPath: string | null = null;
+  let pendingMarker: string | null = null;
 
   const selection = createSelection({
     isTouch: () => matchMedia("(hover: none)").matches,
@@ -53,12 +53,11 @@ export function startEntriesMap(container: HTMLElement, layer: HTMLElement): voi
   const paintMarkers = () => {
     const hovered = $hovered.get();
     const focused = currentFocusHref();
-    const path = currentPath();
     for (const [key, marker] of markers) {
       const element = marker.getElement();
       element.classList.toggle(
         "marker-outlined",
-        isMarkerOutlined(key, hovered, focused, pendingPath, path),
+        isMarkerOutlined(key, hovered, focused, pendingMarker),
       );
       element.style.display = focused && key !== focused ? "none" : "";
     }
@@ -140,7 +139,7 @@ export function startEntriesMap(container: HTMLElement, layer: HTMLElement): voi
     )?.dataset.href;
 
   const onPageSwap = () => {
-    pendingPath = null;
+    pendingMarker = null;
     // docs/findings/0004
     selection.reseed(hoveredMarkerHref());
 
@@ -162,7 +161,10 @@ export function startEntriesMap(container: HTMLElement, layer: HTMLElement): voi
 
   $hovered.subscribe(paintMarkers);
   document.addEventListener("astro:before-preparation", (event) => {
-    pendingPath = normalizePath((event as TransitionBeforePreparationEvent).to.pathname);
+    const to = normalizePath((event as TransitionBeforePreparationEvent).to.pathname);
+    pendingMarker =
+      document.querySelector<HTMLElement>(`[data-row-href="${CSS.escape(to)}"]`)?.dataset
+        .rowMarker ?? to;
   });
   document.addEventListener("astro:after-swap", onPageSwap);
   onPageSwap();
