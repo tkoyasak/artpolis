@@ -112,10 +112,13 @@ docs/findings/0003).
   the same linkage, each keyed to its own href — never its entry's, so an entry
   page's subject marker doesn't light its whole visit list; a detail
   page's subject row is `pinned` outlined.
-- A marker draws its outline ring only when the entry is the _subject_ of the
-  interaction; `isMarkerOutlined` gates it over (hover source × page context).
+- A marker draws its outline ring (`isMarkerOutlined`) when it is the hovered
+  marker — from any row, including a status row's visited entry — the
+  detail page's focused marker (entry pages and `/status/<id>` alike), or the
+  in-flight navigation's target: the clicked row's `data-row-marker`, else the
+  destination path.
 - Hover state has to survive a client swap, and two swap behaviors fight it —
-  `onPageSwap` re-seeds from the persisted markers, `pendingPath` bridges
+  `onPageSwap` re-seeds from the persisted markers, `pendingMarker` bridges
   the in-flight ring (docs/findings/0004).
 
 ## Below sm
