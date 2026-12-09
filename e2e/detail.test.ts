@@ -174,18 +174,39 @@ test("detail page links are underlined in light gray, turning the entry's catego
   }
 });
 
-test("a detail page marks external links with a trailing ↗ and internal links with nothing", async ({
+test("external links, on detail pages and /about, open in a new tab and carry a trailing ↗; internal links carry nothing", async ({
   page,
 }) => {
   const after = (selector: string) =>
     page
       .locator(selector)
       .evaluateAll((links) => links.map((a) => getComputedStyle(a, "::after").content));
+  for (const path of [visitedEntryHref(visitId), "/about"]) {
+    await page.goto(path);
+    const external = page.locator('main a[href^="http"]');
+    expect(await external.count(), path).toBeGreaterThan(0);
+    for (const link of await external.all()) {
+      await expect(link, path).toHaveAttribute("target", "_blank");
+      await expect(link, path).toHaveAttribute("rel", "noopener noreferrer");
+    }
+    for (const content of await after('main a[href^="http"]')) expect(content).toContain("↗");
+  }
   await page.goto(visitedEntryHref(visitId));
-  const external = await after('main a[href^="http"]');
-  expect(external.length).toBeGreaterThan(0);
-  for (const content of external) expect(content).toContain("↗");
   const internal = await after('main a[href^="/"]');
   expect(internal.length).toBeGreaterThan(0);
   for (const content of internal) expect(content).toBe("none");
+});
+
+test("/about links are underlined in light gray, turning the text colour on hover", async ({
+  page,
+}) => {
+  await page.goto("/about");
+  const links = page.locator("main a");
+  for (const link of await links.all()) {
+    await expect(link).toHaveCSS("text-decoration-line", "underline");
+    await expect(link).toHaveCSS("text-decoration-color", "oklch(0.872 0.01 258.338)");
+  }
+  await links.first().hover();
+  const text = await links.first().evaluate((a) => getComputedStyle(a).color);
+  await expect(links.first()).toHaveCSS("text-decoration-color", text);
 });

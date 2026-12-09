@@ -25,7 +25,13 @@
     mask-image: linear-gradient(to bottom, transparent 3.5rem, black 4.5rem);
   }
 }
-[data-detail-panel] a[href^="http"]::after {
+@layer base {
+  main a {
+    @apply underline decoration-gray-300 hover:decoration-current;
+  }
+}
+
+main a[href^="http"]::after {
   content: "\2197\FE0E";
   content: "\2197\FE0E" / "";
   display: inline-block;
