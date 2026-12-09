@@ -11,7 +11,7 @@ test.beforeEach(async ({ page }) => {
   await routeMapStyle(page);
 });
 
-test("a detail page renders no table — a title and plain text instead, with a bare × Close last in the nav bar", async ({
+test("a detail page renders no table — a title and plain text instead, with an icon-only Close last in the nav bar", async ({
   page,
 }) => {
   for (const path of [firstProjectHref, visitHref]) {
@@ -26,7 +26,7 @@ test("a detail page renders no table — a title and plain text instead, with a 
         ),
       path,
     ).toEqual(["Kumamoto Artpolis", "Status", "About", "Close"]);
-    await expect(page.locator("[data-nav-bar] [data-close]"), path).toHaveText("×");
+    await expect(page.locator("[data-nav-bar] [data-close] svg"), path).toBeVisible();
     await expect(page.locator("[data-close]"), path).toHaveCSS("outline-style", "none");
   }
 });

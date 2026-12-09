@@ -38,8 +38,8 @@ carries a `view-transition-name`, so nothing morphs either way. Rows expose
 touch-select scrolls to it).
 
 A detail page passes `closeHref` to `Base.astro`, which renders the Close
-button (`data-close`, a bare "×") last in the nav bar, after About; an entry
-page's goes to `/`, a visit page's to `/status`. `DetailBody.astro` is the
+button (`data-close`, a bare Heroicons mini x-mark) last in the nav bar, after
+About; an entry page's goes to `/`, a visit page's to `/status`. `DetailBody.astro` is the
 shared layout, a fixed full-viewport `main` (`data-detail-panel`) that scrolls
 internally; its `mask-image` (`global.css`) hides content across the nav bar's
 height and fades it in over the gap below, so text scrolled up under the nav
