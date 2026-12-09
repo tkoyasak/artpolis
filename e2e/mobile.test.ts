@@ -52,8 +52,8 @@ test("below sm every page's first line of text sits at the same height under the
   const pages = [
     ["/", "thead th"],
     ["/status", "thead th"],
-    [firstProjectHref, "main h1"],
-    [`/status/${firstOf(contentIds("status"))}`, "main h1"],
+    [firstProjectHref, "[data-close]"],
+    [`/status/${firstOf(contentIds("status"))}`, "[data-close]"],
   ] as const;
   for (const [path, selector] of pages) {
     await page.goto(path);

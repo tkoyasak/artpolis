@@ -1,9 +1,9 @@
+import { navigate } from "astro:transitions/client";
 import type { ComponentChildren } from "preact";
 import { useEffect, useState } from "preact/hooks";
 
 import { $hovered, isRowHighlighted } from "../../lib/hover.ts";
 import type { Category } from "../../lib/routes.ts";
-import { navigateWithRowMorph } from "../../lib/row-morph.ts";
 import { installTableRestore } from "./restore.ts";
 import { type AnyTableSpec, type TableColumn, outlineClass, tableWidth } from "./spec.ts";
 
@@ -111,7 +111,7 @@ function Row({ row }: { row: TableViewRow }) {
       onClick={(event) => {
         if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
         event.preventDefault();
-        navigateWithRowMorph(row.href);
+        navigate(row.href);
       }}
       className={rowClass(row.category, highlighted)}
     >

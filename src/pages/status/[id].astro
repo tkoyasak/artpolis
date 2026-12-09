@@ -5,7 +5,7 @@ import { entryMapFocus } from "../../data/entries.ts";
 import { getVisitedEntry } from "../../data/status.ts";
 import Base from "../../layouts/Base.astro";
 import DetailBody from "../../layouts/DetailBody.astro";
-import { categoryOf, entryHref, statusDate, statusHref } from "../../lib/routes.ts";
+import { categoryOf, entryHref, statusDate } from "../../lib/routes.ts";
 
 export async function getStaticPaths() {
   const status = await getCollection("status");
@@ -18,15 +18,13 @@ const { Content } = await render(visit);
 ---
 
 <Base title={`Status > ${visit.id}`} mapFocus={entryMapFocus(visitedEntry)}>
-  <DetailBody
-    title={statusDate(visit.id)}
-    href={statusHref(visit.id)}
-    closeHref="/status"
-    category={categoryOf(visitedEntry.collection)}
-  >
-    <a href={entryHref(visitedEntry)} class="block font-medium hover:underline">
-      {visitedEntry.data.name}
-    </a>
+  <DetailBody closeHref="/status" category={categoryOf(visitedEntry.collection)}>
+    <Fragment slot="lines">
+      <h1 class="font-medium">{statusDate(visit.id)}</h1>
+      <a href={entryHref(visitedEntry)} class="block hover:underline">
+        {visitedEntry.data.name}
+      </a>
+    </Fragment>
     <Content />
   </DetailBody>
 </Base>

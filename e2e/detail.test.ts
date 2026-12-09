@@ -1,6 +1,5 @@
 import { expect, test } from "@playwright/test";
 
-import { rowTransitionName } from "../src/lib/transition-name.ts";
 import { contentIds, firstOf, hydrated, routeMapStyle, visitedEntryHref } from "./helpers.ts";
 
 const firstProjectHref = `/projects/${firstOf(contentIds("projects"))}`;
@@ -40,33 +39,27 @@ test("Close on an entry page goes home, and on a visit page goes to the status l
   await expect(page).toHaveURL("/status");
 });
 
-test("the Close button carries its page's row transition name, so the clicked list row morphs into it", async ({
+test("opening a detail page morphs nothing: neither the clicked row nor the Close button carries a view-transition name", async ({
   page,
 }) => {
-  await page.goto(firstProjectHref);
-  await expect(page.locator("[data-close]")).toHaveCSS(
-    "view-transition-name",
-    rowTransitionName(firstProjectHref),
-  );
-
   await page.goto("/");
   await hydrated(page);
   await page.evaluate(() => {
-    const w = window as typeof window & { names?: [string, string] };
+    const w = window as typeof window & { names?: string[] };
     document.addEventListener("astro:before-swap", (event) => {
-      const row = document.querySelector<HTMLElement>("tbody tr[style]");
-      const close = event.newDocument.querySelector<HTMLElement>("[data-close]");
-      w.names = [row?.style.viewTransitionName ?? "", close?.style.viewTransitionName ?? ""];
+      w.names = [document, event.newDocument].flatMap((doc) =>
+        [...doc.querySelectorAll<HTMLElement>("tbody tr, [data-close]")]
+          .map((el) => el.style.viewTransitionName)
+          .filter(Boolean),
+      );
     });
   });
   await page.locator(`tbody tr[data-row-href="${firstProjectHref}"]`).click();
   await expect(page).toHaveURL(firstProjectHref);
-
-  const [rowName, closeName] = (await page.evaluate(
-    () => (window as typeof window & { names?: [string, string] }).names,
-  ))!;
-  expect(rowName).toBe(rowTransitionName(firstProjectHref));
-  expect(closeName).toBe(rowName);
+  await expect(page.locator("[data-close]")).toHaveCSS("view-transition-name", "none");
+  expect(await page.evaluate(() => (window as typeof window & { names?: string[] }).names)).toEqual(
+    [],
+  );
 });
 
 test("an entry page lists its visits as links to their records; a visit page links to its entry", async ({

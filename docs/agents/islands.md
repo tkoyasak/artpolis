@@ -3,8 +3,8 @@
 `src/pages/index.astro` renders the Preact table island over the layout's
 persisted map layer; `getEntryRows()` (`src/data/entries.ts`) merges both
 collections into the rows. The two islands are independent, linked only by
-shared hover state. What both islands depend on — the hover atom and the row
-morph — lives in `src/lib/`; neither island imports the other.
+shared hover state. The hover atom lives in `src/lib/`; neither island imports
+the other.
 
 ## Tables (`src/components/table/`)
 
@@ -25,38 +25,25 @@ morph — lives in `src/lib/`; neither island imports the other.
   to it before hydration (docs/findings/0011). It also restores the panel's
   scroll on `astro:after-swap`, after the router's reset.
 - **`TableView.tsx`** is the single source of the markup, classes, and row
-  behaviors (hover state, ClientRouter navigation, row-morph hook) and of
+  behaviors (hover state, ClientRouter navigation) and of
   `renderCell`; the name cell is a plain `RowLink` anchor whose click the row
   handles. `SortableTable` hydrates `client:load`. `TableView`'s module installs
   the sort/scroll restore hook once.
 
-## Row morph
-
-Clicking a row morphs it into the detail page's Close button over the
-ClientRouter's View Transition (its sharp edges are docs/findings/0003). There
-is no return morph.
-
-- A row's name is `rowTransitionName(href)` (`src/lib/transition-name.ts`). It
-  imports no `astro:content` or client-only module, so the islands and Node-side
-  tests can import it.
-- `src/lib/row-morph.ts` is the client-only half: `navigateWithRowMorph(href)`
-  names the row whose `data-row-href` matches, then `navigate()`s. Only the
-  clicked row is ever named. Both a table row and a map marker navigate
-  through it.
-- `DetailBody.astro` renders the page's Close button (`data-close`, an
-  outlined square in the entry's category colour) named
-  `rowTransitionName(<the page's own href>)`, so it pairs with the clicked row:
-  an entry page's Close goes to `/`, a visit page's to `/status`.
-- Rows expose `data-row-href` (the morph and the e2e suite match on it) and
-  `data-row-marker` (the map's touch-select scrolls to it).
-
 ## Detail pages
 
-`DetailBody.astro` is the shared layout: a header row (Close, then the `<h1>` —
-the entry's name, or a visit's date) over plain content. An entry page
-(`EntryPage.astro`) adds a definition list (No., Year if any, 建築家, 所在地,
-用途), the Markdown body, and a "Status" list of visit-date links, omitted when
-there are none. A visit page adds a link to the visited entry, then the body.
+A row click or a marker click `navigate()`s to the detail page; no element
+carries a `view-transition-name`, so nothing morphs either way. Rows expose
+`data-row-href` (the e2e suite matches on it) and `data-row-marker` (the map's
+touch-select scrolls to it).
+
+`DetailBody.astro` is the shared layout: the Close button (`data-close`, an
+outlined square in the entry's category colour; an entry page's goes to `/`, a
+visit page's to `/status`), then the page's `lines` slot — one fact per line,
+no labels — then the content. An entry page (`EntryPage.astro`) lists its name
+(the `<h1>`), No., Year if any, architects, 所在地, 用途, then the Markdown body
+and a "Status" list of visit-date links, omitted when there are none. A visit
+page lists its date (the `<h1>`) and a link to the visited entry, then the body.
 
 ## Map (`src/components/map/`)
 

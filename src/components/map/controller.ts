@@ -6,7 +6,6 @@ import maplibreWorkerUrl from "maplibre-gl/dist/maplibre-gl-worker.mjs?worker&ur
 import type { MapMarker } from "../../data/map-markers.ts";
 import { $hovered, isMarkerOutlined } from "../../lib/hover.ts";
 import { normalizePath } from "../../lib/routes.ts";
-import { navigateWithRowMorph } from "../../lib/row-morph.ts";
 import { FULLSCREEN_MAP_PATHS, MAP_MARKERS_URL } from "./contract.ts";
 import { fitPadding, focusClipPath, focusLngLat } from "./geometry.ts";
 import { createMarkerElement } from "./marker.ts";
@@ -43,7 +42,7 @@ export function startEntriesMap(container: HTMLElement, layer: HTMLElement): voi
     isTouch: () => matchMedia("(hover: none)").matches,
     currentPath,
     goHome: () => navigate("/"),
-    goTo: navigateWithRowMorph,
+    goTo: (href) => navigate(href),
     revealRow: (href) =>
       document
         .querySelector(`[data-row-marker="${CSS.escape(href)}"]`)

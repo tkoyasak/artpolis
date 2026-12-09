@@ -34,9 +34,6 @@ Small site, deliberately over-built. A few pieces I'm happy with:
   `transition:persist` and survives page swaps instead of re-initializing. A
   detail page never moves the camera — it `clip-path`-crops the same map around
   the focused marker.
-- **Clicking a row morphs it into the detail page.** Over a View Transition,
-  only the clicked row is named, so that one row animates into the detail page's
-  Close button.
 - **Two islands linked by shared state.** The table (Preact) and the map
   (vanilla MapLibre) are independent islands with no direct coupling — the hover
   link rides entirely on one nanostore atom.
