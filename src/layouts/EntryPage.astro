@@ -38,9 +38,7 @@ const { Content } = await render(entry);
         <ul>
           {visitIds.map((id) => (
             <li>
-              <a href={statusHref(id)} class="hover:underline">
-                {statusDate(id)}
-              </a>
+              <a href={statusHref(id)}>{statusDate(id)}</a>
             </li>
           ))}
         </ul>

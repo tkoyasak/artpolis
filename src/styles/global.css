@@ -25,6 +25,12 @@
     mask-image: linear-gradient(to bottom, transparent 3.5rem, black 4.5rem);
   }
 }
+[data-detail-panel] a[href^="http"]::after {
+  content: "\2197\FE0E";
+  content: "\2197\FE0E" / "";
+  display: inline-block;
+  margin-left: 0.125em;
+}
 
 /* docs/findings/0009 */
 @supports (animation-timeline: view()) {

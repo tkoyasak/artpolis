@@ -43,7 +43,10 @@ page's goes to `/`, a visit page's to `/status`. `DetailBody.astro` is the
 shared layout, a fixed full-viewport `main` (`data-detail-panel`) that scrolls
 internally; its `mask-image` (`global.css`) hides content across the nav bar's
 height and fades it in over the gap below, so text scrolled up under the nav
-vanishes. Inside it: the title (the `<h1>`, in the entry's category colour), then the
+vanishes. Every link inside it is underlined in `gray-300`, the underline
+turning the category colour on hover; an external (`http…`) link gets a
+trailing "↗" (`global.css`), outside the underline and hidden from assistive
+tech. Inside it: the title (the `<h1>`, in the entry's category colour), then the
 page's `lines` slot — one fact per line, no labels — then the content. An entry
 page (`EntryPage.astro`) titles itself with its name and lists No., Year if
 any, architects, 所在地, 用途, then the Markdown body and a "Status" list of

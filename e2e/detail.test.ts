@@ -154,3 +154,38 @@ test("detail content scrolled up under the nav bar vanishes there, as table rows
   expect(await bluePixels(under)).toBe(0);
   expect(await page.evaluate(() => scrollY)).toBe(0);
 });
+
+test("detail page links are underlined in light gray, turning the entry's category colour on hover", async ({
+  page,
+}) => {
+  const entryHref = visitedEntryHref(visitId);
+  const color = entryHref.startsWith("/kap92/") ? "rgb(0, 9, 243)" : "rgb(255, 80, 49)";
+  const GRAY_300 = "oklch(0.872 0.01 258.338)";
+  for (const path of [entryHref, visitHref]) {
+    await page.goto(path);
+    const links = page.locator("main a");
+    expect(await links.count(), path).toBeGreaterThan(0);
+    for (const link of await links.all()) {
+      await expect(link, path).toHaveCSS("text-decoration-line", "underline");
+      await expect(link, path).toHaveCSS("text-decoration-color", GRAY_300);
+    }
+    await links.first().hover();
+    await expect(links.first(), path).toHaveCSS("text-decoration-color", color);
+  }
+});
+
+test("a detail page marks external links with a trailing ↗ and internal links with nothing", async ({
+  page,
+}) => {
+  const after = (selector: string) =>
+    page
+      .locator(selector)
+      .evaluateAll((links) => links.map((a) => getComputedStyle(a, "::after").content));
+  await page.goto(visitedEntryHref(visitId));
+  const external = await after('main a[href^="http"]');
+  expect(external.length).toBeGreaterThan(0);
+  for (const content of external) expect(content).toContain("↗");
+  const internal = await after('main a[href^="/"]');
+  expect(internal.length).toBeGreaterThan(0);
+  for (const content of internal) expect(content).toBe("none");
+});
