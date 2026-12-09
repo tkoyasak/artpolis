@@ -24,10 +24,9 @@ const lines = [
 const { Content } = await render(entry);
 ---
 
-<Base title={`Kumamoto Artpolis > ${name}`} mapFocus={entryMapFocus(entry)}>
-  <DetailBody closeHref="/" category={categoryOf(entry.collection)}>
+<Base title={`Kumamoto Artpolis > ${name}`} mapFocus={entryMapFocus(entry)} closeHref="/">
+  <DetailBody title={name} category={categoryOf(entry.collection)}>
     <Fragment slot="lines">
-      <h1 class="font-medium">{name}</h1>
       {lines.map((line) => (
         <p>{line}</p>
       ))}

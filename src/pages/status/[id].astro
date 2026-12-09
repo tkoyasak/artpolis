@@ -17,10 +17,9 @@ const visitedEntry = await getVisitedEntry(visit);
 const { Content } = await render(visit);
 ---
 
-<Base title={`Status > ${visit.id}`} mapFocus={entryMapFocus(visitedEntry)}>
-  <DetailBody closeHref="/status" category={categoryOf(visitedEntry.collection)}>
+<Base title={`Status > ${visit.id}`} mapFocus={entryMapFocus(visitedEntry)} closeHref="/status">
+  <DetailBody title={statusDate(visit.id)} category={categoryOf(visitedEntry.collection)}>
     <Fragment slot="lines">
-      <h1 class="font-medium">{statusDate(visit.id)}</h1>
       <a href={entryHref(visitedEntry)} class="block hover:underline">
         {visitedEntry.data.name}
       </a>

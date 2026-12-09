@@ -110,7 +110,7 @@ test("the below-sm camera opens zoomed in on Kumamoto Castle and a detail round-
   await page.goto(firstProjectHref);
   await expect(page.locator(".map-marker:visible")).toHaveCount(1);
 
-  await page.locator('[data-nav-bar] a[href="/"]').tap();
+  await page.locator("[data-nav-bar]").getByRole("link", { name: "Kumamoto Artpolis" }).tap();
   await expect(page).toHaveURL("/");
   await expect(page.locator(".map-marker:visible")).toHaveCount(total);
 

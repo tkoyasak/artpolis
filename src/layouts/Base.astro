@@ -11,9 +11,15 @@ interface Props {
   title?: string;
   description?: string;
   mapFocus?: { lat: number; lng: number; href: string };
+  closeHref?: string;
 }
 
-const { title = "Kumamoto Artpolis", description = "くまもとアートポリス", mapFocus } = Astro.props;
+const {
+  title = "Kumamoto Artpolis",
+  description = "くまもとアートポリス",
+  mapFocus,
+  closeHref,
+} = Astro.props;
 
 const path = normalizePath(Astro.url.pathname);
 const ariaCurrent = (href: string): "page" | undefined => (path === href ? "page" : undefined);
@@ -65,6 +71,16 @@ const navLinks = [
           {label}
         </a>
       ))}
+      {closeHref && (
+        <a
+          data-close
+          href={closeHref}
+          aria-label="Close"
+          class="pointer-events-auto text-base font-medium"
+        >
+          ×
+        </a>
+      )}
     </nav>
 
     <slot />

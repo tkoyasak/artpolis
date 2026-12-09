@@ -3,6 +3,7 @@ import { expect, test } from "@playwright/test";
 import { contentIds, firstOf, hydrated, routeMapStyle, visitedEntryHref } from "./helpers.ts";
 
 const firstProjectHref = `/projects/${firstOf(contentIds("projects"))}`;
+const firstKap92Href = `/kap92/${firstOf(contentIds("kap92"))}`;
 const visitId = firstOf(contentIds("status"));
 const visitHref = `/status/${visitId}`;
 
@@ -10,15 +11,49 @@ test.beforeEach(async ({ page }) => {
   await routeMapStyle(page);
 });
 
-test("a detail page renders no table — the Close button, a title, and plain text instead", async ({
+test("a detail page renders no table — a title and plain text instead, with a bare × Close last in the nav bar", async ({
   page,
 }) => {
   for (const path of [firstProjectHref, visitHref]) {
     await page.goto(path);
     await expect(page.locator("table"), path).toHaveCount(0);
     await expect(page.locator("main h1"), path).toHaveCount(1);
-    await expect(page.locator("[data-close]"), path).toHaveAccessibleName("Close");
+    expect(
+      await page
+        .locator("[data-nav-bar] a")
+        .evaluateAll((links) =>
+          links.map((a) => a.getAttribute("aria-label") ?? a.textContent!.trim()),
+        ),
+      path,
+    ).toEqual(["Kumamoto Artpolis", "Status", "About", "Close"]);
+    await expect(page.locator("[data-nav-bar] [data-close]"), path).toHaveText("×");
+    await expect(page.locator("[data-close]"), path).toHaveCSS("outline-style", "none");
   }
+});
+
+test("pages that are not detail pages carry no Close", async ({ page }) => {
+  for (const path of ["/", "/status", "/about"]) {
+    await page.goto(path);
+    await expect(page.locator("[data-close]"), path).toHaveCount(0);
+  }
+});
+
+test("a detail page's title is the entry name, or the visit date, in the entry's category colour", async ({
+  page,
+}) => {
+  const PROJECT = "rgb(255, 80, 49)";
+  const KAP92 = "rgb(0, 9, 243)";
+  const visitedHref = visitedEntryHref(visitId);
+  for (const [path, color] of [
+    [firstProjectHref, PROJECT],
+    [firstKap92Href, KAP92],
+    [visitHref, visitedHref.startsWith("/kap92/") ? KAP92 : PROJECT],
+  ] as const) {
+    await page.goto(path);
+    await expect(page.locator("main h1"), path).toHaveCSS("color", color);
+  }
+  await page.goto(visitHref);
+  await expect(page.locator("main h1")).toHaveText(visitId.slice(0, 10));
 });
 
 test("Close on an entry page goes home, and on a visit page goes to the status list", async ({
@@ -81,4 +116,41 @@ test("an entry page with no visits has no Status section", async ({ page }) => {
     .find((href) => !visited.has(href));
   await page.goto(unvisited!);
   await expect(page.getByRole("heading", { name: "Status", exact: true })).toHaveCount(0);
+});
+
+test("detail content scrolled up under the nav bar vanishes there, as table rows do", async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 1280, height: 200 });
+  await page.goto(firstKap92Href);
+  const title = page.locator("main h1");
+  const navBottom = (await page.locator("[data-nav-bar]").boundingBox())!.height;
+
+  const bluePixels = async (clip: { x: number; y: number; width: number; height: number }) => {
+    const png = (await page.screenshot({ clip })).toString("base64");
+    return page.evaluate(async (src) => {
+      const img = new Image();
+      img.src = `data:image/png;base64,${src}`;
+      await img.decode();
+      const ctx = new OffscreenCanvas(img.width, img.height).getContext("2d")!;
+      ctx.drawImage(img, 0, 0);
+      const { data } = ctx.getImageData(0, 0, img.width, img.height);
+      let count = 0;
+      for (let i = 0; i < data.length; i += 4) {
+        if (data[i]! < 120 && data[i + 1]! < 120 && data[i + 2]! > 200) count++;
+      }
+      return count;
+    }, png);
+  };
+
+  const before = (await title.boundingBox())!;
+  expect(await bluePixels(before)).toBeGreaterThan(0);
+
+  await page
+    .locator("[data-detail-panel]")
+    .evaluate((panel, by) => panel.scrollBy(0, by), before.y - navBottom / 4);
+  const under = (await title.boundingBox())!;
+  expect(under.y + under.height).toBeLessThanOrEqual(navBottom);
+  expect(await bluePixels(under)).toBe(0);
+  expect(await page.evaluate(() => scrollY)).toBe(0);
 });
