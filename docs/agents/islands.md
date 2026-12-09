@@ -37,13 +37,16 @@ carries a `view-transition-name`, so nothing morphs either way. Rows expose
 `data-row-href` (the e2e suite matches on it) and `data-row-marker` (the map's
 touch-select scrolls to it).
 
-`DetailBody.astro` is the shared layout: the Close button (`data-close`, an
-outlined square in the entry's category colour; an entry page's goes to `/`, a
-visit page's to `/status`), then the page's `lines` slot — one fact per line,
-no labels — then the content. An entry page (`EntryPage.astro`) lists its name
-(the `<h1>`), No., Year if any, architects, 所在地, 用途, then the Markdown body
-and a "Status" list of visit-date links, omitted when there are none. A visit
-page lists its date (the `<h1>`) and a link to the visited entry, then the body.
+A detail page passes `closeHref` to `Base.astro`, which renders the Close
+button (`data-close`, a bare "×") last in the nav bar, after About; an entry
+page's goes to `/`, a visit page's to `/status`. `DetailBody.astro` is the
+shared layout: the title (the `<h1>`, in the entry's category colour), then the
+page's `lines` slot — one fact per line, no labels — then the content. An entry
+page (`EntryPage.astro`) titles itself with its name and lists No., Year if
+any, architects, 所在地, 用途, then the Markdown body and a "Status" list of
+visit-date links, omitted when there are none. A visit page titles itself with
+its date, coloured by the visited entry's category, and links to that entry,
+then the body.
 
 ## Map (`src/components/map/`)
 

@@ -1,25 +1,21 @@
 ---
-import { outlineClass } from "../components/table/spec.ts";
 import type { Category } from "../lib/routes.ts";
 
 interface Props {
-  closeHref: string;
+  title: string;
   category: Category;
 }
 
-const { closeHref, category } = Astro.props;
+const { title, category } = Astro.props;
 ---
 
-<main class="pointer-events-none relative max-w-2xl px-4 pt-3 pb-4 text-sm sm:px-12">
+<main class="pointer-events-none relative max-w-2xl px-4 py-4 text-sm sm:px-12">
   <div class="pointer-events-auto space-y-4">
-    <a
-      data-close
-      href={closeHref}
-      aria-label="Close"
-      class={`flex size-7 items-center justify-center text-sm leading-none outline -outline-offset-1 ${outlineClass(category)}`}
+    <h1
+      class={`text-xl leading-6.5 font-medium ${category === "kap92" ? "text-kap92" : "text-project"}`}
     >
-      ×
-    </a>
+      {title}
+    </h1>
     <div>
       <slot name="lines" />
     </div>

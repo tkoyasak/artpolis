@@ -3,6 +3,7 @@ import { expect, test } from "@playwright/test";
 import { contentIds, firstOf, hydrated, routeMapStyle, visitedEntryHref } from "./helpers.ts";
 
 const firstProjectHref = `/projects/${firstOf(contentIds("projects"))}`;
+const firstKap92Href = `/kap92/${firstOf(contentIds("kap92"))}`;
 const visitId = firstOf(contentIds("status"));
 const visitHref = `/status/${visitId}`;
 
@@ -10,15 +11,49 @@ test.beforeEach(async ({ page }) => {
   await routeMapStyle(page);
 });
 
-test("a detail page renders no table — the Close button, a title, and plain text instead", async ({
+test("a detail page renders no table — a title and plain text instead, with a bare × Close last in the nav bar", async ({
   page,
 }) => {
   for (const path of [firstProjectHref, visitHref]) {
     await page.goto(path);
     await expect(page.locator("table"), path).toHaveCount(0);
     await expect(page.locator("main h1"), path).toHaveCount(1);
-    await expect(page.locator("[data-close]"), path).toHaveAccessibleName("Close");
+    expect(
+      await page
+        .locator("[data-nav-bar] a")
+        .evaluateAll((links) =>
+          links.map((a) => a.getAttribute("aria-label") ?? a.textContent!.trim()),
+        ),
+      path,
+    ).toEqual(["Kumamoto Artpolis", "Status", "About", "Close"]);
+    await expect(page.locator("[data-nav-bar] [data-close]"), path).toHaveText("×");
+    await expect(page.locator("[data-close]"), path).toHaveCSS("outline-style", "none");
   }
+});
+
+test("pages that are not detail pages carry no Close", async ({ page }) => {
+  for (const path of ["/", "/status", "/about"]) {
+    await page.goto(path);
+    await expect(page.locator("[data-close]"), path).toHaveCount(0);
+  }
+});
+
+test("a detail page's title is the entry name, or the visit date, in the entry's category colour", async ({
+  page,
+}) => {
+  const PROJECT = "rgb(255, 80, 49)";
+  const KAP92 = "rgb(0, 9, 243)";
+  const visitedHref = visitedEntryHref(visitId);
+  for (const [path, color] of [
+    [firstProjectHref, PROJECT],
+    [firstKap92Href, KAP92],
+    [visitHref, visitedHref.startsWith("/kap92/") ? KAP92 : PROJECT],
+  ] as const) {
+    await page.goto(path);
+    await expect(page.locator("main h1"), path).toHaveCSS("color", color);
+  }
+  await page.goto(visitHref);
+  await expect(page.locator("main h1")).toHaveText(visitId.slice(0, 10));
 });
 
 test("Close on an entry page goes home, and on a visit page goes to the status list", async ({
