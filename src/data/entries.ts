@@ -15,6 +15,7 @@ export type EntryRow = {
   category: Category;
   number: number;
   name: string;
+  architects: string[];
   completedYear: number | null;
 };
 
@@ -41,6 +42,7 @@ export function toEntryRow(entry: CatalogEntry): EntryRow {
     category: categoryOf(entry.collection),
     number: entry.data.number,
     name: entry.data.name,
+    architects: entry.data.architects,
     completedYear: entry.data.completedYear ?? null,
   };
 }

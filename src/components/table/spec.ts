@@ -47,6 +47,13 @@ export const ENTRY_TABLE = {
       link: true,
       sortValue: (row) => row.name,
     },
+    architects: {
+      header: "Architect",
+      desktopWidth: "16rem",
+      mobileClass: "max-sm:w-28!",
+      text: (row) => row.architects.join("、"),
+      sortValue: (row) => row.architects.join("、"),
+    },
     completedYear: {
       header: "Year",
       desktopWidth: "6rem",
@@ -114,9 +121,22 @@ if (import.meta.vitest) {
       category: "kap92",
       number: 1,
       name: "Foo",
+      architects: [],
       completedYear: null,
     };
     expect(ENTRY_TABLE.columns.completedYear.text(row)).toBe("");
+  });
+
+  test("the Architect column joins several architects with 、, as the prefecture's own tables do", () => {
+    const row: EntryRow = {
+      href: "/projects/foo",
+      category: "project",
+      number: 1,
+      name: "Foo",
+      architects: ["A", "B"],
+      completedYear: 2000,
+    };
+    expect(ENTRY_TABLE.columns.architects.text(row)).toBe("A、B");
   });
 
   test("the Date column shows the date but sorts on the full visit id, so same-day visits keep their time order", () => {
