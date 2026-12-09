@@ -17,6 +17,15 @@
   --sticky-head: 1.75rem;
 }
 
+[data-detail-panel] {
+  mask-image: linear-gradient(to bottom, transparent 3rem, black 4rem);
+}
+@media (width >= 40rem) {
+  [data-detail-panel] {
+    mask-image: linear-gradient(to bottom, transparent 3.5rem, black 4.5rem);
+  }
+}
+
 /* docs/findings/0009 */
 @supports (animation-timeline: view()) {
   [data-table-panel] tbody tr {

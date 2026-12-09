@@ -9,8 +9,11 @@ interface Props {
 const { title, category } = Astro.props;
 ---
 
-<main class="pointer-events-none relative max-w-2xl px-4 py-4 text-sm sm:px-12">
-  <div class="pointer-events-auto space-y-4">
+<main
+  data-detail-panel
+  class="pointer-events-none fixed inset-0 overflow-y-auto px-4 pt-16 pb-4 text-sm sm:px-12 sm:pt-18"
+>
+  <div class="pointer-events-auto max-w-2xl space-y-4">
     <h1
       class={`text-xl leading-6.5 font-light ${category === "kap92" ? "text-kap92" : "text-project"}`}
     >

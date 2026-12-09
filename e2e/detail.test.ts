@@ -117,3 +117,40 @@ test("an entry page with no visits has no Status section", async ({ page }) => {
   await page.goto(unvisited!);
   await expect(page.getByRole("heading", { name: "Status", exact: true })).toHaveCount(0);
 });
+
+test("detail content scrolled up under the nav bar vanishes there, as table rows do", async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 1280, height: 200 });
+  await page.goto(firstKap92Href);
+  const title = page.locator("main h1");
+  const navBottom = (await page.locator("[data-nav-bar]").boundingBox())!.height;
+
+  const bluePixels = async (clip: { x: number; y: number; width: number; height: number }) => {
+    const png = (await page.screenshot({ clip })).toString("base64");
+    return page.evaluate(async (src) => {
+      const img = new Image();
+      img.src = `data:image/png;base64,${src}`;
+      await img.decode();
+      const ctx = new OffscreenCanvas(img.width, img.height).getContext("2d")!;
+      ctx.drawImage(img, 0, 0);
+      const { data } = ctx.getImageData(0, 0, img.width, img.height);
+      let count = 0;
+      for (let i = 0; i < data.length; i += 4) {
+        if (data[i]! < 120 && data[i + 1]! < 120 && data[i + 2]! > 200) count++;
+      }
+      return count;
+    }, png);
+  };
+
+  const before = (await title.boundingBox())!;
+  expect(await bluePixels(before)).toBeGreaterThan(0);
+
+  await page
+    .locator("[data-detail-panel]")
+    .evaluate((panel, by) => panel.scrollBy(0, by), before.y - navBottom / 4);
+  const under = (await title.boundingBox())!;
+  expect(under.y + under.height).toBeLessThanOrEqual(navBottom);
+  expect(await bluePixels(under)).toBe(0);
+  expect(await page.evaluate(() => scrollY)).toBe(0);
+});
