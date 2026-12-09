@@ -55,7 +55,7 @@ export default function TableView({ spec, headers, rows }: Props) {
   return (
     <section
       data-table-panel
-      className="fixed inset-x-0 top-15 bottom-[40svh] overflow-y-auto px-2 pb-(--sticky-head) sm:inset-x-auto sm:top-14 sm:bottom-0 sm:left-8 sm:w-fit sm:max-w-[calc(100%-4rem)] sm:overflow-x-auto sm:px-0"
+      className="fixed inset-x-0 top-15 bottom-[40svh] overflow-y-auto px-2 pb-(--sticky-head) sm:inset-x-auto sm:top-17 sm:bottom-0 sm:left-8 sm:w-fit sm:max-w-[calc(100%-4rem)] sm:overflow-x-auto sm:px-0"
     >
       <table
         className="table-fixed border-collapse text-base max-sm:w-full!"

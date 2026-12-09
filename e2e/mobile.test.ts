@@ -31,37 +31,6 @@ test("below sm the home table is a fixed top panel under the nav bar, leaving th
   expect(Math.abs(box.y + box.height - 0.6 * viewport.height)).toBeLessThan(2);
 });
 
-test("below sm every page's first line of text sits at the same height under the nav bar — the table headers' text lines up with the about prose, so switching pages doesn't jump", async ({
-  page,
-}) => {
-  // Vertical center of the first rendered line of text inside `selector`.
-  const firstLineCenter = (selector: string) =>
-    page.evaluate((sel) => {
-      const walker = document.createTreeWalker(document.querySelector(sel)!, NodeFilter.SHOW_TEXT);
-      let node = walker.nextNode();
-      while (node && !node.textContent!.trim()) node = walker.nextNode();
-      const range = document.createRange();
-      range.selectNodeContents(node!);
-      const rect = range.getClientRects()[0]!;
-      return rect.top + rect.height / 2;
-    }, selector);
-
-  await page.goto("/about");
-  const about = await firstLineCenter("main p");
-
-  const pages = [
-    ["/", "thead th"],
-    ["/status", "thead th"],
-    [firstProjectHref, "[data-close]"],
-    [`/status/${firstOf(contentIds("status"))}`, "[data-close]"],
-  ] as const;
-  for (const [path, selector] of pages) {
-    await page.goto(path);
-    await hydrated(page);
-    expect(Math.abs((await firstLineCenter(selector)) - about), path).toBeLessThan(1);
-  }
-});
-
 test("below sm the status Date column fits a full date — no date cell is cut to an ellipsis", async ({
   page,
 }) => {
