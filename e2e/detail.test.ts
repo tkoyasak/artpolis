@@ -11,7 +11,7 @@ test.beforeEach(async ({ page }) => {
   await routeMapStyle(page);
 });
 
-test("a detail page renders no table — a title and plain text instead, with a bare × Close last in the nav bar", async ({
+test("a detail page renders no table — a title and plain text instead, with an icon-only Close last in the nav bar", async ({
   page,
 }) => {
   for (const path of [firstProjectHref, visitHref]) {
@@ -26,7 +26,7 @@ test("a detail page renders no table — a title and plain text instead, with a 
         ),
       path,
     ).toEqual(["Kumamoto Artpolis", "Status", "About", "Close"]);
-    await expect(page.locator("[data-nav-bar] [data-close]"), path).toHaveText("×");
+    await expect(page.locator("[data-nav-bar] [data-close] svg"), path).toBeVisible();
     await expect(page.locator("[data-close]"), path).toHaveCSS("outline-style", "none");
   }
 });
@@ -153,4 +153,78 @@ test("detail content scrolled up under the nav bar vanishes there, as table rows
   expect(under.y + under.height).toBeLessThanOrEqual(navBottom);
   expect(await bluePixels(under)).toBe(0);
   expect(await page.evaluate(() => scrollY)).toBe(0);
+});
+
+test("detail page links are underlined in light gray, turning the entry's category colour on hover", async ({
+  page,
+}) => {
+  const entryHref = visitedEntryHref(visitId);
+  const color = entryHref.startsWith("/kap92/") ? "rgb(0, 9, 243)" : "rgb(255, 80, 49)";
+  const GRAY_300 = "oklch(0.872 0.01 258.338)";
+  for (const path of [entryHref, visitHref]) {
+    await page.goto(path);
+    const links = page.locator("main a");
+    expect(await links.count(), path).toBeGreaterThan(0);
+    for (const link of await links.all()) {
+      await expect(link, path).toHaveCSS("text-decoration-line", "underline");
+      await expect(link, path).toHaveCSS("text-decoration-color", GRAY_300);
+    }
+    await links.first().hover();
+    await expect(links.first(), path).toHaveCSS("text-decoration-color", color);
+  }
+});
+
+test("external links, on detail pages and /about, open in a new tab and carry a trailing icon; internal links carry nothing", async ({
+  page,
+}) => {
+  const after = (selector: string) =>
+    page.locator(selector).evaluateAll((links) =>
+      links.map((a) => {
+        const style = getComputedStyle(a, "::after");
+        return { content: style.content, mask: style.maskImage };
+      }),
+    );
+  for (const path of [visitedEntryHref(visitId), "/about"]) {
+    await page.goto(path);
+    const external = page.locator('main a[href^="http"]');
+    expect(await external.count(), path).toBeGreaterThan(0);
+    for (const link of await external.all()) {
+      await expect(link, path).toHaveAttribute("target", "_blank");
+      await expect(link, path).toHaveAttribute("rel", "noopener noreferrer");
+    }
+    for (const { mask } of await after('main a[href^="http"]')) expect(mask).toContain("svg");
+  }
+  await page.goto(visitedEntryHref(visitId));
+  const internal = await after('main a[href^="/"]');
+  expect(internal.length).toBeGreaterThan(0);
+  for (const { content } of internal) expect(content).toBe("none");
+});
+
+test("/about links are underlined in light gray, turning the text colour on hover", async ({
+  page,
+}) => {
+  await page.goto("/about");
+  const links = page.locator("main a");
+  for (const link of await links.all()) {
+    await expect(link).toHaveCSS("text-decoration-line", "underline");
+    await expect(link).toHaveCSS("text-decoration-color", "oklch(0.872 0.01 258.338)");
+  }
+  await links.first().hover();
+  const text = await links.first().evaluate((a) => getComputedStyle(a).color);
+  await expect(links.first()).toHaveCSS("text-decoration-color", text);
+});
+
+test("an entry page's Status heading sits as far above its list as the body's headings do", async ({
+  page,
+}) => {
+  await page.goto(visitedEntryHref(visitId));
+  const gap = (heading: string) =>
+    page
+      .locator("main h2", { hasText: heading })
+      .evaluate(
+        (h) => h.nextElementSibling!.getBoundingClientRect().top - h.getBoundingClientRect().bottom,
+      );
+  const statusGap = await gap("Status");
+  expect(statusGap).toBeGreaterThan(0);
+  expect(statusGap).toBe(await gap("出典"));
 });

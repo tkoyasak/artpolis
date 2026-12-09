@@ -33,14 +33,12 @@ const { Content } = await render(entry);
     </Fragment>
     <Content />
     {visitIds.length > 0 && (
-      <section>
+      <section class="space-y-4">
         <h2>Status</h2>
         <ul>
           {visitIds.map((id) => (
             <li>
-              <a href={statusHref(id)} class="hover:underline">
-                {statusDate(id)}
-              </a>
+              <a href={statusHref(id)}>{statusDate(id)}</a>
             </li>
           ))}
         </ul>
