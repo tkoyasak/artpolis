@@ -11,7 +11,9 @@ const { title, category } = Astro.props;
 
 <main class="pointer-events-none relative max-w-2xl px-4 py-4 text-sm sm:px-12">
   <div class="pointer-events-auto space-y-4">
-    <h1 class={`text-xl leading-6.5 ${category === "kap92" ? "text-kap92" : "text-project"}`}>
+    <h1
+      class={`text-xl leading-6.5 font-light ${category === "kap92" ? "text-kap92" : "text-project"}`}
+    >
       {title}
     </h1>
     <div>
