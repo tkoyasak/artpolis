@@ -46,8 +46,8 @@ height and fades it in over the gap below, so text scrolled up under the nav
 vanishes. Links in any `main` (detail pages and `/about`) are underlined in
 `gray-300`, turning the text colour on hover (`global.css`, base layer);
 `DetailBody` overrides the hover with the category colour. An external
-(`http…`) link in a `main` gets a trailing "↗" outside the underline, hidden
-from assistive tech, and Markdown external links open in a new tab
+(`http…`) link in a `main` gets a trailing icon (Heroicons mini
+arrow-top-right-on-square, a CSS mask) outside the underline, and Markdown external links open in a new tab
 (a Sätteri hast plugin in `astro.config.ts`). Inside it: the title (the
 `<h1>`, in the entry's category colour), then the page's `lines` slot — one fact per line, no labels — then the content. An entry
 page (`EntryPage.astro`) titles itself with its name and lists No., Year if

@@ -174,13 +174,16 @@ test("detail page links are underlined in light gray, turning the entry's catego
   }
 });
 
-test("external links, on detail pages and /about, open in a new tab and carry a trailing ↗; internal links carry nothing", async ({
+test("external links, on detail pages and /about, open in a new tab and carry a trailing icon; internal links carry nothing", async ({
   page,
 }) => {
   const after = (selector: string) =>
-    page
-      .locator(selector)
-      .evaluateAll((links) => links.map((a) => getComputedStyle(a, "::after").content));
+    page.locator(selector).evaluateAll((links) =>
+      links.map((a) => {
+        const style = getComputedStyle(a, "::after");
+        return { content: style.content, mask: style.maskImage };
+      }),
+    );
   for (const path of [visitedEntryHref(visitId), "/about"]) {
     await page.goto(path);
     const external = page.locator('main a[href^="http"]');
@@ -189,12 +192,12 @@ test("external links, on detail pages and /about, open in a new tab and carry a 
       await expect(link, path).toHaveAttribute("target", "_blank");
       await expect(link, path).toHaveAttribute("rel", "noopener noreferrer");
     }
-    for (const content of await after('main a[href^="http"]')) expect(content).toContain("↗");
+    for (const { mask } of await after('main a[href^="http"]')) expect(mask).toContain("svg");
   }
   await page.goto(visitedEntryHref(visitId));
   const internal = await after('main a[href^="/"]');
   expect(internal.length).toBeGreaterThan(0);
-  for (const content of internal) expect(content).toBe("none");
+  for (const { content } of internal) expect(content).toBe("none");
 });
 
 test("/about links are underlined in light gray, turning the text colour on hover", async ({
