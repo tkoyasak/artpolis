@@ -74,6 +74,7 @@ test("an entry page lists its visits as links to their records; a visit page lin
 }) => {
   const entryHref = visitedEntryHref(visitId);
   await page.goto(entryHref);
+  await expect(page.getByRole("heading", { name: "Status", exact: true })).toBeVisible();
   await expect(page.locator(`main a[href="${visitHref}"]`)).toBeVisible();
 
   await page.goto(visitHref);
@@ -86,5 +87,5 @@ test("an entry page with no visits has no Status section", async ({ page }) => {
     .map((id) => `/projects/${id}`)
     .find((href) => !visited.has(href));
   await page.goto(unvisited!);
-  await expect(page.locator("main h2")).toHaveCount(0);
+  await expect(page.getByRole("heading", { name: "Status", exact: true })).toHaveCount(0);
 });

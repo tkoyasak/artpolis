@@ -36,7 +36,6 @@ type Props = {
 
 // Whitespace-delimited for Tailwind's scanner (docs/findings/0007).
 const CELL = "truncate py-1 pr-4 text-sm first:pl-4 max-sm:pr-2 max-sm:first:pl-2";
-const STICKY_HEAD = "max-sm:sticky max-sm:top-0 max-sm:z-1";
 
 export function RowLink({ href, children }: { href: string; children: ComponentChildren }) {
   return (
@@ -56,7 +55,7 @@ export default function TableView({ spec, headers, rows }: Props) {
   return (
     <section
       data-table-panel
-      className="max-sm:fixed max-sm:inset-x-0 max-sm:top-15 max-sm:bottom-[40svh] max-sm:overflow-y-auto max-sm:px-2 max-sm:pb-(--sticky-head) sm:relative sm:mx-8 sm:w-fit sm:max-w-[calc(100%-4rem)] sm:overflow-x-auto sm:py-4"
+      className="fixed inset-x-0 top-15 bottom-[40svh] overflow-y-auto px-2 pb-(--sticky-head) sm:inset-x-auto sm:top-14 sm:bottom-0 sm:left-8 sm:w-fit sm:max-w-[calc(100%-4rem)] sm:overflow-x-auto sm:px-0"
     >
       <table
         className="table-fixed border-collapse text-base max-sm:w-full!"
@@ -67,13 +66,13 @@ export default function TableView({ spec, headers, rows }: Props) {
             <col key={i} className={column.mobileClass} style={{ width: column.desktopWidth }} />
           ))}
         </colgroup>
-        <thead className={STICKY_HEAD}>
+        <thead className="sticky top-0 z-1">
           <tr className="text-left">
             {headers.map((header, i) => (
               <th
                 key={i}
                 aria-sort={header.ariaSort}
-                className={`${CELL} font-normal max-sm:h-(--sticky-head)`}
+                className={`${CELL} h-(--sticky-head) font-normal`}
               >
                 {header.node}
               </th>

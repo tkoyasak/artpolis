@@ -75,7 +75,7 @@ test("below sm the status Date column fits a full date — no date cell is cut t
   expect(clipped).toEqual([]);
 });
 
-test("below sm the nav is one fixed bar; the interleaved desktop links are gone, so aria-current is unique among visible links", async ({
+test("below sm the nav is one fixed bar, so aria-current is unique among visible links", async ({
   page,
 }) => {
   await page.goto("/about");

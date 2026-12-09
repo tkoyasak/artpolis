@@ -3,7 +3,6 @@ import { normalizePath } from "../../lib/routes.ts";
 type TableSnapshot = {
   headMarkup: string;
   rowHrefs: string[];
-  pageScroll: number;
   panelScroll: number;
 };
 
@@ -20,7 +19,6 @@ function capture(doc: Document): TableSnapshot | null {
   return {
     headMarkup: head.innerHTML,
     rowHrefs,
-    pageScroll: scrollY,
     panelScroll: panel.scrollTop,
   };
 }
@@ -43,9 +41,7 @@ function apply(doc: Document, snapshot: TableSnapshot): boolean {
   return true;
 }
 
-// The router resets the page scroll just before astro:after-swap.
 function restoreScroll(snapshot: TableSnapshot): void {
-  window.scrollTo(0, snapshot.pageScroll);
   const panel = document.querySelector(PANEL);
   if (panel) panel.scrollTop = snapshot.panelScroll;
 }

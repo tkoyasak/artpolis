@@ -39,5 +39,5 @@ Everything else lives one pointer away:
 - [`docs/agents/commands.md`](docs/agents/commands.md) — commands, toolchain, and the unit/e2e test conventions.
 - [`docs/agents/content-model.md`](docs/agents/content-model.md) — the catalog and visit-record collections, what their schema doesn't show, and how visit dates are derived.
 - [`docs/agents/routing.md`](docs/agents/routing.md) — the page inventory.
-- [`docs/agents/islands.md`](docs/agents/islands.md) — the table and map islands and the hover-state seam linking them (sorting + row-morph, map persistence + detail clip-crop, the subjecthood ring).
+- [`docs/agents/islands.md`](docs/agents/islands.md) — the table and map islands and the hover-state seam linking them (sorting + row-morph into the Close button, the nav bar and table panel, map persistence + detail clip-crop).
 - **`docs/findings/`** — frozen empirical findings: benchmarks, browser behavior. An outdated finding gets an `Invalidated by:` marker.

@@ -36,7 +36,7 @@ Small site, deliberately over-built. A few pieces I'm happy with:
   the focused marker.
 - **Clicking a row morphs it into the detail page.** Over a View Transition,
   only the clicked row is named, so that one row animates into the detail page's
-  subject row and back.
+  Close button.
 - **Two islands linked by shared state.** The table (Preact) and the map
   (vanilla MapLibre) are independent islands with no direct coupling — the hover
   link rides entirely on one nanostore atom.

@@ -18,17 +18,15 @@
 }
 
 /* docs/findings/0009 */
-@media (width < 40rem) {
-  @supports (animation-timeline: view()) {
-    [data-table-panel] tbody tr {
-      /* docs/findings/0008 */
-      --fade-timeline: view(block var(--sticky-head) var(--sticky-head));
-      animation:
-        fade-in-over-bottom linear both,
-        fade-under-header linear both;
-      animation-timeline: var(--fade-timeline), var(--fade-timeline);
-      animation-range: entry, exit;
-    }
+@supports (animation-timeline: view()) {
+  [data-table-panel] tbody tr {
+    /* docs/findings/0008 */
+    --fade-timeline: view(block var(--sticky-head) var(--sticky-head));
+    animation:
+      fade-in-over-bottom linear both,
+      fade-under-header linear both;
+    animation-timeline: var(--fade-timeline), var(--fade-timeline);
+    animation-range: entry, exit;
   }
 }
 @keyframes fade-in-over-bottom {

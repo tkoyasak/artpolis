@@ -19,7 +19,6 @@ const { Content } = await render(visit);
 
 <Base title={`Status > ${visit.id}`} mapFocus={entryMapFocus(visitedEntry)}>
   <DetailBody
-    slot="status"
     title={statusDate(visit.id)}
     href={statusHref(visit.id)}
     closeHref="/status"
