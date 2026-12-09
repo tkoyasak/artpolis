@@ -3,72 +3,47 @@
 `src/pages/index.astro` renders the Preact table island over the layout's
 persisted map layer; `getEntryRows()` (`src/data/entries.ts`) merges both
 collections into the rows. The two islands are independent, linked only by
-shared hover state. What both islands depend on — the hover atom and the row
-morph — lives in `src/lib/`; neither island imports the other.
+shared hover state. The hover atom lives in `src/lib/`; neither island imports
+the other.
 
 ## Tables (`src/components/table/`)
 
 - Each table's columns are defined once, in its spec in `spec.ts`
-  (`ENTRY_TABLE`, `STATUS_TABLE`): header, desktop and below-sm widths, the
-  cell text, whether it is the name link, and the sort key and options — plus
-  the header's transition name and `backHref`, where a subject row goes back to.
-  The sortable island and the detail tables both render from it, so a morph
-  pair's shapes and cells can't drift.
+  (`ENTRY_TABLE`: No./Name/Architects/Year, `STATUS_TABLE`: Date/Name): header,
+  desktop and below-sm widths, the cell text, whether it is the name link, and
+  the sort key and options.
 - **`EntryListTable.tsx`** (home catalog) and **`StatusListTable.tsx`** (`/status`
   visit timeline) pass their spec and sort store to **`SortableTable.tsx`**,
   which derives the `@tanstack/preact-table` columns from the spec (column ids
-  are the spec's keys).
+  are the spec's keys). They are the only tables; detail pages render none.
 - Every column sorts; each table loads sorted by its first column descending —
   the order the server renders. A header click toggles descending ↔
   ascending only, never back to unsorted. Sorting reorders rows only within
   a group: the home catalog keeps Projects, then KAP'92 buildings. The sort lives in a per-table module atom
   (`sortingStore`, seeded with that order), so it survives ClientRouter
   navigations; `restore.ts` rearranges a returning page's table
-  to it before the transition starts, so the return morph and hydration both
-  see the sorted DOM (docs/findings/0011). It also restores the scroll — the
-  page's, and the panel's own below sm — on `astro:after-swap`, after the
-  router's reset.
-- The single-row detail-page tables and the entry pages' visit lists are the
-  **`DetailTable.tsx`** island (`SortableTable`'s sibling: the same rows, no
-  sorting), named by `table="entry" | "status"` rather than handed a spec.
-  `subject` makes its rows the page's own: the entry row on an entry page and
-  the visit row on `/status/<id>`. The visited entry's row on `/status/<id>`
-  and an entry page's visit list are not subjects; they click through to
-  their own pages. An entry page renders its visit table even with zero
-  visits, so the status slot's header and its morph pair are always there.
-- All tables render through **`TableView.tsx`**, the single source of the
-  shared markup, classes, and row behaviors (hover state, ClientRouter
-  navigation, row-morph hooks), and of `renderCell`; the name cell is a plain
-  `RowLink` anchor whose click the row handles. Both the sortable island (`SortableTable`) and the
-  detail island (`DetailTable`) hydrate `client:load`.
-  `TableView`'s module installs the tables' ClientRouter hooks — the sort
-  restore and the return morph — once.
+  to it before hydration (docs/findings/0011). It also restores the panel's
+  scroll on `astro:after-swap`, after the router's reset.
+- **`TableView.tsx`** is the single source of the markup, classes, and row
+  behaviors (hover state, ClientRouter navigation) and of
+  `renderCell`; the name cell is a plain `RowLink` anchor whose click the row
+  handles. `SortableTable` hydrates `client:load`. `TableView`'s module installs
+  the sort/scroll restore hook once.
 
-## Row morph
+## Detail pages
 
-Clicking a row morphs it into the detail page's subject row and back, over the
-ClientRouter's View Transition (its sharp edges are
-docs/findings/0003).
+A row click or a marker click `navigate()`s to the detail page; no element
+carries a `view-transition-name`, so nothing morphs either way. Rows expose
+`data-row-href` (the e2e suite matches on it) and `data-row-marker` (the map's
+touch-select scrolls to it).
 
-- The header row carries its spec's `headTransitionName`; a row's name is
-  `rowTransitionName(href)` (`src/lib/transition-name.ts`). It imports no
-  `astro:content` or client-only module, so the islands and Node-side tests
-  can import it.
-- `src/lib/row-morph.ts` is the client-only half: `navigateWithRowMorph(href)`
-  names the row whose `data-row-href` matches, then `navigate()`s. Only the
-  clicked row is ever named. Both a table row and a map marker navigate
-  through it.
-- `DetailTable` names its header and subject row from first render, as
-  inline styles.
-- The return trip is a document-level `astro:before-swap` listener,
-  `installReturnMorph()` in `src/lib/row-morph.ts` (an island can't reach the
-  not-yet-swapped document): it
-  names the incoming row for the page being left, adds the `outline` class so
-  the snapshot carries it, drops that class off the live row on
-  `viewTransition.ready`, and clears the temporary name on `finished`.
-- Rows expose `data-row-href` (the morph and the e2e suite match on it),
-  `data-row-marker` (the map's touch-select scrolls to it), and
-  `data-row-flourish`.
+`DetailBody.astro` is the shared layout: the Close button (`data-close`, an
+outlined square in the entry's category colour; an entry page's goes to `/`, a
+visit page's to `/status`), then the page's `lines` slot — one fact per line,
+no labels — then the content. An entry page (`EntryPage.astro`) lists its name
+(the `<h1>`), No., Year if any, architects, 所在地, 用途, then the Markdown body
+and a "Status" list of visit-date links, omitted when there are none. A visit
+page lists its date (the `<h1>`) and a link to the visited entry, then the body.
 
 ## Map (`src/components/map/`)
 
@@ -90,7 +65,8 @@ docs/findings/0003).
   `FULLSCREEN_MAP_PATHS` (`/` and `/status`) and hidden server-side elsewhere.
 - The camera never moves: a detail page keeps the layer put and `clip-path`-
   crops it to a `FOCUS_CLIP_PX`px square around the focused marker, shows only
-  that marker, and clicking it returns home. On the map's first show over a
+  that marker, and clicking it goes where the page's Close button goes
+  (`/` from an entry page, `/status` from a visit page). On the map's first show over a
   detail page the layer stays fully clipped until that crop is computed, so
   the empty layer never blocks the page's links. Focus coords +
   marker href ride on `<body>` data attributes (`mapFocus` → `Base.astro`).
@@ -108,10 +84,7 @@ docs/findings/0003).
   doesn't light its sibling visits, while hovering the marker lights them all.
   Each `TableView` row subscribes to `$hovered` itself (`useRowHighlighted`),
   holding only that boolean; the tables never subscribe, so a hover re-renders
-  only the rows whose highlight flips. The detail rows join
-  the same linkage, each keyed to its own href — never its entry's, so an entry
-  page's subject marker doesn't light its whole visit list; a detail
-  page's subject row is `pinned` outlined.
+  only the rows whose highlight flips.
 - A marker draws its outline ring (`isMarkerOutlined`) when it is the hovered
   marker — from any row, including a status row's visited entry — the
   detail page's focused marker (entry pages and `/status/<id>` alike), or the
@@ -121,23 +94,26 @@ docs/findings/0003).
   `onPageSwap` re-seeds from the persisted markers, `pendingMarker` bridges
   the in-flight ring (docs/findings/0004).
 
-## Below sm
+## Nav bar and table panel
 
-- The sortable islands render as a fixed top panel (`data-table-panel`,
-  `TableView`'s `panel` prop) from under the nav bar down to the bottom 40svh,
-  which the map keeps as its interactive strip. The panel
+- One `<nav data-nav-bar>` in `Base.astro` is fixed to the top at every
+  breakpoint; pages fill the layout's single default slot.
+- The sortable islands render as a fixed panel (`data-table-panel`) under the
+  nav bar. Below sm it spans the width down to the bottom 40svh, which the map
+  keeps as its interactive strip; from sm up it is a left-aligned `w-fit`
+  column down to the viewport bottom, the map interactive around it. The panel
   scrolls internally under a sticky background-less header — rows fade out as
   they slide under its band, and likewise across an equal band at the panel's
   bottom, which its bottom padding reserves (scroll-driven animations in
-  `global.css`) — and
-  the fullscreen-map pages have no page scroll. The fade's authoring is pinned by docs/findings/0007,
-  docs/findings/0008, and docs/findings/0009; the sticky, raised element is the `thead`, so the
-  fading rows stay beneath it (docs/findings/0016).
-- Column widths switch to each spec column's `mobileClass` (`src/components/table/spec.ts`) — in the
-  detail tables too, so the morph pair's shapes stay identical. The columns
-  themselves are the same as on desktop: entry tables No./Name/Year, status
-  Date/Name — no column is hidden with `display:none` under `table-fixed`
-  (docs/findings/0005).
+  `global.css`, gated by `@supports` only) — and the fullscreen-map pages have
+  no page scroll. The fade's authoring is pinned by docs/findings/0007,
+  docs/findings/0008, and docs/findings/0009.
+
+## Below sm
+
+- Column widths switch to each spec column's `mobileClass` (`src/components/table/spec.ts`).
+  The columns themselves are the same as on desktop — no column is hidden with
+  `display:none` under `table-fixed` (docs/findings/0005).
 - The map's initial camera opens centered on Kumamoto Castle at a fixed zoom,
   not fit to every marker — desktop and below sm alike. Below
   sm the panel-aware padding frames it into the bottom 40svh strip (measured

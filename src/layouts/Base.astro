@@ -4,7 +4,6 @@ import { ClientRouter } from "astro:transitions";
 import { FULLSCREEN_MAP_PATHS, MAP_LAYER_ID } from "../components/map/contract.ts";
 import EntriesMap from "../components/map/EntriesMap.astro";
 import { normalizePath } from "../lib/routes.ts";
-import NavLink from "./NavLink.astro";
 
 import "../styles/global.css";
 
@@ -22,11 +21,10 @@ const ariaCurrent = (href: string): "page" | undefined => (path === href ? "page
 const fullscreenMap = FULLSCREEN_MAP_PATHS.includes(path);
 
 const navLinks = [
-  { href: "/", label: "Kumamoto Artpolis", transitionName: "nav-home" },
-  { href: "/status", label: "Status", transitionName: "nav-status" },
-  { href: "/about", label: "About", transitionName: "nav-about" },
+  { href: "/", label: "Kumamoto Artpolis" },
+  { href: "/status", label: "Status" },
+  { href: "/about", label: "About" },
 ] as const;
-const [navHome, navStatus, navAbout] = navLinks;
 ---
 
 <!doctype html>
@@ -40,7 +38,7 @@ const [navHome, navStatus, navAbout] = navLinks;
     <ClientRouter />
   </head>
   <body
-    class="max-sm:pt-12"
+    class="pt-12 sm:pt-14"
     data-map-lat={mapFocus?.lat}
     data-map-lng={mapFocus?.lng}
     data-map-href={mapFocus?.href}
@@ -56,7 +54,7 @@ const [navHome, navStatus, navAbout] = navLinks;
 
     <nav
       data-nav-bar
-      class="pointer-events-none fixed inset-x-0 top-0 z-20 flex items-baseline gap-x-4 px-4 py-3 sm:hidden"
+      class="pointer-events-none fixed inset-x-0 top-0 z-20 flex items-baseline gap-x-4 px-4 py-3 sm:gap-x-8 sm:px-8 sm:py-4"
     >
       {navLinks.map(({ href, label }) => (
         <a
@@ -69,15 +67,6 @@ const [navHome, navStatus, navAbout] = navLinks;
       ))}
     </nav>
 
-    <slot name="top" />
-
-    <NavLink {...navHome} ariaCurrent={ariaCurrent(navHome.href)} />
-    <slot name="entry" />
-
-    <NavLink {...navStatus} ariaCurrent={ariaCurrent(navStatus.href)} />
-    <slot name="status" />
-
-    <NavLink {...navAbout} ariaCurrent={ariaCurrent(navAbout.href)} />
-    <slot name="about" />
+    <slot />
   </body>
 </html>

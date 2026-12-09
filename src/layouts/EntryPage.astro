@@ -1,9 +1,8 @@
 ---
 import { render } from "astro:content";
 
-import DetailTable from "../components/table/DetailTable.tsx";
-import { type CatalogEntry, entryMapFocus, toEntryRow } from "../data/entries.ts";
-import { toStatusRow } from "../data/status.ts";
+import { type CatalogEntry, entryMapFocus } from "../data/entries.ts";
+import { categoryOf, statusDate, statusHref } from "../lib/routes.ts";
 import Base from "./Base.astro";
 import DetailBody from "./DetailBody.astro";
 
@@ -13,20 +12,40 @@ interface Props {
 }
 
 const { entry, visitIds = [] } = Astro.props;
+const { number, name, completedYear, architects, location, use } = entry.data;
 
-const row = toEntryRow(entry);
-const visitRows = visitIds.map((id) => toStatusRow(id, entry));
+const lines = [
+  String(number),
+  ...(completedYear === undefined ? [] : [String(completedYear)]),
+  architects.join("、"),
+  location,
+  use,
+];
 const { Content } = await render(entry);
 ---
 
-<Base title={`Kumamoto Artpolis > ${entry.data.name}`} mapFocus={entryMapFocus(entry)}>
-  <Fragment slot="entry">
-    <DetailTable client:load table="entry" rows={[row]} subject />
-    <DetailBody>
-      <Content />
-    </DetailBody>
-  </Fragment>
-  <Fragment slot="status">
-    <DetailTable client:load table="status" rows={visitRows} />
-  </Fragment>
+<Base title={`Kumamoto Artpolis > ${name}`} mapFocus={entryMapFocus(entry)}>
+  <DetailBody closeHref="/" category={categoryOf(entry.collection)}>
+    <Fragment slot="lines">
+      <h1 class="font-medium">{name}</h1>
+      {lines.map((line) => (
+        <p>{line}</p>
+      ))}
+    </Fragment>
+    <Content />
+    {visitIds.length > 0 && (
+      <section>
+        <h2>Status</h2>
+        <ul>
+          {visitIds.map((id) => (
+            <li>
+              <a href={statusHref(id)} class="hover:underline">
+                {statusDate(id)}
+              </a>
+            </li>
+          ))}
+        </ul>
+      </section>
+    )}
+  </DetailBody>
 </Base>

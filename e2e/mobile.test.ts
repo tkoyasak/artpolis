@@ -31,49 +31,20 @@ test("below sm the home table is a fixed top panel under the nav bar, leaving th
   expect(Math.abs(box.y + box.height - 0.6 * viewport.height)).toBeLessThan(2);
 });
 
-test("below sm every page's first line of text sits at the same height under the nav bar — the table headers' text lines up with the about prose, so switching pages doesn't jump", async ({
+test("below sm the status Date column fits a full date — no date cell is cut to an ellipsis", async ({
   page,
 }) => {
-  // Vertical center of the first rendered line of text inside `selector`.
-  const firstLineCenter = (selector: string) =>
-    page.evaluate((sel) => {
-      const walker = document.createTreeWalker(document.querySelector(sel)!, NodeFilter.SHOW_TEXT);
-      let node = walker.nextNode();
-      while (node && !node.textContent!.trim()) node = walker.nextNode();
-      const range = document.createRange();
-      range.selectNodeContents(node!);
-      const rect = range.getClientRects()[0]!;
-      return rect.top + rect.height / 2;
-    }, selector);
-
-  await page.goto("/about");
-  const about = await firstLineCenter("main p");
-
-  for (const path of ["/", "/status", firstProjectHref]) {
-    await page.goto(path);
-    await hydrated(page);
-    expect(Math.abs((await firstLineCenter("thead th")) - about), path).toBeLessThan(1);
-  }
+  await page.goto("/status");
+  await hydrated(page);
+  const clipped = await page.evaluate(() =>
+    [...document.querySelectorAll("tbody tr td:first-child")]
+      .filter((cell) => cell.scrollWidth > cell.clientWidth)
+      .map((cell) => cell.textContent),
+  );
+  expect(clipped).toEqual([]);
 });
 
-test("below sm the status Date column fits a full date — no date cell is cut to an ellipsis, on the list or a visit's page", async ({
-  page,
-}) => {
-  for (const path of ["/status", `/status/${firstOf(contentIds("status"))}`]) {
-    await page.goto(path);
-    await hydrated(page);
-    const clipped = await page.evaluate(() =>
-      [...document.querySelectorAll("table")]
-        .filter((table) => table.querySelector("thead th")?.textContent?.trim() === "Date")
-        .flatMap((table) => [...table.querySelectorAll("tbody tr td:first-child")])
-        .filter((cell) => cell.scrollWidth > cell.clientWidth)
-        .map((cell) => cell.textContent),
-    );
-    expect(clipped, path).toEqual([]);
-  }
-});
-
-test("below sm the nav is one fixed bar; the interleaved desktop links are gone, so aria-current is unique among visible links", async ({
+test("below sm the nav is one fixed bar, so aria-current is unique among visible links", async ({
   page,
 }) => {
   await page.goto("/about");
@@ -161,7 +132,7 @@ test("the below-sm camera opens zoomed in on Kumamoto Castle and a detail round-
   // A client-side detail round-trip leaves the persisted camera identical.
   await page.locator(`tbody tr[data-row-marker="${firstProjectHref}"]`).first().tap();
   await expect(page).toHaveURL(firstProjectHref);
-  await page.locator('[data-nav-bar] a[href="/"]').tap();
+  await page.locator("[data-close]").tap();
   await expect(page).toHaveURL("/");
 
   const after = await markerCenters();
@@ -172,45 +143,6 @@ test("the below-sm camera opens zoomed in on Kumamoto Castle and a detail round-
     expect(Math.abs(a[0] - bx)).toBeLessThan(1);
     expect(Math.abs(a[1] - by)).toBeLessThan(1);
   });
-});
-
-test("the panel's own scroll survives a detail round-trip, already in place when the return morph snapshots — the incoming panel is a fresh element scrolled to its top", async ({
-  page,
-}) => {
-  await page.goto("/");
-  await hydrated(page);
-  const panel = page.locator("[data-table-panel]");
-  await panel.evaluate((el) => {
-    el.scrollTop = 400;
-  });
-  const target = await panel.evaluate((el) => {
-    const top = el.getBoundingClientRect().top + 80;
-    const row = [...el.querySelectorAll<HTMLElement>("tbody tr")].find(
-      (r) => r.getBoundingClientRect().top > top,
-    )!;
-    return row.dataset.rowHref!;
-  });
-
-  await page.evaluate(() => {
-    const w = window as typeof window & { snapshotScroll?: number };
-    document.addEventListener("astro:before-swap", (event) => {
-      void event.viewTransition?.ready.then(
-        () => (w.snapshotScroll = document.querySelector("[data-table-panel]")!.scrollTop),
-      );
-    });
-  });
-  await page.locator(`tbody tr[data-row-href="${target}"]`).tap();
-  await expect(page).toHaveURL(target);
-  await page.locator(`tbody tr[data-row-href="${target}"]`).tap();
-  await expect(page).toHaveURL("/");
-  await hydrated(page);
-
-  expect(
-    await page.evaluate(
-      () => (window as typeof window & { snapshotScroll?: number }).snapshotScroll,
-    ),
-  ).toBe(400);
-  expect(await panel.evaluate((el) => el.scrollTop)).toBe(400);
 });
 
 test("rows fade out as they slide under the background-less sticky header, instead of colliding with its text, and mirror that at the panel's bottom edge, which ends mid-screen over the map — a row is gone before the edge slices it, and the last row still clears the band", async ({

@@ -2,8 +2,8 @@ import { $hovered } from "../../lib/hover.ts";
 
 export type SelectionDeps = {
   isTouch: () => boolean;
-  currentPath: () => string;
-  goHome: () => void;
+  focused: () => string | null;
+  close: () => void;
   goTo: (href: string) => void;
   revealRow: (href: string) => void;
 };
@@ -21,8 +21,8 @@ export function createSelection(deps: SelectionDeps) {
     clear: () => select(null),
     reseed: (href: string | undefined) => select(href ?? null),
     activate: (href: string) => {
-      if (deps.currentPath() === href) {
-        deps.goHome();
+      if (deps.focused() === href) {
+        deps.close();
       } else if (deps.isTouch() && armed !== href) {
         select(href);
         deps.revealRow(href);
@@ -36,11 +36,11 @@ export function createSelection(deps: SelectionDeps) {
 if (import.meta.vitest) {
   const { beforeEach, expect, test, vi } = import.meta.vitest;
 
-  const setup = ({ touch = true, path = "/" } = {}) => {
+  const setup = ({ touch = true, focused = null as string | null } = {}) => {
     const deps = {
       isTouch: () => touch,
-      currentPath: () => path,
-      goHome: vi.fn(),
+      focused: () => focused,
+      close: vi.fn(),
       goTo: vi.fn(),
       revealRow: vi.fn(),
     };
@@ -97,10 +97,10 @@ if (import.meta.vitest) {
     expect(deps.goTo).toHaveBeenCalledWith("/projects/foo");
   });
 
-  test("activating the marker of the page you are on goes home, on touch too", () => {
-    const { deps, selection } = setup({ path: "/projects/foo" });
+  test("activating a detail page's focused marker closes the page, on touch too — on /status/<id> the marker is the visited entry's, not the page's own href", () => {
+    const { deps, selection } = setup({ focused: "/projects/foo" });
     selection.activate("/projects/foo");
-    expect(deps.goHome).toHaveBeenCalled();
+    expect(deps.close).toHaveBeenCalled();
     expect(deps.goTo).not.toHaveBeenCalled();
   });
 }

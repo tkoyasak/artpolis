@@ -20,8 +20,6 @@ export type TableColumn<Row> = {
 };
 
 export type TableSpec<Row> = {
-  headTransitionName: string;
-  backHref: string;
   columns: Record<string, TableColumn<Row>>;
 };
 
@@ -29,8 +27,6 @@ export type TableSpec<Row> = {
 export type AnyTableSpec = TableSpec<never>;
 
 export const ENTRY_TABLE = {
-  headTransitionName: "entry-head",
-  backHref: "/",
   columns: {
     number: {
       header: "No.",
@@ -47,6 +43,13 @@ export const ENTRY_TABLE = {
       link: true,
       sortValue: (row) => row.name,
     },
+    architects: {
+      header: "Architects",
+      desktopWidth: "16rem",
+      mobileClass: "max-sm:w-28!",
+      text: (row) => row.architects.join("、"),
+      sortValue: (row) => row.architects.join("、"),
+    },
     completedYear: {
       header: "Year",
       desktopWidth: "6rem",
@@ -59,8 +62,6 @@ export const ENTRY_TABLE = {
 } satisfies TableSpec<EntryRow>;
 
 export const STATUS_TABLE = {
-  headTransitionName: "status-head",
-  backHref: "/status",
   columns: {
     date: {
       header: "Date",
@@ -114,9 +115,22 @@ if (import.meta.vitest) {
       category: "kap92",
       number: 1,
       name: "Foo",
+      architects: [],
       completedYear: null,
     };
     expect(ENTRY_TABLE.columns.completedYear.text(row)).toBe("");
+  });
+
+  test("the Architects column joins several architects with 、", () => {
+    const row: EntryRow = {
+      href: "/projects/foo",
+      category: "project",
+      number: 1,
+      name: "Foo",
+      architects: ["A", "B"],
+      completedYear: 2000,
+    };
+    expect(ENTRY_TABLE.columns.architects.text(row)).toBe("A、B");
   });
 
   test("the Date column shows the date but sorts on the full visit id, so same-day visits keep their time order", () => {

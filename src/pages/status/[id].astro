@@ -1,11 +1,11 @@
 ---
 import { getCollection, render } from "astro:content";
 
-import DetailTable from "../../components/table/DetailTable.tsx";
-import { entryMapFocus, toEntryRow } from "../../data/entries.ts";
-import { getVisitedEntry, toStatusRow } from "../../data/status.ts";
+import { entryMapFocus } from "../../data/entries.ts";
+import { getVisitedEntry } from "../../data/status.ts";
 import Base from "../../layouts/Base.astro";
 import DetailBody from "../../layouts/DetailBody.astro";
+import { categoryOf, entryHref, statusDate } from "../../lib/routes.ts";
 
 export async function getStaticPaths() {
   const status = await getCollection("status");
@@ -14,16 +14,17 @@ export async function getStaticPaths() {
 
 const { visit } = Astro.props;
 const visitedEntry = await getVisitedEntry(visit);
-const row = toStatusRow(visit.id, visitedEntry);
 const { Content } = await render(visit);
 ---
 
 <Base title={`Status > ${visit.id}`} mapFocus={entryMapFocus(visitedEntry)}>
-  <DetailTable client:load slot="entry" table="entry" rows={[toEntryRow(visitedEntry)]} />
-  <Fragment slot="status">
-    <DetailTable client:load table="status" rows={[row]} subject />
-    <DetailBody>
-      <Content />
-    </DetailBody>
-  </Fragment>
+  <DetailBody closeHref="/status" category={categoryOf(visitedEntry.collection)}>
+    <Fragment slot="lines">
+      <h1 class="font-medium">{statusDate(visit.id)}</h1>
+      <a href={entryHref(visitedEntry)} class="block hover:underline">
+        {visitedEntry.data.name}
+      </a>
+    </Fragment>
+    <Content />
+  </DetailBody>
 </Base>

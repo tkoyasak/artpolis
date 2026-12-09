@@ -1,7 +1,7 @@
 import { expect, test } from "@playwright/test";
 
 import { MAP_LAYER_ID } from "../src/components/map/contract.ts";
-import { contentIds, firstOf, hydrated, routeMapStyle } from "./helpers.ts";
+import { contentIds, firstOf, hydrated, routeMapStyle, visitedEntryHref } from "./helpers.ts";
 
 const entryCount = contentIds("projects").length + contentIds("kap92").length;
 const firstProjectHref = `/projects/${firstOf(contentIds("projects"))}`;
@@ -41,6 +41,21 @@ test("a directly loaded detail page shows only its own marker, and activating it
   await expect(page).toHaveURL("/");
 });
 
+test("on a visit page, activating the visited entry's marker goes back to /status, like its Close button", async ({
+  page,
+}) => {
+  const visitId = firstOf(contentIds("status"));
+  await page.goto(`/status/${visitId}`);
+
+  const visibleMarker = page.locator(".map-marker:visible");
+  await expect(visibleMarker).toHaveCount(1);
+  await expect(visibleMarker).toHaveAttribute("data-href", visitedEntryHref(visitId));
+
+  await visibleMarker.focus();
+  await page.keyboard.press("Enter");
+  await expect(page).toHaveURL("/status");
+});
+
 test("the map layer is hidden server-side off the fullscreen pages, so links are clickable before any script runs", async ({
   page,
 }) => {
@@ -51,19 +66,48 @@ test("the map layer is hidden server-side off the fullscreen pages, so links are
 test("aria-current='page' marks only the links to the page you are on — detail pages claim no nav link at all", async ({
   page,
 }) => {
-  // The nav renders twice (mobile bar + interleaved desktop links), so every
-  // aria-current link must point at the current page.
   const currentHrefs = () =>
     page
       .locator('a[aria-current="page"]')
       .evaluateAll((links) => links.map((link) => link.getAttribute("href")));
 
   await page.goto("/about");
-  expect(await currentHrefs()).toEqual(["/about", "/about"]);
+  expect(await currentHrefs()).toEqual(["/about"]);
 
   await page.goto("/status");
-  expect(await currentHrefs()).toEqual(["/status", "/status"]);
+  expect(await currentHrefs()).toEqual(["/status"]);
 
   await page.goto(firstProjectHref);
   await expect(page.locator("[aria-current]")).toHaveCount(0);
+});
+
+test("on desktop the nav bar stays fixed at the top while the table panel scrolls beneath it, and the panel starts below the bar", async ({
+  page,
+}) => {
+  await page.goto("/");
+  await hydrated(page);
+
+  const nav = page.locator("[data-nav-bar]");
+  const panel = page.locator("[data-table-panel]");
+  await expect(nav).toHaveCSS("position", "fixed");
+  await expect(panel).toHaveCSS("position", "fixed");
+
+  const navBox = (await nav.boundingBox())!;
+  expect(navBox.y).toBe(0);
+  expect((await panel.boundingBox())!.y).toBeGreaterThanOrEqual(navBox.y + navBox.height - 1);
+
+  await panel.evaluate((el) => {
+    el.scrollTop = 600;
+  });
+  await expect.poll(() => panel.evaluate((el) => el.scrollTop)).toBe(600);
+  expect((await nav.boundingBox())!.y).toBe(0);
+  expect(await page.evaluate(() => scrollY)).toBe(0);
+});
+
+test("the nav bar stays at the top of a scrolled page", async ({ page }) => {
+  await page.setViewportSize({ width: 1280, height: 150 });
+  await page.goto("/about");
+  await page.evaluate(() => window.scrollTo(0, 100));
+  await expect.poll(() => page.evaluate(() => scrollY)).toBeGreaterThan(0);
+  expect((await page.locator("[data-nav-bar]").boundingBox())!.y).toBe(0);
 });
