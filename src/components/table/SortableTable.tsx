@@ -74,7 +74,6 @@ export default function SortableTable<Row extends TableRow, GroupKey extends str
 
   return (
     <TableView
-      panel
       spec={spec}
       headers={table.getFlatHeaders().map((header) => {
         const sorted = header.column.getIsSorted();
@@ -98,7 +97,6 @@ export default function SortableTable<Row extends TableRow, GroupKey extends str
         href: row.original.href,
         markerHref: markerHref?.(row.original) ?? row.original.href,
         category: row.original.category,
-        flourish: true,
         cells: row
           .getAllCells()
           .map((cell) => flexRender(cell.column.columnDef.cell, cell.getContext())),

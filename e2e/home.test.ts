@@ -85,7 +85,7 @@ test("sorting by Year reorders rows only within each collection group, year-less
   expect(filled).toEqual([...filled].sort((a, b) => Number(b) - Number(a)));
 });
 
-test("a sort survives a detail round-trip, its rows already in place when the return morph snapshots — the island hydrates only after the snapshot, so the incoming HTML is rearranged first", async ({
+test("a sort survives a detail round-trip — the island hydrates only after the swap, so the incoming HTML is rearranged first", async ({
   page,
 }) => {
   const rowHrefs = () =>
@@ -99,30 +99,14 @@ test("a sort survives a detail round-trip, its rows already in place when the re
   const nameTh = page.locator("thead th").nth(1);
   await expect(nameTh).toHaveAttribute("aria-sort", "descending");
   const sorted = await rowHrefs();
-  // Off the initial order's slot, so a morph into the server's order would miss.
   const target = sorted[5]!;
-
-  // The window survives ClientRouter navigations, so this outlives the trip.
-  await page.evaluate(() => {
-    const w = window as typeof window & { morphSlot?: number };
-    document.addEventListener("astro:before-swap", (event) => {
-      void event.viewTransition?.ready.then(() => {
-        w.morphSlot = [...document.querySelectorAll<HTMLElement>("tbody tr")].findIndex(
-          (row) => row.style.viewTransitionName !== "",
-        );
-      });
-    });
-  });
 
   await page.locator(`tbody tr[data-row-href="${target}"]`).click();
   await expect(page).toHaveURL(target);
-  await page.locator(`tbody tr[data-row-href="${target}"]`).click();
+  await page.locator("[data-close]").click();
   await expect(page).toHaveURL("/");
   await hydrated(page);
 
-  expect(
-    await page.evaluate(() => (window as typeof window & { morphSlot?: number }).morphSlot),
-  ).toBe(5);
   expect(await rowHrefs()).toEqual(sorted);
   await expect(nameTh).toHaveAttribute("aria-sort", "descending");
   await expect(page.locator("thead th").first()).not.toHaveAttribute("aria-sort", /./);
@@ -135,36 +119,28 @@ test("a sort survives a detail round-trip, its rows already in place when the re
   ]);
 });
 
-test("the page scroll survives a detail round-trip, already in place when the return morph snapshots — the router resets it to the top on every push navigation", async ({
+test("the table's own scroll survives a detail round-trip, restored after the router's reset", async ({
   page,
 }) => {
-  await page.evaluate(() => window.scrollTo(0, 600));
-  await expect.poll(() => page.evaluate(() => scrollY)).toBe(600);
-  const target = await page.evaluate(() => {
-    const row = [...document.querySelectorAll<HTMLElement>("tbody tr")].find(
-      (r) => r.getBoundingClientRect().top > 100,
+  const panel = page.locator("[data-table-panel]");
+  await panel.evaluate((el) => {
+    el.scrollTop = 400;
+  });
+  const target = await panel.evaluate((el) => {
+    const top = el.getBoundingClientRect().top + 80;
+    const row = [...el.querySelectorAll<HTMLElement>("tbody tr")].find(
+      (r) => r.getBoundingClientRect().top > top,
     )!;
     return row.dataset.rowHref!;
   });
 
-  await page.evaluate(() => {
-    const w = window as typeof window & { snapshotScroll?: number };
-    document.addEventListener("astro:before-swap", (event) => {
-      void event.viewTransition?.ready.then(() => (w.snapshotScroll = scrollY));
-    });
-  });
   await page.locator(`tbody tr[data-row-href="${target}"]`).click();
   await expect(page).toHaveURL(target);
-  await page.locator(`tbody tr[data-row-href="${target}"]`).click();
+  await page.locator("[data-close]").click();
   await expect(page).toHaveURL("/");
   await hydrated(page);
 
-  expect(
-    await page.evaluate(
-      () => (window as typeof window & { snapshotScroll?: number }).snapshotScroll,
-    ),
-  ).toBe(600);
-  expect(await page.evaluate(() => scrollY)).toBe(600);
+  expect(await panel.evaluate((el) => el.scrollTop)).toBe(400);
 });
 
 test("the attribution badge sits left of the navigation control in the bottom-right corner and opens collapsed — maplibre would otherwise expand it once attributions arrive", async ({

@@ -1,9 +1,8 @@
 ---
 import { render } from "astro:content";
 
-import DetailTable from "../components/table/DetailTable.tsx";
-import { type CatalogEntry, entryMapFocus, toEntryRow } from "../data/entries.ts";
-import { toStatusRow } from "../data/status.ts";
+import { type CatalogEntry, entryMapFocus } from "../data/entries.ts";
+import { categoryOf, entryHref, statusDate, statusHref } from "../lib/routes.ts";
 import Base from "./Base.astro";
 import DetailBody from "./DetailBody.astro";
 
@@ -13,20 +12,48 @@ interface Props {
 }
 
 const { entry, visitIds = [] } = Astro.props;
+const { number, name, completedYear, architects, location, use } = entry.data;
 
-const row = toEntryRow(entry);
-const visitRows = visitIds.map((id) => toStatusRow(id, entry));
+const fields = [
+  ["No.", String(number)],
+  ...(completedYear === undefined ? [] : [["Year", String(completedYear)] as const]),
+  ["建築家", architects.join("、")],
+  ["所在地", location],
+  ["用途", use],
+] as const;
 const { Content } = await render(entry);
 ---
 
-<Base title={`Kumamoto Artpolis > ${entry.data.name}`} mapFocus={entryMapFocus(entry)}>
-  <Fragment slot="entry">
-    <DetailTable client:load table="entry" rows={[row]} subject />
-    <DetailBody>
-      <Content />
-    </DetailBody>
-  </Fragment>
-  <Fragment slot="status">
-    <DetailTable client:load table="status" rows={visitRows} />
-  </Fragment>
+<Base title={`Kumamoto Artpolis > ${name}`} mapFocus={entryMapFocus(entry)}>
+  <DetailBody
+    slot="entry"
+    title={name}
+    href={entryHref(entry)}
+    closeHref="/"
+    category={categoryOf(entry.collection)}
+  >
+    <dl class="grid grid-cols-[auto_1fr] gap-x-4 gap-y-1">
+      {fields.map(([label, value]) => (
+        <>
+          <dt>{label}</dt>
+          <dd>{value}</dd>
+        </>
+      ))}
+    </dl>
+    <Content />
+    {visitIds.length > 0 && (
+      <section>
+        <h2>Status</h2>
+        <ul>
+          {visitIds.map((id) => (
+            <li>
+              <a href={statusHref(id)} class="hover:underline">
+                {statusDate(id)}
+              </a>
+            </li>
+          ))}
+        </ul>
+      </section>
+    )}
+  </DetailBody>
 </Base>

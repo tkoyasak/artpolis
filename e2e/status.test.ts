@@ -20,10 +20,7 @@ test("every visit file appears on the status timeline, and its record page links
   const id = firstOf(statusIds);
   await page.locator(`tbody tr[data-row-href="/status/${id}"]`).click();
   await expect(page).toHaveURL(`/status/${id}`);
-  // The entry slot shows the *visited* entry's row, linking to its catalog page.
-  await expect(
-    page.locator('tbody a[href^="/projects/"], tbody a[href^="/kap92/"]').first(),
-  ).toBeVisible();
+  await expect(page.locator(`main a[href="${visitedEntryHref(id)}"]`)).toBeVisible();
 });
 
 test("every status column is a sort button; the timeline loads newest-first and Date sorts on the full visit datetime", async ({
@@ -70,44 +67,17 @@ test("hovering a timeline row rings its visited entry's marker, like the home ta
   await expect(marker).not.toHaveClass(/marker-outlined/);
 });
 
-test("on an entry page, hovering its subject marker does not outline the visit list — the marker is the page's subject, the visits are its own history", async ({
+test("on /status/<id> the visited entry's marker stays ringed at rest, like an entry page", async ({
   page,
 }) => {
   const id = firstOf(statusIds);
-  const entryHref = visitedEntryHref(id);
-  await page.goto(entryHref);
-
-  const marker = page.locator(`.map-marker[data-href="${entryHref}"]`);
-  const visitRow = page.locator(`tbody tr[data-row-href="/status/${id}"]`);
-  await expect(marker).toBeVisible();
-  await expect(visitRow).toBeVisible();
-
-  // The subject marker rings at rest and on hover; the visit list is this
-  // entry's own history, so a marker hover must not spill an outline onto it.
-  await marker.hover();
-  await expect(marker).toHaveClass(/marker-outlined/);
-  await expect(visitRow).not.toHaveClass(/(?:^|\s)outline(?:\s|$)/);
-});
-
-test("on /status/<id> the visited entry's marker stays ringed, like an entry page, and lights its row on hover", async ({
-  page,
-}) => {
-  const id = firstOf(statusIds);
-  const entryHref = visitedEntryHref(id);
+  const marker = page.locator(`.map-marker[data-href="${visitedEntryHref(id)}"]`);
   await page.goto(`/status/${id}`);
   await hydrated(page);
 
-  const marker = page.locator(`.map-marker[data-href="${entryHref}"]`);
-  const entryRow = page.locator(`tbody tr[data-row-href="${entryHref}"]`);
   await expect(marker).toBeVisible();
-  await expect(entryRow).toBeVisible();
   await expect(marker).toHaveClass(/marker-outlined/);
-
-  await entryRow.hover();
-  await expect(marker).toHaveClass(/marker-outlined/);
+  await marker.hover();
   await page.mouse.move(5, 5);
   await expect(marker).toHaveClass(/marker-outlined/);
-
-  await marker.hover();
-  await expect(entryRow).toHaveClass(/(?:^|\s)outline(?:\s|$)/);
 });

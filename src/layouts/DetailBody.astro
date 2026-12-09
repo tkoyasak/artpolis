@@ -1,5 +1,32 @@
-<main class="pointer-events-none relative max-w-2xl px-4 py-4 text-sm sm:px-12">
-  <div class="pointer-events-auto">
+---
+import { outlineClass } from "../components/table/spec.ts";
+import type { Category } from "../lib/routes.ts";
+import { rowTransitionName } from "../lib/transition-name.ts";
+
+interface Props {
+  title: string;
+  href: string;
+  closeHref: string;
+  category: Category;
+}
+
+const { title, href, closeHref, category } = Astro.props;
+---
+
+<main class="pointer-events-none relative max-w-2xl px-4 pt-3 pb-4 text-sm sm:px-12">
+  <div class="pointer-events-auto space-y-4">
+    <header class="flex items-center gap-3">
+      <a
+        data-close
+        href={closeHref}
+        aria-label="Close"
+        class={`flex size-7 items-center justify-center text-base leading-none outline -outline-offset-1 ${outlineClass(category)}`}
+        style={`view-transition-name:${rowTransitionName(href)}`}
+      >
+        ×
+      </a>
+      <h1 class="text-base font-medium">{title}</h1>
+    </header>
     <slot />
   </div>
 </main>

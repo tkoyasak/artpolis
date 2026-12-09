@@ -20,8 +20,6 @@ export type TableColumn<Row> = {
 };
 
 export type TableSpec<Row> = {
-  headTransitionName: string;
-  backHref: string;
   columns: Record<string, TableColumn<Row>>;
 };
 
@@ -29,8 +27,6 @@ export type TableSpec<Row> = {
 export type AnyTableSpec = TableSpec<never>;
 
 export const ENTRY_TABLE = {
-  headTransitionName: "entry-head",
-  backHref: "/",
   columns: {
     number: {
       header: "No.",
@@ -66,8 +62,6 @@ export const ENTRY_TABLE = {
 } satisfies TableSpec<EntryRow>;
 
 export const STATUS_TABLE = {
-  headTransitionName: "status-head",
-  backHref: "/status",
   columns: {
     date: {
       header: "Date",
@@ -127,7 +121,7 @@ if (import.meta.vitest) {
     expect(ENTRY_TABLE.columns.completedYear.text(row)).toBe("");
   });
 
-  test("the Architect column joins several architects with 、, as the prefecture's own tables do", () => {
+  test("the Architect column joins several architects with 、", () => {
     const row: EntryRow = {
       href: "/projects/foo",
       category: "project",
