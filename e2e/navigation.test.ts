@@ -1,7 +1,7 @@
 import { expect, test } from "@playwright/test";
 
 import { MAP_LAYER_ID } from "../src/components/map/contract.ts";
-import { contentIds, firstOf, hydrated, routeMapStyle } from "./helpers.ts";
+import { contentIds, firstOf, hydrated, routeMapStyle, visitedEntryHref } from "./helpers.ts";
 
 const entryCount = contentIds("projects").length + contentIds("kap92").length;
 const firstProjectHref = `/projects/${firstOf(contentIds("projects"))}`;
@@ -39,6 +39,21 @@ test("a directly loaded detail page shows only its own marker, and activating it
   await visibleMarker.focus();
   await page.keyboard.press("Enter");
   await expect(page).toHaveURL("/");
+});
+
+test("on a visit page, activating the visited entry's marker goes back to /status, like its Close button", async ({
+  page,
+}) => {
+  const visitId = firstOf(contentIds("status"));
+  await page.goto(`/status/${visitId}`);
+
+  const visibleMarker = page.locator(".map-marker:visible");
+  await expect(visibleMarker).toHaveCount(1);
+  await expect(visibleMarker).toHaveAttribute("data-href", visitedEntryHref(visitId));
+
+  await visibleMarker.focus();
+  await page.keyboard.press("Enter");
+  await expect(page).toHaveURL("/status");
 });
 
 test("the map layer is hidden server-side off the fullscreen pages, so links are clickable before any script runs", async ({

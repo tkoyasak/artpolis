@@ -40,8 +40,8 @@ export function startEntriesMap(container: HTMLElement, layer: HTMLElement): voi
 
   const selection = createSelection({
     isTouch: () => matchMedia("(hover: none)").matches,
-    currentPath,
-    goHome: () => navigate("/"),
+    focused: currentFocusHref,
+    close: () => navigate(document.querySelector("[data-close]")?.getAttribute("href") ?? "/"),
     goTo: (href) => navigate(href),
     revealRow: (href) =>
       document

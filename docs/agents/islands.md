@@ -65,7 +65,8 @@ page lists its date (the `<h1>`) and a link to the visited entry, then the body.
   `FULLSCREEN_MAP_PATHS` (`/` and `/status`) and hidden server-side elsewhere.
 - The camera never moves: a detail page keeps the layer put and `clip-path`-
   crops it to a `FOCUS_CLIP_PX`px square around the focused marker, shows only
-  that marker, and clicking it returns home. On the map's first show over a
+  that marker, and clicking it goes where the page's Close button goes
+  (`/` from an entry page, `/status` from a visit page). On the map's first show over a
   detail page the layer stays fully clipped until that crop is computed, so
   the empty layer never blocks the page's links. Focus coords +
   marker href ride on `<body>` data attributes (`mapFocus` → `Base.astro`).
