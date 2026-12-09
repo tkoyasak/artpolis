@@ -9,7 +9,7 @@ the other.
 ## Tables (`src/components/table/`)
 
 - Each table's columns are defined once, in its spec in `spec.ts`
-  (`ENTRY_TABLE`: No./Name/Architect/Year, `STATUS_TABLE`: Date/Name): header,
+  (`ENTRY_TABLE`: No./Name/Architects/Year, `STATUS_TABLE`: Date/Name): header,
   desktop and below-sm widths, the cell text, whether it is the name link, and
   the sort key and options.
 - **`EntryListTable.tsx`** (home catalog) and **`StatusListTable.tsx`** (`/status`

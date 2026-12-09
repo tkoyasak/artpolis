@@ -44,7 +44,7 @@ export const ENTRY_TABLE = {
       sortValue: (row) => row.name,
     },
     architects: {
-      header: "Architect",
+      header: "Architects",
       desktopWidth: "16rem",
       mobileClass: "max-sm:w-28!",
       text: (row) => row.architects.join("、"),
@@ -121,7 +121,7 @@ if (import.meta.vitest) {
     expect(ENTRY_TABLE.columns.completedYear.text(row)).toBe("");
   });
 
-  test("the Architect column joins several architects with 、", () => {
+  test("the Architects column joins several architects with 、", () => {
     const row: EntryRow = {
       href: "/projects/foo",
       category: "project",

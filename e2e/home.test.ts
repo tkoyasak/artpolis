@@ -30,10 +30,10 @@ test("the first cell keeps its lead padding — a utility glued to a `${}` templ
   await expect(page.locator("tbody td").first()).toHaveCSS("padding-left", "16px");
 });
 
-test("the home table shows the same No./Name/Architect/Year columns on desktop and below sm", async ({
+test("the home table shows the same No./Name/Architects/Year columns on desktop and below sm", async ({
   page,
 }) => {
-  await expect(page.locator("thead th")).toHaveText([/^No\./, /^Name/, /^Architect/, /^Year/]);
+  await expect(page.locator("thead th")).toHaveText([/^No\./, /^Name/, /^Architects/, /^Year/]);
 });
 
 test("maplibre loads as its own chunk, fetched by the map island and never head-preloaded (docs/findings/0001)", async ({
