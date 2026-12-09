@@ -48,8 +48,8 @@ vanishes. Links in any `main` (detail pages and `/about`) are underlined in
 `DetailBody` overrides the hover with the category colour. An external
 (`http…`) link in a `main` gets a trailing "↗" outside the underline, hidden
 from assistive tech, and Markdown external links open in a new tab
-(`rehype-external-links` in `astro.config.ts`). Inside it: the title (the `<h1>`, in the entry's category colour), then the
-page's `lines` slot — one fact per line, no labels — then the content. An entry
+(a Sätteri hast plugin in `astro.config.ts`). Inside it: the title (the
+`<h1>`, in the entry's category colour), then the page's `lines` slot — one fact per line, no labels — then the content. An entry
 page (`EntryPage.astro`) titles itself with its name and lists No., Year if
 any, architects, 所在地, 用途, then the Markdown body and a "Status" list of
 visit-date links, omitted when there are none. A visit page titles itself with
