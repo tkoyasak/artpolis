@@ -213,3 +213,18 @@ test("/about links are underlined in light gray, turning the text colour on hove
   const text = await links.first().evaluate((a) => getComputedStyle(a).color);
   await expect(links.first()).toHaveCSS("text-decoration-color", text);
 });
+
+test("an entry page's Status heading sits as far above its list as the body's headings do", async ({
+  page,
+}) => {
+  await page.goto(visitedEntryHref(visitId));
+  const gap = (heading: string) =>
+    page
+      .locator("main h2", { hasText: heading })
+      .evaluate(
+        (h) => h.nextElementSibling!.getBoundingClientRect().top - h.getBoundingClientRect().bottom,
+      );
+  const statusGap = await gap("Status");
+  expect(statusGap).toBeGreaterThan(0);
+  expect(statusGap).toBe(await gap("出典"));
+});
