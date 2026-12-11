@@ -15,11 +15,10 @@ CLI) are bun devDependencies, not mise tools.
   events for repeated sorts or hovers, `FONT=` to try a font stack
   (docs/findings/0012). Compare builds by running each against its own `dist/`.
 - `bun run deploy` — build + `cf deploy dist` (Worker settings in
-  `cloudflare.config.ts`). A push to `main` runs
-  this automatically from the CI workflow's `deploy` job once `verify`
-  (check/test/e2e) is green; run it by hand only for an out-of-band deploy.
-  CI skips pushes and PRs that touch only `docs/`, root `*.md`, `LICENSE`, or
-  `assets/` (`paths-ignore` in `.github/workflows/ci.yaml`).
+  `cloudflare.config.ts`). Nothing runs on push or PR:
+  the CI workflow (`.github/workflows/ci.yaml`) is `workflow_dispatch` only.
+  Run from github.com on `main`, it runs `verify` (check/test/e2e), then the
+  `deploy` job; on any other branch, `verify` only.
 - `bun run clean` — remove Astro caches, the Vite dep-optimizer cache
   (`node_modules/.vite`), and `dist/`. Clearing `.vite` is the fix for a dev
   server serving `504 Outdated Optimize Dep` (stale pre-bundle → islands stop
