@@ -7,7 +7,7 @@ import type { MapMarker } from "../../data/map-markers.ts";
 import { $hovered, isMarkerOutlined } from "../../lib/hover.ts";
 import { normalizePath } from "../../lib/routes.ts";
 import { FULLSCREEN_MAP_PATHS, MAP_MARKERS_URL } from "./contract.ts";
-import { fitPadding, focusClipPath, focusLngLat } from "./geometry.ts";
+import { type LayerPage, fitPadding, focusClipPath, focusLngLat, layerStyle } from "./geometry.ts";
 import { createMarkerElement } from "./marker.ts";
 import { createSelection } from "./selection.ts";
 
@@ -16,10 +16,18 @@ const FOCUS_CLIP_PX = 256;
 const INITIAL_CENTER: [number, number] = [130.7059, 32.8062]; // Kumamoto Castle
 const INITIAL_ZOOM = 11;
 
-const currentPath = (): string => normalizePath(location.pathname);
-const currentFocus = (): [number, number] | null => focusLngLat(document.body.dataset);
-const currentFocusHref = (): string | null => document.body.dataset.mapHref ?? null;
-const currentPadding = () =>
+type ReadyMap = { kind: "ready"; map: MapLibreMap; markers: Map<string, Marker> };
+type MapState = { kind: "idle" } | { kind: "loading" } | ReadyMap;
+
+const readPage = (): LayerPage => {
+  const lngLat = focusLngLat(document.body.dataset);
+  if (lngLat) return { kind: "focus", lngLat };
+  return FULLSCREEN_MAP_PATHS.includes(normalizePath(location.pathname))
+    ? { kind: "fullscreen" }
+    : { kind: "hidden" };
+};
+const readFocusHref = (): string | null => document.body.dataset.mapHref ?? null;
+const readPadding = () =>
   fitPadding(
     matchMedia("(width < 40rem)").matches,
     document.querySelector("[data-table-panel]")?.getBoundingClientRect().bottom ?? null,
@@ -32,15 +40,13 @@ export function startEntriesMap(container: HTMLElement, layer: HTMLElement): voi
   if (started) return;
   started = true;
 
-  const markers = new Map<string, Marker>();
-  let map: MapLibreMap | null = null;
-  let loading = false;
+  let state: MapState = { kind: "idle" };
   // docs/findings/0004
   let pendingMarker: string | null = null;
 
   const selection = createSelection({
     isTouch: () => matchMedia("(hover: none)").matches,
-    focused: currentFocusHref,
+    focused: readFocusHref,
     close: () => navigate(document.querySelector("[data-close]")?.getAttribute("href") ?? "/"),
     goTo: (href) => navigate(href),
     revealRow: (href) =>
@@ -49,10 +55,26 @@ export function startEntriesMap(container: HTMLElement, layer: HTMLElement): voi
         ?.scrollIntoView({ block: "center", behavior: "smooth" }),
   });
 
-  const paintMarkers = () => {
+  // clip-path clips hit-testing too.
+  const sync = () => {
+    const ready = state.kind === "ready" ? state : null;
+    const style = layerStyle(
+      readPage(),
+      ready &&
+        ((lngLat) =>
+          focusClipPath(
+            ready.map.project(lngLat),
+            container.getBoundingClientRect(),
+            FOCUS_CLIP_PX,
+          )),
+    );
+    layer.style.display = style.display;
+    layer.style.clipPath = style.clipPath;
+    if (!ready) return;
+
     const hovered = $hovered.get();
-    const focused = currentFocusHref();
-    for (const [key, marker] of markers) {
+    const focused = readFocusHref();
+    for (const [key, marker] of ready.markers) {
       const element = marker.getElement();
       element.classList.toggle(
         "marker-outlined",
@@ -62,23 +84,14 @@ export function startEntriesMap(container: HTMLElement, layer: HTMLElement): voi
     }
   };
 
-  // clip-path clips hit-testing too.
-  const applyClip = () => {
-    if (!map) return;
-    const focus = currentFocus();
-    layer.style.clipPath = focus
-      ? focusClipPath(map.project(focus), container.getBoundingClientRect(), FOCUS_CLIP_PX)
-      : "";
-  };
-
-  const createMap = async (): Promise<MapLibreMap> => {
+  const createMap = async (): Promise<ReadyMap> => {
     const [maplibregl, mapMarkers] = await Promise.all([
       import("maplibre-gl"),
       fetch(MAP_MARKERS_URL).then((res) => res.json() as Promise<MapMarker[]>),
     ]);
 
     maplibregl.setWorkerUrl(maplibreWorkerUrl);
-    const created = new maplibregl.Map({
+    const map = new maplibregl.Map({
       container,
       style: STYLE_URL,
       center: INITIAL_CENTER,
@@ -86,12 +99,13 @@ export function startEntriesMap(container: HTMLElement, layer: HTMLElement): voi
       attributionControl: false,
     });
     // Bottom controls are prepended: the one added last sits leftmost.
-    created.addControl(new maplibregl.NavigationControl(), "bottom-right");
-    created.addControl(new maplibregl.AttributionControl({ compact: true }), "bottom-right");
+    map.addControl(new maplibregl.NavigationControl(), "bottom-right");
+    map.addControl(new maplibregl.AttributionControl({ compact: true }), "bottom-right");
     // maplibre opens the badge (compact-show) only when compact is not yet set.
     container.querySelector(".maplibregl-ctrl-attrib")?.classList.add("maplibregl-compact");
 
     // Later markers paint on top.
+    const markers = new Map<string, Marker>();
     for (const marker of mapMarkers) {
       const element = createMarkerElement(marker, {
         enter: () => selection.hover(marker.href),
@@ -100,33 +114,32 @@ export function startEntriesMap(container: HTMLElement, layer: HTMLElement): voi
       });
       markers.set(
         marker.href,
-        new maplibregl.Marker({ element }).setLngLat([marker.lng, marker.lat]).addTo(created),
+        new maplibregl.Marker({ element }).setLngLat([marker.lng, marker.lat]).addTo(map),
       );
     }
-    // Synchronous, so project() is valid for applyClip once this resolves.
-    created.jumpTo({ center: INITIAL_CENTER, zoom: INITIAL_ZOOM, padding: currentPadding() });
+    // Synchronous, so project() is valid for sync once this resolves.
+    map.jumpTo({ center: INITIAL_CENTER, zoom: INITIAL_ZOOM, padding: readPadding() });
 
     // Fires for marker clicks too (docs/findings/0006).
-    created.on("click", (event) => {
+    map.on("click", (event) => {
       if ((event.originalEvent.target as Element | null)?.closest(".map-marker")) return;
       selection.clear();
     });
+    map.on("resize", sync);
 
-    paintMarkers();
-    return created;
+    return { kind: "ready", map, markers };
   };
 
   const ensureMap = () => {
-    if (loading) return;
-    loading = true;
+    if (state.kind !== "idle") return;
+    state = { kind: "loading" };
     createMap().then(
-      (created) => {
-        map = created;
-        map.on("resize", applyClip);
-        applyClip();
+      (ready) => {
+        state = ready;
+        sync();
       },
       () => {
-        loading = false;
+        state = { kind: "idle" };
       },
     );
   };
@@ -141,24 +154,14 @@ export function startEntriesMap(container: HTMLElement, layer: HTMLElement): voi
     pendingMarker = null;
     // docs/findings/0004
     selection.reseed(hoveredMarkerHref());
-
-    const focus = currentFocus();
-    if (!focus && !FULLSCREEN_MAP_PATHS.includes(currentPath())) {
-      layer.style.display = "none";
-      return;
-    }
-    layer.style.display = "";
-    if (map) {
-      // Fires "resize" synchronously, which reapplies the clip.
-      map.resize();
-      paintMarkers();
-      return;
-    }
-    layer.style.clipPath = focus ? "inset(100%)" : "";
-    ensureMap();
+    sync();
+    if (readPage().kind === "hidden") return;
+    // Fires "resize" synchronously, which re-syncs.
+    if (state.kind === "ready") state.map.resize();
+    else ensureMap();
   };
 
-  $hovered.subscribe(paintMarkers);
+  $hovered.subscribe(sync);
   document.addEventListener("astro:before-preparation", (event) => {
     const to = normalizePath((event as TransitionBeforePreparationEvent).to.pathname);
     pendingMarker =

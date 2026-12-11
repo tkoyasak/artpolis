@@ -21,7 +21,30 @@ export function focusClipPath(
   );
 }
 
-export function focusLngLat(dataset: DOMStringMap): [number, number] | null {
+export type LngLat = [number, number];
+
+export type LayerPage =
+  | { kind: "hidden" }
+  | { kind: "fullscreen" }
+  | { kind: "focus"; lngLat: LngLat };
+
+export type LayerStyle = { display: "" | "none"; clipPath: string };
+
+export function layerStyle(
+  page: LayerPage,
+  focusClip: ((lngLat: LngLat) => string) | null,
+): LayerStyle {
+  switch (page.kind) {
+    case "hidden":
+      return { display: "none", clipPath: "" };
+    case "fullscreen":
+      return { display: "", clipPath: "" };
+    case "focus":
+      return { display: "", clipPath: focusClip ? focusClip(page.lngLat) : "inset(100%)" };
+  }
+}
+
+export function focusLngLat(dataset: DOMStringMap): LngLat | null {
   const { mapLat, mapLng } = dataset;
   if (mapLat === undefined || mapLng === undefined) return null;
   return [Number(mapLng), Number(mapLat)];
@@ -53,6 +76,31 @@ if (import.meta.vitest) {
   test("a focus crop near the edge goes negative instead of clamping, so the square stays centered on the marker", () => {
     expect(focusClipPath({ x: 10, y: 10 }, { width: 400, height: 300 }, 40)).toBe(
       "inset(-10px 370px 270px -10px)",
+    );
+  });
+
+  test("off the map pages the layer is hidden", () => {
+    expect(layerStyle({ kind: "hidden" }, null).display).toBe("none");
+  });
+
+  test("a fullscreen map page shows the whole layer uncropped", () => {
+    expect(layerStyle({ kind: "fullscreen" }, () => "inset(1px)")).toEqual({
+      display: "",
+      clipPath: "",
+    });
+  });
+
+  test("on a detail page before the map exists the layer is fully clipped, so the empty layer never blocks the page's links", () => {
+    expect(layerStyle({ kind: "focus", lngLat: [130.7, 32.8] }, null)).toEqual({
+      display: "",
+      clipPath: "inset(100%)",
+    });
+  });
+
+  test("on a detail page with the map ready the layer is cropped around the focused coordinates", () => {
+    const clip = (lngLat: LngLat) => `crop(${lngLat.join(",")})`;
+    expect(layerStyle({ kind: "focus", lngLat: [130.7, 32.8] }, clip).clipPath).toBe(
+      "crop(130.7,32.8)",
     );
   });
 
