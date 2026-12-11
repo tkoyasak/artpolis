@@ -61,7 +61,10 @@ then the body.
 - **`EntriesMap.astro`** hosts the map container and starts
   `startEntriesMap()` from `controller.ts`, a plain client module (no
   framework) that owns the map's lifecycle: lazy creation, the detail crop,
-  marker painting, and the ClientRouter listeners. `marker.ts` builds a
+  marker painting, and the ClientRouter listeners. Its lifecycle is one
+  `idle`/`loading`/`ready` state, and one idempotent `sync()` is the only
+  writer of the layer's style and the markers' paint; every event updates its
+  inputs and calls it. `marker.ts` builds a
   marker's element — a focusable `role="button"` whose focus mirrors hover
   and whose Enter/Space activates it, like a table link; `selection.ts` owns
   the map's writes to `$hovered` together with the touch two-tap latch;
@@ -82,7 +85,8 @@ then the body.
   the empty layer never blocks the page's links. Focus coords +
   marker href ride on `<body>` data attributes (`mapFocus` → `Base.astro`).
 - `contract.ts` holds what the layout, the `/map-markers.json` endpoint, CSS,
-  and the controller must agree on; `geometry.ts` the pure camera geometry.
+  and the controller must agree on; `geometry.ts` the pure camera geometry and the layer style (`layerStyle`)
+  per page kind.
   The marker data's shape and builder are `MapMarker` / `getMapMarkers()`
   (`src/data/map-markers.ts`); the endpoint only serializes it.
 
