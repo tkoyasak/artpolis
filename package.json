@@ -33,7 +33,7 @@
     "@astrojs/check": "0.9.12",
     "@playwright/test": "1.65.1",
     "@types/node": "26.6.11",
-    "cf": "1.0.0-rc.6",
+    "cf": "1.0.0-rc.7",
     "vite-plus": "1.9.0"
   },
   "devEngines": {
