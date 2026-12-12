@@ -1,15 +1,13 @@
-#!/usr/bin/env -S bun run
-
-/// <reference types="bun-types" />
+#!/usr/bin/env node
 
 // Trace the home page's main thread during repeated sorts or hovers and print
 // the top trace events by inclusive time (Layout, text shaping, script, …).
 // FONT overrides body's font-family to compare stacks. Reproduces
 // docs/findings/0012.
 //
-//   bun run build
-//   bun run trace                           # ACTION=sort|hover THROTTLE=4
-//   FONT='"Hiragino Sans",sans-serif' bun run trace
+//   pnpm build
+//   pnpm trace                              # ACTION=sort|hover THROTTLE=4
+//   FONT='"Hiragino Sans",sans-serif' pnpm trace
 
 import { chromium } from "@playwright/test";
 

@@ -1,13 +1,11 @@
-#!/usr/bin/env -S bun run
-
-/// <reference types="bun-types" />
+#!/usr/bin/env node
 
 // Measure the home page against a running production build: load, sort,
 // hover, and a home → detail → home round-trip, at 1× and 4× CPU, with CPU
 // self-time attributed by chunk group. Reproduces docs/findings/0013.
 //
-//   bun run build
-//   bun run bench                           # RUNS=8; BASE=<url> to skip the built-in preview
+//   pnpm build
+//   pnpm bench                              # RUNS=8; BASE=<url> to skip the built-in preview
 
 import { type CDPSession, type Page, chromium } from "@playwright/test";
 

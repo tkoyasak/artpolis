@@ -1,4 +1,5 @@
-/// <reference types="bun-types" />
+import { spawn } from "node:child_process";
+import { setTimeout as sleep } from "node:timers/promises";
 
 // Serve dist/ on a port of its own for the measurement scripts: on 4321 a
 // running dev server would be measured instead (same trap as playwright.config.ts).
@@ -10,10 +11,7 @@ export async function startPreview(): Promise<{ base: string; stop: () => void }
   const given = process.env["BASE"];
   const server = given
     ? null
-    : Bun.spawn(["bun", "run", "preview", "--port", String(PORT), "--ignore-lock"], {
-        stdout: "ignore",
-        stderr: "ignore",
-      });
+    : spawn("pnpm", ["preview", "--port", String(PORT), "--ignore-lock"], { stdio: "ignore" });
   const base = given ?? `http://localhost:${PORT}`;
   const stop = () => server?.kill();
   process.on("exit", stop);
@@ -25,14 +23,14 @@ export async function startPreview(): Promise<{ base: string; stop: () => void }
     if (html !== null) {
       if (html.includes("/@vite/client")) {
         stop();
-        throw new Error(`${base} is a dev server; measure a production build (bun run build)`);
+        throw new Error(`${base} is a dev server; measure a production build (pnpm build)`);
       }
       return { base, stop };
     }
     if (i === 100) {
       stop();
-      throw new Error(`nothing answered at ${base}; run bun run build first`);
+      throw new Error(`nothing answered at ${base}; run pnpm build first`);
     }
-    await Bun.sleep(100);
+    await sleep(100);
   }
 }

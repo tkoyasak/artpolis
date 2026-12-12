@@ -37,7 +37,7 @@ Toolchain gotchas:
 - oxfmt formats everything here, `.astro` included (`fmt.astro`, via
   prettier-plugin-astro on the `@astrojs/compiler-rs` that `astro` already
   depends on); oxlint lints only `.ts`/`.tsx`.
-- In `scripts/`, prefer Bun-native APIs over node builtins.
+- `scripts/` run on plain Node (type stripping): erasable TypeScript only, node builtins, `.ts` extensions in relative imports.
 
 ## Unit tests (`bun run test`)
 
