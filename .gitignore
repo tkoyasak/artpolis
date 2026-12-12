@@ -1,6 +1,12 @@
 # node
 /node_modules
 
+# pnpm-linked agent skills
+/.claude/skills/.gitignore
+/.claude/skills/getting-started
+/.claude/skills/migrate-v8-to-v9
+/.claude/skills/table-state
+
 # astro
 /.astro
 /dist
