@@ -9,7 +9,7 @@ use: "臨港連絡橋"
 completedYear: 1997
 ---
 
-## 出典
+## Sources
 
 - [紹介ページ（熊本県）](https://www.pref.kumamoto.jp/soshiki/115/4606.html)
 - [PDF（日本語）](https://www.pref.kumamoto.jp/uploaded/attachment/186165.pdf)

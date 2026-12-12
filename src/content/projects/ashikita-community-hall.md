@@ -9,7 +9,7 @@ use: "地域交流施設"
 completedYear: 2009
 ---
 
-## 出典
+## Sources
 
 - [紹介ページ（熊本県）](https://www.pref.kumamoto.jp/soshiki/115/4339.html)
 - [PDF（日本語）](https://www.pref.kumamoto.jp/uploaded/attachment/194022.pdf)

@@ -9,7 +9,7 @@ use: "工場（木材加工場）"
 completedYear: 2023
 ---
 
-## 出典
+## Sources
 
 - [紹介ページ（熊本県）](https://www.pref.kumamoto.jp/soshiki/115/51268.html)
 - [PDF（日本語）](https://www.pref.kumamoto.jp/uploaded/attachment/238298.pdf)

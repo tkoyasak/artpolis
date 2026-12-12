@@ -9,7 +9,7 @@ use: "東屋及び公園"
 completedYear: 2013
 ---
 
-## 出典
+## Sources
 
 - [紹介ページ（熊本県）](https://www.pref.kumamoto.jp/soshiki/115/4378.html)
 - [PDF（日本語）](https://www.pref.kumamoto.jp/uploaded/attachment/186480.pdf)

@@ -9,7 +9,7 @@ use: "集会所"
 completedYear: 2017
 ---
 
-## 出典
+## Sources
 
 - [紹介ページ（熊本県）](https://www.pref.kumamoto.jp/soshiki/115/4383.html)
 - [PDF（日本語）](https://www.pref.kumamoto.jp/uploaded/attachment/186486.pdf)

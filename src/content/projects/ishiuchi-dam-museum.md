@@ -9,7 +9,7 @@ use: "資料館"
 completedYear: 1993
 ---
 
-## 出典
+## Sources
 
 - [紹介ページ（熊本県）](https://www.pref.kumamoto.jp/soshiki/115/76678.html)
 - [PDF（日本語）](https://www.pref.kumamoto.jp/uploaded/attachment/186218.pdf)

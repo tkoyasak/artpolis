@@ -9,7 +9,7 @@ use: "交番"
 completedYear: 2011
 ---
 
-## 出典
+## Sources
 
 - [紹介ページ（熊本県）](https://www.pref.kumamoto.jp/soshiki/115/4331.html)
 - [PDF（日本語）](https://www.pref.kumamoto.jp/uploaded/attachment/186477.pdf)

@@ -9,7 +9,7 @@ use: "共同住宅"
 completedYear: 1992
 ---
 
-## 出典
+## Sources
 
 - [紹介ページ（熊本県）](https://www.pref.kumamoto.jp/soshiki/115/4347.html)
 - [PDF（日本語）](https://www.pref.kumamoto.jp/uploaded/attachment/186166.pdf)

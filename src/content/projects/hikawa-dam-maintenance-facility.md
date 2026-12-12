@@ -9,7 +9,7 @@ use: "ダム管理所"
 completedYear: 2001
 ---
 
-## 出典
+## Sources
 
 - [紹介ページ（熊本県）](https://www.pref.kumamoto.jp/soshiki/115/4594.html)
 - [PDF（日本語）](https://www.pref.kumamoto.jp/uploaded/attachment/186237.pdf)

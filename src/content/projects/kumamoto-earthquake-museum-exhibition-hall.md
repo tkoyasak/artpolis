@@ -9,7 +9,7 @@ use: "博物館"
 completedYear: 2023
 ---
 
-## 出典
+## Sources
 
 - [紹介ページ（熊本県）](https://www.pref.kumamoto.jp/soshiki/115/4615.html)
 - [PDF（日本語）](https://www.pref.kumamoto.jp/uploaded/attachment/238297.pdf)

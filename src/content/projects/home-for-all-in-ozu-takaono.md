@@ -8,7 +8,7 @@ architects: ["千葉学／千葉学建築計画事務所"]
 use: "集会所"
 ---
 
-## 出典
+## Sources
 
 - [紹介ページ（熊本県）](https://www.pref.kumamoto.jp/soshiki/115/4621.html)
 - [PDF（日本語）](https://www.pref.kumamoto.jp/uploaded/attachment/186495.pdf)

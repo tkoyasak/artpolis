@@ -9,7 +9,7 @@ use: "宿泊施設"
 completedYear: 2008
 ---
 
-## 出典
+## Sources
 
 - [紹介ページ（熊本県）](https://www.pref.kumamoto.jp/soshiki/115/4353.html)
 - [PDF（日本語）](https://www.pref.kumamoto.jp/uploaded/attachment/186301.pdf)

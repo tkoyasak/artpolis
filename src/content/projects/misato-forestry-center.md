@@ -9,7 +9,7 @@ use: "研修施設"
 completedYear: 2004
 ---
 
-## 出典
+## Sources
 
 - [紹介ページ（熊本県）](https://www.pref.kumamoto.jp/soshiki/115/4290.html)
 - [PDF（日本語）](https://www.pref.kumamoto.jp/uploaded/attachment/186247.pdf)

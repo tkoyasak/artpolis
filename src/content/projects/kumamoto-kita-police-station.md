@@ -9,7 +9,7 @@ use: "警察署"
 completedYear: 1990
 ---
 
-## 出典
+## Sources
 
 - [紹介ページ（熊本県）](https://www.pref.kumamoto.jp/soshiki/115/4400.html)
 - [PDF（日本語）](https://www.pref.kumamoto.jp/uploaded/attachment/185273.pdf)

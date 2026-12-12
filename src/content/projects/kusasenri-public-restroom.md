@@ -9,7 +9,7 @@ use: "公衆便所"
 completedYear: 1998
 ---
 
-## 出典
+## Sources
 
 - [紹介ページ（熊本県）](https://www.pref.kumamoto.jp/soshiki/115/4293.html)
 - [PDF（日本語）](https://www.pref.kumamoto.jp/uploaded/attachment/186229.pdf)

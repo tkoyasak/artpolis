@@ -8,6 +8,6 @@ architects: ["山本理顕設計工場＋風＋Iga＋廣田＋フジモトJV"]
 use: "庁舎"
 ---
 
-## 出典
+## Sources
 
 - [紹介ページ（熊本県）](https://www.pref.kumamoto.jp/soshiki/115/4568.html)

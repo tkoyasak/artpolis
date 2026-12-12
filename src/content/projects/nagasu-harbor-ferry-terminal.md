@@ -9,7 +9,7 @@ use: "待合所"
 completedYear: 1996
 ---
 
-## 出典
+## Sources
 
 - [紹介ページ（熊本県）](https://www.pref.kumamoto.jp/soshiki/115/4328.html)
 - [PDF（日本語）](https://www.pref.kumamoto.jp/uploaded/attachment/186226.pdf)

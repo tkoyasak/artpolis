@@ -9,7 +9,7 @@ use: "観光案内センター+物産館"
 completedYear: 1997
 ---
 
-## 出典
+## Sources
 
 - [紹介ページ（熊本県）](https://www.pref.kumamoto.jp/soshiki/115/4354.html)
 - [PDF（日本語）](https://www.pref.kumamoto.jp/uploaded/attachment/186225.pdf)

@@ -9,7 +9,7 @@ use: "橋梁"
 completedYear: 1999
 ---
 
-## 出典
+## Sources
 
 - [紹介ページ（熊本県）](https://www.pref.kumamoto.jp/soshiki/115/4348.html)
 - [PDF（日本語）](https://www.pref.kumamoto.jp/uploaded/attachment/186171.pdf)

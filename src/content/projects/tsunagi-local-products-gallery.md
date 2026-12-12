@@ -9,7 +9,7 @@ use: "物産センター＋公園"
 completedYear: 1992
 ---
 
-## 出典
+## Sources
 
 - [紹介ページ（熊本県）](https://www.pref.kumamoto.jp/soshiki/115/76667.html)
 - [PDF（日本語）](https://www.pref.kumamoto.jp/uploaded/attachment/186210.pdf)

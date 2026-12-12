@@ -9,7 +9,7 @@ use: "小学校・中学校"
 completedYear: 2013
 ---
 
-## 出典
+## Sources
 
 - [紹介ページ（熊本県）](https://www.pref.kumamoto.jp/site/artpolis/4375.html)
 - [PDF（日本語）](https://www.pref.kumamoto.jp/uploaded/attachment/186479.pdf)

@@ -8,7 +8,7 @@ architects: ["乾久美子／"]
 use: "地区公民館"
 ---
 
-## 出典
+## Sources
 
 - [紹介ページ（熊本県）](https://www.pref.kumamoto.jp/soshiki/115/165363.html)
 - [PDF（日本語）](https://www.pref.kumamoto.jp/uploaded/attachment/306425.pdf)

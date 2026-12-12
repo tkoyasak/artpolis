@@ -9,7 +9,7 @@ use: "病院"
 completedYear: 2017
 ---
 
-## 出典
+## Sources
 
 - [紹介ページ（熊本県）](https://www.pref.kumamoto.jp/soshiki/115/4386.html)
 - [PDF（日本語）](https://www.pref.kumamoto.jp/uploaded/attachment/186482.pdf)
