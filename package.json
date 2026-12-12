@@ -40,11 +40,15 @@
     "zizmor": "aqua:zizmorcore/zizmor@1.33.1"
   },
   "devEngines": {
+    "packageManager": {
+      "name": "pnpm",
+      "version": "12.27.0",
+      "onFail": "error"
+    },
     "runtime": {
       "name": "node",
       "version": "26",
-      "onFail": "download"
+      "onFail": "error"
     }
-  },
-  "packageManager": "pnpm@12.27.0"
+  }
 }
