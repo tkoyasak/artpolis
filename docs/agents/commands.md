@@ -2,11 +2,17 @@
 
 `devEngines` pins pnpm and Node with `onFail: "error"`: pnpm refuses to run
 under any other pnpm or Node version and downloads neither, so install them
-yourself. pnpm pins the rest of the toolchain: npm packages such as `vite-plus` (`vp`: Vitest, oxfmt, oxlint, git hooks) and `cf`
-(the Cloudflare CLI), and the non-npm CLIs (zizmor, betterleaks, pinact) as
-`aqua:` devDependencies. Install settings (release-age cooldown, `overrides`)
-live in `pnpm-workspace.yaml`. Run scripts as `pnpm run <script>`: `deploy` and
-`clean` are also pnpm built-ins, which win over a bare `pnpm <script>`.
+yourself. pnpm pins the rest of the toolchain: npm packages such as
+`vite-plus` (`vp`: Vitest, oxfmt, oxlint, git hooks) and `cf` (the Cloudflare
+CLI), and the non-npm CLIs (zizmor, betterleaks, pinact) as `aqua:`
+devDependencies. Install settings (release-age cooldown, `overrides`) live in
+`pnpm-workspace.yaml`.
+
+Every one of these tools lives in `node_modules/.bin`, which is on PATH only
+inside package scripts and git hooks (the hook wrapper prepends it). From a
+shell, run a tool as `pnpm exec <tool>` (e.g. `pnpm exec pinact run`) and a
+script as `pnpm run <script>`: `deploy` and `clean` are also pnpm built-ins,
+which win over a bare `pnpm <script>`.
 
 - `pnpm run check` — `vp check` (oxfmt + oxlint) then `astro check`
   (TypeScript + content schema; the only type check)
