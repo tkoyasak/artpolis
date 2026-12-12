@@ -8,12 +8,6 @@ CLI), and the non-npm CLIs (zizmor, betterleaks, pinact) as `aqua:`
 devDependencies. Install settings (release-age cooldown, `overrides`) live in
 `pnpm-workspace.yaml`.
 
-Every one of these tools lives in `node_modules/.bin`, which is on PATH only
-inside package scripts and git hooks (the hook wrapper prepends it). From a
-shell, run a tool as `pnpm exec <tool>` (e.g. `pnpm exec pinact run`) and a
-script as `pnpm run <script>`: `deploy` and `clean` are also pnpm built-ins,
-which win over a bare `pnpm <script>`.
-
 - `pnpm run check` — `vp check` (oxfmt + oxlint) then `astro check`
   (TypeScript + content schema; the only type check)
 - `pnpm run test` — `vp test` (Vitest; invariant tests, see below)
@@ -34,11 +28,6 @@ which win over a bare `pnpm <script>`.
   (`node_modules/.vite`), and `dist/`. Clearing `.vite` is the fix for a dev
   server serving `504 Outdated Optimize Dep` (stale pre-bundle → islands stop
   hydrating); pair it with `astro dev stop` and a browser hard-reload.
-
-The pre-commit hook (`.vite-hooks/pre-commit`, installed by `pnpm install`'s
-`prepare` script) runs `vp staged` — `vp check --fix` on staged files, which
-formats (incl. Markdown; sorts imports + Tailwind classes) and lints, plus
-zizmor on staged workflows — then betterleaks.
 
 Toolchain gotchas:
 

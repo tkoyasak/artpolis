@@ -13,8 +13,8 @@ by hover state.
   scripts as `pnpm run <script>`: `node_modules/.bin` isn't on PATH, and a bare
   `pnpm deploy`/`pnpm clean` runs pnpm's built-in instead.
 - Work is done when `pnpm run check`, `pnpm run test`, and `pnpm run e2e` pass.
-- English for code comments, repo docs, commits, and PRs; Japanese for site
-  content (visit-record bodies) and data values (entry names, `use`).
+- English for repo docs and PRs; Japanese for site content (visit-record
+  bodies) and data values (entry names, `use`).
 - Commit as is: the pre-commit hook (`vp staged`) formats and lints staged
   files; re-stage if it rewrote any.
 - **The catalog is hand-curated Markdown**, one file per entry under
