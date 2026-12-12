@@ -18,7 +18,7 @@ which win over a bare `pnpm <script>`.
   (TypeScript + content schema; the only type check)
 - `pnpm run test` — `vp test` (Vitest; invariant tests, see below)
 - `pnpm run e2e` — Playwright (see below)
-- `pnpm run geocode <address>...` — print the coordinates for a 所在地 and stop; you paste them into the entry (see content-model.md)
+- `pnpm run geocode <address>...` — print the coordinates for a 所在地 and stop; you paste them into the entry's frontmatter
 - `pnpm run bench` / `pnpm run trace` — measure a production build (run
   `pnpm run build` first; each serves `dist/` on port 4341 itself, `BASE=<url>`
   overrides). `bench`: load, sort, hover, and a detail round-trip at 1×/4× CPU

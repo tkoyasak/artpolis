@@ -6,7 +6,7 @@ Every page is prerendered (static Astro on Cloudflare Workers assets).
 - `/projects/<id>`, `/kap92/<id>` — detail pages
 - `/status`, `/status/<id>` — visit timeline (also fullscreen map) / one visit's record (id is a datetime)
 - `/about` — about page
-- `/404` — Workers assets serve it for unknown paths (`not_found_handling`)
+- `/404` — Workers assets serve it for unknown paths (`notFoundHandling: "404-page"` in `cloudflare.config.ts`)
 - `/map-markers.json` — the map marker data
 
 URLs carry no trailing slash: Workers assets serve the directory-built pages at

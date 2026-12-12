@@ -25,9 +25,9 @@ by hover state.
   nor imports `data/` beyond `import type` (pinned by
   `tests/client-boundary.test.ts`); `components/<name>/` holds UI plus the
   helpers only it uses.
-- **The filename is the id and it is the URL** — a stable slug carrying no
-  number; `number` is display/sort only, and entries may share one. An entry's
-  links go in its Markdown body, not the frontmatter.
+- **The filename is the id and it is the URL** — chosen once, kept stable,
+  and carrying no number; `number` is display/sort only, and entries may share
+  one. An entry's links go in its Markdown body, not the frontmatter.
 - **`status` is the source of truth for visit dates** — entries never store
   their own.
 
