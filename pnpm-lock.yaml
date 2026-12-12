@@ -232,21 +232,12 @@ importers:
       '@types/node':
         specifier: 26.6.11
         version: 26.6.11
-      betterleaks:
-        specifier: aqua:betterleaks/betterleaks@1.10.1
-        version: aqua:betterleaks/betterleaks@1.10.1
       cf:
         specifier: 1.0.0-rc.6
         version: 1.0.0-rc.6(@types/node@26.6.11)
-      pinact:
-        specifier: aqua:suzuki-shunsuke/pinact@5.0.2
-        version: aqua:suzuki-shunsuke/pinact@5.0.2
       vite-plus:
         specifier: 1.9.0
         version: 1.9.0(@astrojs/compiler-rs@0.5.3)(@types/node@26.6.11)(@vitest/ui@5.1.2)(@volar/typescript@2.4.32(typescript@6.0.3))(jiti@2.7.0)(playwright@1.65.1)(typescript@6.0.3)(yaml@2.9.1)
-      zizmor:
-        specifier: aqua:zizmorcore/zizmor@1.33.1
-        version: aqua:zizmorcore/zizmor@1.33.1
 
 packages:
 
@@ -2007,79 +1998,6 @@ packages:
     engines: {node: '>=6.0.0'}
     hasBin: true
 
-  betterleaks@aqua:betterleaks/betterleaks@1.10.1:
-    resolution:
-      type: variations
-      variants:
-        - resolution:
-            archive: tarball
-            bin:
-              betterleaks: betterleaks
-            integrity: sha256-wXS0LXqmDK9YwMPlVcDkvtAf5rDZmkErznd7WvTOkT4=
-            type: binary
-            url: https://github.com/betterleaks/betterleaks/releases/download/v1.10.1/betterleaks_1.10.1_linux_x64.tar.gz
-          targets:
-            - cpu: x64
-              os: linux
-            - cpu: x64
-              os: linux
-              libc: musl
-        - resolution:
-            archive: tarball
-            bin:
-              betterleaks: betterleaks
-            integrity: sha256-YqYxmfn2GmteWm9Y8EhJPbIPvIx3ABT02QOk2XiG4b8=
-            type: binary
-            url: https://github.com/betterleaks/betterleaks/releases/download/v1.10.1/betterleaks_1.10.1_linux_arm64.tar.gz
-          targets:
-            - cpu: arm64
-              os: linux
-            - cpu: arm64
-              os: linux
-              libc: musl
-        - resolution:
-            archive: tarball
-            bin:
-              betterleaks: betterleaks
-            integrity: sha256-GuLjiF0WGRjYrS6RHiBec/DZ/7pSyFs4EmWGxS01XvQ=
-            type: binary
-            url: https://github.com/betterleaks/betterleaks/releases/download/v1.10.1/betterleaks_1.10.1_darwin_x64.tar.gz
-          targets:
-            - cpu: x64
-              os: darwin
-        - resolution:
-            archive: tarball
-            bin:
-              betterleaks: betterleaks
-            integrity: sha256-ypHrOwBvFUeEEfI1teJxL7Fc6nT2cB663CNk7+CvFAM=
-            type: binary
-            url: https://github.com/betterleaks/betterleaks/releases/download/v1.10.1/betterleaks_1.10.1_darwin_arm64.tar.gz
-          targets:
-            - cpu: arm64
-              os: darwin
-        - resolution:
-            archive: zip
-            bin:
-              betterleaks: betterleaks.exe
-            integrity: sha256-U9SzdjWpmZkvuOHXn4IVJ5MVy7O0E5MUKJtpQH55FD0=
-            type: binary
-            url: https://github.com/betterleaks/betterleaks/releases/download/v1.10.1/betterleaks_1.10.1_windows_x64.zip
-          targets:
-            - cpu: x64
-              os: win32
-        - resolution:
-            archive: zip
-            bin:
-              betterleaks: betterleaks.exe
-            integrity: sha256-+T0m38e5Oflnx04/kItE+uwbHLb/spx1wKHX5xOrj3A=
-            type: binary
-            url: https://github.com/betterleaks/betterleaks/releases/download/v1.10.1/betterleaks_1.10.1_windows_arm64.zip
-          targets:
-            - cpu: arm64
-              os: win32
-    version: 1.10.1
-    hasBin: true
-
   bidi-js@1.1.0:
     resolution: {integrity: sha512-fX1Onk0tdVPC7obPWB5EbJ1z7NVhLq4m2xZLq2YXBkxzMXIGRpNMU88n0EPgWseKl12J7zXs7qrDxPK4sRs2fg==}
 
@@ -2701,79 +2619,6 @@ packages:
   picomatch@4.0.7:
     resolution: {integrity: sha512-qcJu88Q2IWqJsDD529JKMdwGm/dvInW4HvQnRwiH9JtihJvzGOscDtHE3x1pBKeUOTysQ8kVmLnJ2kJu7yhcGA==}
     engines: {node: '>=12'}
-
-  pinact@aqua:suzuki-shunsuke/pinact@5.0.2:
-    resolution:
-      type: variations
-      variants:
-        - resolution:
-            archive: tarball
-            bin:
-              pinact: pinact
-            integrity: sha256-fwA9j1HphMImTSAJ1DDj4Oh65ASg4twqmid7D3Mb9bc=
-            type: binary
-            url: https://github.com/suzuki-shunsuke/pinact/releases/download/v5.0.2/pinact_linux_amd64.tar.gz
-          targets:
-            - cpu: x64
-              os: linux
-            - cpu: x64
-              os: linux
-              libc: musl
-        - resolution:
-            archive: tarball
-            bin:
-              pinact: pinact
-            integrity: sha256-Mm4n9bO1/KIeahabJ4W6ICPfPdnugt0PTkOMsSILaNc=
-            type: binary
-            url: https://github.com/suzuki-shunsuke/pinact/releases/download/v5.0.2/pinact_linux_arm64.tar.gz
-          targets:
-            - cpu: arm64
-              os: linux
-            - cpu: arm64
-              os: linux
-              libc: musl
-        - resolution:
-            archive: tarball
-            bin:
-              pinact: pinact
-            integrity: sha256-j7ag7oe1m8J3g3FSfFikYHPV4omRm70cJVnv9+/rdOM=
-            type: binary
-            url: https://github.com/suzuki-shunsuke/pinact/releases/download/v5.0.2/pinact_darwin_amd64.tar.gz
-          targets:
-            - cpu: x64
-              os: darwin
-        - resolution:
-            archive: tarball
-            bin:
-              pinact: pinact
-            integrity: sha256-m5VF1TN2ZUAF2q7lq3NtV5iHIFyj35mSXI/oNYxuf9s=
-            type: binary
-            url: https://github.com/suzuki-shunsuke/pinact/releases/download/v5.0.2/pinact_darwin_arm64.tar.gz
-          targets:
-            - cpu: arm64
-              os: darwin
-        - resolution:
-            archive: zip
-            bin:
-              pinact: pinact.exe
-            integrity: sha256-q9o4L1SiiZTmx6oiAinVB3MJ3vBma//g2NNYUrulSxQ=
-            type: binary
-            url: https://github.com/suzuki-shunsuke/pinact/releases/download/v5.0.2/pinact_windows_amd64.zip
-          targets:
-            - cpu: x64
-              os: win32
-        - resolution:
-            archive: zip
-            bin:
-              pinact: pinact.exe
-            integrity: sha256-yZNdzbYb+gpHG5dANOFQwpFSrkVrVF8EoUDLt81/s30=
-            type: binary
-            url: https://github.com/suzuki-shunsuke/pinact/releases/download/v5.0.2/pinact_windows_arm64.zip
-          targets:
-            - cpu: arm64
-              os: win32
-    version: 5.0.2
-    hasBin: true
 
   playwright-core@1.65.1:
     resolution: {integrity: sha512-hqPpz7blSMPxWVdoeE1yiBSzXsKiVOd2k+kjCvmUywD2GPO2Dd9HfcWnq9NN0GHbNZDFgZ9JfBFr+X5/BLo0qw==}
@@ -3427,65 +3272,6 @@ packages:
 
   zimmerframe@1.1.5:
     resolution: {integrity: sha512-msJxIvYDYcoNL+PJsu+7qmpDWsYmAxTY+2TNYXXF0hzBzBk0BMecOqDOG/EckUoKCuKwObfbugIl8QpqHDXeFA==}
-
-  zizmor@aqua:zizmorcore/zizmor@1.33.1:
-    resolution:
-      type: variations
-      variants:
-        - resolution:
-            archive: tarball
-            bin:
-              zizmor: zizmor
-            integrity: sha256-PmowHHqCCiUBkV9anejASG2oK97Hll8GhHdTiph0PUM=
-            type: binary
-            url: https://github.com/zizmorcore/zizmor/releases/download/v1.33.1/zizmor-x86_64-unknown-linux-gnu.tar.gz
-          targets:
-            - cpu: x64
-              os: linux
-        - resolution:
-            archive: tarball
-            bin:
-              zizmor: zizmor
-            integrity: sha256-qkh8eSp8u+huT43M07Zt4zs7UYE8CQqqCELX6gij/DU=
-            type: binary
-            url: https://github.com/zizmorcore/zizmor/releases/download/v1.33.1/zizmor-aarch64-unknown-linux-gnu.tar.gz
-          targets:
-            - cpu: arm64
-              os: linux
-        - resolution:
-            archive: tarball
-            bin:
-              zizmor: zizmor
-            integrity: sha256-i2CdOCQ8bdbd0pv5PQLYhutQc4P+RzWxzec+ZuTeTyk=
-            type: binary
-            url: https://github.com/zizmorcore/zizmor/releases/download/v1.33.1/zizmor-x86_64-apple-darwin.tar.gz
-          targets:
-            - cpu: x64
-              os: darwin
-        - resolution:
-            archive: tarball
-            bin:
-              zizmor: zizmor
-            integrity: sha256-aFFtRXI6rDbpyHxH1W6EGACfy5GcbOtEUU2FudDBwBE=
-            type: binary
-            url: https://github.com/zizmorcore/zizmor/releases/download/v1.33.1/zizmor-aarch64-apple-darwin.tar.gz
-          targets:
-            - cpu: arm64
-              os: darwin
-        - resolution:
-            archive: zip
-            bin:
-              zizmor: zizmor.exe
-            integrity: sha256-8C6+7fZR2kaLTeGdMfBgkFCvdOEb5B3EbYLjVc9E9os=
-            type: binary
-            url: https://github.com/zizmorcore/zizmor/releases/download/v1.33.1/zizmor-x86_64-pc-windows-msvc.zip
-          targets:
-            - cpu: x64
-              os: win32
-            - cpu: arm64
-              os: win32
-    version: 1.33.1
-    hasBin: true
 
   zod@4.6.6:
     resolution: {integrity: sha512-4UmzQUF5fxvfcYHlbjBmejU+w+hbDnWFx4aS8kBx7nPBHcO2SqPbpAG8snbdg+Xse4pRefR98hgjFgIMCI/UhA==}
@@ -5056,8 +4842,6 @@ snapshots:
 
   baseline-browser-mapping@2.11.42: {}
 
-  betterleaks@aqua:betterleaks/betterleaks@1.10.1: {}
-
   bidi-js@1.1.0:
     dependencies:
       require-from-string: 2.0.2
@@ -5636,8 +5420,6 @@ snapshots:
   picomatch@2.3.2: {}
 
   picomatch@4.0.7: {}
-
-  pinact@aqua:suzuki-shunsuke/pinact@5.0.2: {}
 
   playwright-core@1.65.1: {}
 
@@ -6314,8 +6096,6 @@ snapshots:
       '@yuku-toolchain/win32-x64': 0.29.0
 
   zimmerframe@1.1.5: {}
-
-  zizmor@aqua:zizmorcore/zizmor@1.33.1: {}
 
   zod@4.6.6: {}
 

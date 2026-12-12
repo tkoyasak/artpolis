@@ -2,10 +2,9 @@
 
 `devEngines` pins pnpm and Node with `onFail: "error"`: pnpm refuses to run
 under any other pnpm or Node version and downloads neither, so install them
-yourself. pnpm pins the rest of the toolchain: npm packages such as
-`vite-plus` (`vp`: Vitest, oxfmt, oxlint, git hooks) and `cf` (the Cloudflare
-CLI), and the non-npm CLIs (zizmor, betterleaks, pinact) as `aqua:`
-devDependencies. Install settings (release-age cooldown, `overrides`) live in
+yourself. pnpm pins the rest of the toolchain, such as `vite-plus` (`vp`:
+Vitest, oxfmt, oxlint, git hooks) and `cf` (the Cloudflare CLI). Install
+settings (release-age cooldown, `overrides`) live in
 `pnpm-workspace.yaml`.
 
 - `pnpm run check` — `vp check` (oxfmt + oxlint) then `astro check`
