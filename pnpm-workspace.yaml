@@ -3,3 +3,7 @@ minimumReleaseAge: 10080
 overrides:
   vite: npm:@voidzero-dev/vite-plus-core@8.4.0
   vitest: 5.1.2
+
+permissions:
+  "@tanstack/preact-table":
+    skills: true
