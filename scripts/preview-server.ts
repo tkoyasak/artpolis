@@ -11,7 +11,9 @@ export async function startPreview(): Promise<{ base: string; stop: () => void }
   const given = process.env["BASE"];
   const server = given
     ? null
-    : spawn("pnpm", ["preview", "--port", String(PORT), "--ignore-lock"], { stdio: "ignore" });
+    : spawn("pnpm", ["run", "preview", "--port", String(PORT), "--ignore-lock"], {
+        stdio: "ignore",
+      });
   const base = given ?? `http://localhost:${PORT}`;
   const stop = () => server?.kill();
   process.on("exit", stop);
@@ -23,13 +25,13 @@ export async function startPreview(): Promise<{ base: string; stop: () => void }
     if (html !== null) {
       if (html.includes("/@vite/client")) {
         stop();
-        throw new Error(`${base} is a dev server; measure a production build (pnpm build)`);
+        throw new Error(`${base} is a dev server; measure a production build (pnpm run build)`);
       }
       return { base, stop };
     }
     if (i === 100) {
       stop();
-      throw new Error(`nothing answered at ${base}; run pnpm build first`);
+      throw new Error(`nothing answered at ${base}; run pnpm run build first`);
     }
     await sleep(100);
   }

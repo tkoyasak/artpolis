@@ -1,37 +1,41 @@
 # Commands & toolchain
 
-`vite-plus` (`vp`: Vitest, oxfmt, oxlint, git hooks) and `cf` (the Cloudflare
-CLI) are bun devDependencies, not mise tools.
+pnpm pins the whole toolchain: Node through `devEngines.runtime`, npm
+packages such as `vite-plus` (`vp`: Vitest, oxfmt, oxlint, git hooks) and `cf`
+(the Cloudflare CLI), and the non-npm CLIs (zizmor, betterleaks, pinact) as
+`aqua:` devDependencies. Install settings (release-age cooldown, `overrides`)
+live in `pnpm-workspace.yaml`. Run scripts as `pnpm run <script>`: `deploy` and
+`clean` are also pnpm built-ins, which win over a bare `pnpm <script>`.
 
-- `bun run check` — `vp check` (oxfmt + oxlint) then `astro check`
+- `pnpm run check` — `vp check` (oxfmt + oxlint) then `astro check`
   (TypeScript + content schema; the only type check)
-- `bun run test` — `vp test` (Vitest; invariant tests, see below)
-- `bun run e2e` — Playwright (see below)
-- `bun run geocode <address>...` — print the coordinates for a 所在地 and stop; you paste them into the entry (see content-model.md)
-- `bun run bench` / `bun run trace` — measure a production build (run
-  `bun run build` first; each serves `dist/` on port 4341 itself, `BASE=<url>`
+- `pnpm run test` — `vp test` (Vitest; invariant tests, see below)
+- `pnpm run e2e` — Playwright (see below)
+- `pnpm run geocode <address>...` — print the coordinates for a 所在地 and stop; you paste them into the entry (see content-model.md)
+- `pnpm run bench` / `pnpm run trace` — measure a production build (run
+  `pnpm run build` first; each serves `dist/` on port 4341 itself, `BASE=<url>`
   overrides). `bench`: load, sort, hover, and a detail round-trip at 1×/4× CPU
   with CPU time by chunk (docs/findings/0013); `trace`: main-thread trace
   events for repeated sorts or hovers, `FONT=` to try a font stack
   (docs/findings/0012). Compare builds by running each against its own `dist/`.
-- `bun run deploy` — build + `cf deploy dist` (Worker settings in
+- `pnpm run deploy` — build + `cf deploy dist` (Worker settings in
   `cloudflare.config.ts`). Nothing runs on push or PR:
   the CI workflow (`.github/workflows/ci.yaml`) is `workflow_dispatch` only.
   Run from github.com on `main`, it runs `verify` (check/test/e2e), then the
   `deploy` job; on any other branch, `verify` only.
-- `bun run clean` — remove Astro caches, the Vite dep-optimizer cache
+- `pnpm run clean` — remove Astro caches, the Vite dep-optimizer cache
   (`node_modules/.vite`), and `dist/`. Clearing `.vite` is the fix for a dev
   server serving `504 Outdated Optimize Dep` (stale pre-bundle → islands stop
   hydrating); pair it with `astro dev stop` and a browser hard-reload.
 
-The pre-commit hook (`.vite-hooks/pre-commit`, installed by `bun install`'s
+The pre-commit hook (`.vite-hooks/pre-commit`, installed by `pnpm install`'s
 `prepare` script) runs `vp staged` — `vp check --fix` on staged files, which
 formats (incl. Markdown; sorts imports + Tailwind classes) and lints, plus
 zizmor on staged workflows — then betterleaks.
 
 Toolchain gotchas:
 
-- `vite-plus` pins its own Vite and Vitest: `package.json` `overrides` must
+- `vite-plus` pins its own Vite and Vitest: `pnpm-workspace.yaml` `overrides` must
   match the versions the installed `vite-plus` depends on — bump all three
   together.
 - oxfmt formats everything here, `.astro` included (`fmt.astro`, via
@@ -39,7 +43,7 @@ Toolchain gotchas:
   depends on); oxlint lints only `.ts`/`.tsx`.
 - `scripts/` run on plain Node (type stripping): erasable TypeScript only, node builtins, `.ts` extensions in relative imports.
 
-## Unit tests (`bun run test`)
+## Unit tests (`pnpm run test`)
 
 Vitest through Astro's `getViteConfig()`; import test APIs from
 `vite-plus/test`, not `vitest`.
@@ -58,7 +62,7 @@ Placement, in order of preference:
 3. **`tests/`** for cross-file or route-constrained tests — `src/pages`
    can't hold one; a test file there would become a route.
 
-## E2E (`bun run e2e`)
+## E2E (`pnpm run e2e`)
 
 Playwright suite in `e2e/` (excluded from Vitest), run against the
 production build via `astro preview`. System Chrome

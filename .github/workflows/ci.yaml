@@ -17,20 +17,17 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
-      - uses: jdx/mise-action@3277a0f272901982804abc53abd93520db809be4 # v5.4.0
+      # Installs pnpm (packageManager) and Node (devEngines.runtime), then
+      # runs pnpm install --frozen-lockfile.
+      - uses: pnpm/setup@731dfb6463bbd11c11fd0ee11fe00ed0e36d48a1 # v3.2.0
         with:
-          install_args: bun node
-      - uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
-        with:
-          path: ~/.bun/install/cache
-          key: ${{ runner.os }}-bun-${{ hashFiles('bun.lock') }}
-          restore-keys: ${{ runner.os }}-bun-
-      - run: bun install --frozen-lockfile
-      - run: bun run check
-      - run: bun run test
+          cache: true
+          require-lockfile: true
+      - run: pnpm run check
+      - run: pnpm run test
       # Builds dist/ and serves it via `astro preview` (webServer in
       # playwright.config.ts), using the runner's preinstalled Chrome.
-      - run: bun run e2e
+      - run: pnpm run e2e
 
   deploy:
     needs: verify
@@ -45,18 +42,15 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
-      - uses: jdx/mise-action@3277a0f272901982804abc53abd93520db809be4 # v5.4.0
+      # Installs pnpm (packageManager) and Node (devEngines.runtime), then
+      # runs pnpm install --frozen-lockfile.
+      - uses: pnpm/setup@731dfb6463bbd11c11fd0ee11fe00ed0e36d48a1 # v3.2.0
         with:
-          install_args: bun node
-      - uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
-        with:
-          path: ~/.bun/install/cache
-          key: ${{ runner.os }}-bun-${{ hashFiles('bun.lock') }}
-          restore-keys: ${{ runner.os }}-bun-
-      - run: bun install --frozen-lockfile
-      # `bun run deploy` is `astro build && cf deploy dist`; cf is the pinned
+          cache: true
+          require-lockfile: true
+      # `pnpm run deploy` is `astro build && cf deploy dist`; cf is the pinned
       # devDependency, so the deploy build matches the CI build.
-      - run: bun run deploy
+      - run: pnpm run deploy
         env:
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}

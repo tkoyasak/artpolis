@@ -11,9 +11,9 @@
     "e2e": "playwright test",
     "clean": "rm -rf node_modules/.astro node_modules/.vite .astro dist",
     "deploy": "astro build && cf deploy dist",
-    "geocode": "bun run scripts/geocode.ts",
-    "bench": "bun run scripts/bench.ts",
-    "trace": "bun run scripts/trace.ts",
+    "geocode": "node scripts/geocode.ts",
+    "bench": "node scripts/bench.ts",
+    "trace": "node scripts/trace.ts",
     "prepare": "vp config --no-agent"
   },
   "dependencies": {
@@ -33,12 +33,18 @@
     "@astrojs/check": "0.9.12",
     "@playwright/test": "1.65.1",
     "@types/node": "26.6.11",
-    "bun-types": "1.4.5",
+    "betterleaks": "aqua:betterleaks/betterleaks@1.10.1",
     "cf": "1.0.0-rc.6",
-    "vite-plus": "1.8.0"
+    "pinact": "aqua:suzuki-shunsuke/pinact@5.0.2",
+    "vite-plus": "1.9.0",
+    "zizmor": "aqua:zizmorcore/zizmor@1.33.1"
   },
-  "overrides": {
-    "vite": "npm:@voidzero-dev/vite-plus-core@8.3.8001",
-    "vitest": "5.1.1"
-  }
+  "devEngines": {
+    "runtime": {
+      "name": "node",
+      "version": "26",
+      "onFail": "download"
+    }
+  },
+  "packageManager": "pnpm@12.27.0"
 }

@@ -9,8 +9,8 @@ by hover state.
 
 ## Rules you won't think to look up
 
-- Use **bun**, never npm/npx/bunx. Non-npm tools come from `mise.toml`; Vite+
-  (`vp`) runs test/lint/fmt/hooks, Astro runs dev/build.
+- Use **pnpm**, never npm/npx/bun. Non-npm tools are `aqua:` devDependencies;
+  Vite+ (`vp`) runs test/lint/fmt/hooks, Astro runs dev/build.
 - English for code comments, repo docs, commits, and PRs; Japanese for site
   content (visit-record bodies) and data values (entry names, `use`).
 - Don't format/lint before committing; the pre-commit hook runs `vp staged`.

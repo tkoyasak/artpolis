@@ -2,8 +2,8 @@
 
 // Print the coordinates for a 所在地; you paste them into an entry's frontmatter.
 //
-//   pnpm geocode 熊本市中央区草葉町5-13
-//   pnpm geocode "阿蘇郡南阿蘇村河陽5343-1" "天草市有明町上津浦1955"
+//   pnpm run geocode 熊本市中央区草葉町5-13
+//   pnpm run geocode "阿蘇郡南阿蘇村河陽5343-1" "天草市有明町上津浦1955"
 
 type Hit = { lat: number; lng: number; title: string };
 
@@ -58,7 +58,7 @@ export async function geocode(address: string): Promise<Hit | null> {
 async function main(): Promise<void> {
   const addresses = process.argv.slice(2);
   if (addresses.length === 0) {
-    console.error("usage: pnpm geocode <address>...");
+    console.error("usage: pnpm run geocode <address>...");
     process.exit(1);
   }
   for (const address of addresses) {
