@@ -15,8 +15,6 @@ by hover state.
 - Work is done when `pnpm run check`, `pnpm run test`, and `pnpm run e2e` pass.
 - English for repo docs and PRs; Japanese for site content (visit-record
   bodies) and data values (entry names, `use`).
-- Commit as is: the pre-commit hook (`vp staged`) formats and lints staged
-  files; re-stage if it rewrote any.
 - **The catalog is hand-curated Markdown**, one file per entry under
   `src/content/projects/` and `src/content/kap92/`. No tool or generation step
   writes them, and nothing checks them against the prefecture's pages.
