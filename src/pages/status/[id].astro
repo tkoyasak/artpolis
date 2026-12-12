@@ -17,11 +17,12 @@ const visitedEntry = await getVisitedEntry(visit);
 const { Content } = await render(visit);
 ---
 
-<Base title={`Status > ${visit.id}`} mapFocus={entryMapFocus(visitedEntry)} closeHref="/status">
+<Base title={`Status > ${visit.id}`} mapFocus={entryMapFocus(visitedEntry)}>
   <DetailBody
     title={statusDate(visit.id)}
     category={categoryOf(visitedEntry.collection)}
     fields={[{ label: "Name", value: visitedEntry.data.name, href: entryHref(visitedEntry) }]}
+    closeHref="/status"
   >
     <Content />
   </DetailBody>

@@ -24,8 +24,8 @@ const fields: DetailField[] = [
 const { Content } = await render(entry);
 ---
 
-<Base title={`Kumamoto Artpolis > ${name}`} mapFocus={entryMapFocus(entry)} closeHref="/">
-  <DetailBody title={name} category={categoryOf(entry.collection)} fields={fields}>
+<Base title={`Kumamoto Artpolis > ${name}`} mapFocus={entryMapFocus(entry)}>
+  <DetailBody title={name} category={categoryOf(entry.collection)} fields={fields} closeHref="/">
     <Fragment slot="sections">
       <Content />
       {visitIds.length > 0 && (

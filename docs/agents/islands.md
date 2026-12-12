@@ -24,9 +24,9 @@ linked only by the hover atom `$hovered` in `src/lib/hover.ts`.
 
 - A row click or a marker click `navigate()`s to the detail page. No element
   carries a `view-transition-name`, so nothing morphs either way.
-- A detail page passes `closeHref` to `Base.astro`, which renders the Close
-  button last in the nav bar: `/` from an entry page, `/status` from a visit
-  page. The focused map marker goes to the same place.
+- A detail page passes `closeHref` to `DetailBody.astro`, which renders the
+  Close button right after the title: `/` from an entry page, `/status` from
+  a visit page. The focused map marker goes to the same place.
 - `DetailBody.astro` is a fixed full-viewport `main` that scrolls internally.
   Its `mask-image` hides content across the nav bar's height, so text scrolled
   up under the nav vanishes.

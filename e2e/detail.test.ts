@@ -11,7 +11,7 @@ test.beforeEach(async ({ page }) => {
   await routeMapStyle(page);
 });
 
-test("a detail page renders no table — a title and plain text instead, with an icon-only Close last in the nav bar", async ({
+test("a detail page renders no table — a title and plain text instead, with an icon-only Close beside the title, not in the nav bar", async ({
   page,
 }) => {
   for (const path of [firstProjectHref, visitHref]) {
@@ -25,8 +25,8 @@ test("a detail page renders no table — a title and plain text instead, with an
           links.map((a) => a.getAttribute("aria-label") ?? a.textContent!.trim()),
         ),
       path,
-    ).toEqual(["Kumamoto Artpolis", "Status", "About", "Close"]);
-    await expect(page.locator("[data-nav-bar] [data-close] svg"), path).toBeVisible();
+    ).toEqual(["Kumamoto Artpolis", "Status", "About"]);
+    await expect(page.locator("main [data-close] svg"), path).toBeVisible();
     await expect(page.locator("[data-close]"), path).toHaveCSS("outline-style", "none");
   }
 });
@@ -178,7 +178,7 @@ test("detail page links are underlined in light gray, turning the entry's catego
   const GRAY_300 = "oklch(0.872 0.01 258.338)";
   for (const path of [entryHref, visitHref]) {
     await page.goto(path);
-    const links = page.locator("main a");
+    const links = page.locator("main a:not([data-close])");
     expect(await links.count(), path).toBeGreaterThan(0);
     for (const link of await links.all()) {
       await expect(link, path).toHaveCSS("text-decoration-line", "underline");
