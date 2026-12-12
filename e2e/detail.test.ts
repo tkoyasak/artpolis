@@ -229,17 +229,23 @@ test("/about links are underlined in light gray, turning the text colour on hove
   await expect(links.first()).toHaveCSS("text-decoration-color", text);
 });
 
-test("an entry page's Status heading sits as far above its list as the body's headings do", async ({
+test("an entry page's 出典 and Status headings sit in the field labels' column, level with their lists in the values' column", async ({
   page,
 }) => {
   await page.goto(visitedEntryHref(visitId));
-  const gap = (heading: string) =>
-    page
-      .locator("main h2", { hasText: heading })
-      .evaluate(
-        (h) => h.nextElementSibling!.getBoundingClientRect().top - h.getBoundingClientRect().bottom,
-      );
-  const statusGap = await gap("Status");
-  expect(statusGap).toBeGreaterThan(0);
-  expect(statusGap).toBe(await gap("出典"));
+  const box = (locator: ReturnType<typeof page.locator>) =>
+    locator.evaluate((el) => {
+      const r = el.getBoundingClientRect();
+      return { left: r.left, top: r.top };
+    });
+  const label = await box(page.locator("main dt").first());
+  const value = await box(page.locator("main dd").first());
+  for (const heading of ["出典", "Status"]) {
+    const h2 = page.locator("main h2", { hasText: heading });
+    const list = h2.locator("xpath=following-sibling::*[1]");
+    const [h, l] = [await box(h2), await box(list)];
+    expect(h.left, heading).toBe(label.left);
+    expect(l.left, heading).toBe(value.left);
+    expect(l.top, heading).toBe(h.top);
+  }
 });

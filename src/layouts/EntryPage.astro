@@ -26,18 +26,20 @@ const { Content } = await render(entry);
 
 <Base title={`Kumamoto Artpolis > ${name}`} mapFocus={entryMapFocus(entry)} closeHref="/">
   <DetailBody title={name} category={categoryOf(entry.collection)} fields={fields}>
-    <Content />
-    {visitIds.length > 0 && (
-      <section>
-        <h2>Status</h2>
-        <ul>
-          {visitIds.map((id) => (
-            <li>
-              <a href={statusHref(id)}>{statusDate(id)}</a>
-            </li>
-          ))}
-        </ul>
-      </section>
-    )}
+    <Fragment slot="sections">
+      <Content />
+      {visitIds.length > 0 && (
+        <>
+          <h2>Status</h2>
+          <ul>
+            {visitIds.map((id) => (
+              <li>
+                <a href={statusHref(id)}>{statusDate(id)}</a>
+              </li>
+            ))}
+          </ul>
+        </>
+      )}
+    </Fragment>
   </DetailBody>
 </Base>
