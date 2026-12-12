@@ -4,7 +4,7 @@ import { render } from "astro:content";
 import { type CatalogEntry, entryMapFocus } from "../data/entries.ts";
 import { categoryOf, statusDate, statusHref } from "../lib/routes.ts";
 import Base from "./Base.astro";
-import DetailBody from "./DetailBody.astro";
+import DetailBody, { type DetailField } from "./DetailBody.astro";
 
 interface Props {
   entry: CatalogEntry;
@@ -14,26 +14,21 @@ interface Props {
 const { entry, visitIds = [] } = Astro.props;
 const { number, name, completedYear, architects, location, use } = entry.data;
 
-const lines = [
-  String(number),
-  ...(completedYear === undefined ? [] : [String(completedYear)]),
-  architects.join("、"),
-  location,
-  use,
+const fields: DetailField[] = [
+  { label: "No.", value: String(number) },
+  ...(completedYear === undefined ? [] : [{ label: "Year", value: String(completedYear) }]),
+  { label: "Architects", value: architects.join("、") },
+  { label: "Location", value: location },
+  { label: "Use", value: use },
 ];
 const { Content } = await render(entry);
 ---
 
 <Base title={`Kumamoto Artpolis > ${name}`} mapFocus={entryMapFocus(entry)} closeHref="/">
-  <DetailBody title={name} category={categoryOf(entry.collection)}>
-    <Fragment slot="lines">
-      {lines.map((line) => (
-        <p>{line}</p>
-      ))}
-    </Fragment>
+  <DetailBody title={name} category={categoryOf(entry.collection)} fields={fields}>
     <Content />
     {visitIds.length > 0 && (
-      <section class="space-y-4">
+      <section>
         <h2>Status</h2>
         <ul>
           {visitIds.map((id) => (

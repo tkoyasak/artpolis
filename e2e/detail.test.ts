@@ -56,6 +56,21 @@ test("a detail page's title is the entry name, or the visit date, in the entry's
   await expect(page.locator("main h1")).toHaveText(visitId.slice(0, 10));
 });
 
+test("an entry page labels each catalog field, with the table's English headers beside the Japanese values", async ({
+  page,
+}) => {
+  await page.goto(firstProjectHref);
+  const labels = await page.locator("main dl dt").allTextContents();
+  expect(labels.filter((label) => label !== "Year")).toEqual([
+    "No.",
+    "Architects",
+    "Location",
+    "Use",
+  ]);
+  for (const value of await page.locator("main dl dd").allTextContents())
+    expect(value.trim()).not.toBe("");
+});
+
 test("Close on an entry page goes home, and on a visit page goes to the status list", async ({
   page,
 }) => {

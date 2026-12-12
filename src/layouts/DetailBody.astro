@@ -1,29 +1,37 @@
 ---
 import type { Category } from "../lib/routes.ts";
 
+export type DetailField = { label: string; value: string; href?: string };
+
 interface Props {
   title: string;
   category: Category;
+  fields: DetailField[];
 }
 
-const { title, category } = Astro.props;
+const { title, category, fields } = Astro.props;
 ---
 
 <main
   data-detail-panel
-  class="pointer-events-none fixed inset-0 overflow-y-auto px-4 pt-16 pb-4 text-sm sm:px-12 sm:pt-18"
+  class="pointer-events-none fixed inset-0 overflow-y-auto px-4 pt-16 pb-4 text-sm leading-6 sm:px-12 sm:pt-18"
 >
   <div
-    class={`pointer-events-auto max-w-2xl space-y-4 ${category === "kap92" ? "[&_a:hover]:decoration-kap92" : "[&_a:hover]:decoration-project"}`}
+    class={`pointer-events-auto max-w-2xl space-y-8 [&_h2]:mb-2 [&_h2]:text-xs [&_h2]:text-gray-400 [&_p]:leading-7 ${category === "kap92" ? "[&_a:hover]:decoration-kap92" : "[&_a:hover]:decoration-project"}`}
   >
     <h1
       class={`text-xl leading-6.5 font-light ${category === "kap92" ? "text-kap92" : "text-project"}`}
     >
       {title}
     </h1>
-    <div>
-      <slot name="lines" />
-    </div>
+    <dl class="grid grid-cols-[5.5rem_1fr] gap-x-4">
+      {fields.map(({ label, value, href }) => (
+        <>
+          <dt class="text-xs leading-6 text-gray-400">{label}</dt>
+          <dd>{href ? <a href={href}>{value}</a> : value}</dd>
+        </>
+      ))}
+    </dl>
     <slot />
   </div>
 </main>
