@@ -7,3 +7,5 @@ overrides:
 permissions:
   "@tanstack/preact-table":
     skills: true
+  "@tanstack/table-core":
+    skills: [core, table-features, custom-features]

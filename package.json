@@ -22,6 +22,7 @@
     "@nanostores/preact": "1.1.1",
     "@tailwindcss/vite": "4.3.5",
     "@tanstack/preact-table": "9.3.1",
+    "@tanstack/table-core": "9.3.1",
     "astro": "7.4.14",
     "maplibre-gl": "6.21.0",
     "nanostores": "1.5.5",
