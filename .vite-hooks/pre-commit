@@ -1,2 +1,1 @@
-betterleaks git --pre-commit --redact --staged --verbose --no-banner
 vp staged

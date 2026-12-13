@@ -10,7 +10,10 @@ export default defineConfig({
   },
   lint: {},
   staged: {
-    "*": "vp check --fix",
+    "*": [
+      "vp check --fix",
+      () => "betterleaks git --pre-commit --redact --staged --verbose --no-banner",
+    ],
     ".github/workflows/*.{yml,yaml}": "zizmor --offline",
   },
 });
