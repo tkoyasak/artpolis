@@ -14,7 +14,7 @@ interface Props {
   closes?: NavSection;
 }
 
-export type NavSection = "entries" | "status";
+export type NavSection = "entries" | "visits";
 
 const {
   title = "Kumamoto Artpolis",
@@ -36,7 +36,7 @@ const ARROWS = {
 
 const navLinks: { section?: NavSection; href: string; label: string }[] = [
   { section: "entries", href: "/", label: "Entries" },
-  { section: "status", href: "/status", label: "Status" },
+  { section: "visits", href: "/visits", label: "Visits" },
   { href: "/about", label: "About" },
 ];
 ---

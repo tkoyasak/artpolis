@@ -2,7 +2,7 @@ import { type CollectionEntry, getCollection } from "astro:content";
 
 import { parseEntryFile } from "../lib/entry-file.ts";
 import { type CatalogCollection, type Category, categoryOf, entryHref } from "../lib/routes.ts";
-import { getVisitsByEntry } from "./status.ts";
+import { getVisitsByEntry } from "./visits.ts";
 
 export type CatalogEntry = CollectionEntry<"projects"> | CollectionEntry<"kap92">;
 

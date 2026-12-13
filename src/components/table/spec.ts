@@ -1,5 +1,5 @@
 import type { EntryRow } from "../../data/entries.ts";
-import type { StatusRow } from "../../data/status.ts";
+import type { VisitRow } from "../../data/visits.ts";
 import type { Category } from "../../lib/routes.ts";
 
 export type TableRow = {
@@ -61,7 +61,7 @@ export const ENTRY_TABLE = {
   },
 } satisfies TableSpec<EntryRow>;
 
-export const STATUS_TABLE = {
+export const VISIT_TABLE = {
   columns: {
     date: {
       header: "Date",
@@ -80,7 +80,7 @@ export const STATUS_TABLE = {
       sortValue: (row) => row.name,
     },
   },
-} satisfies TableSpec<StatusRow>;
+} satisfies TableSpec<VisitRow>;
 
 export const outlineClass = (category: Category): string =>
   category === "kap92" ? "outline-kap92" : "outline-project";
@@ -91,10 +91,10 @@ export const tableWidth = (columns: readonly { desktopWidth: string }[]): string
 if (import.meta.vitest) {
   const { expect, test } = import.meta.vitest;
 
-  const visit = (id: string): StatusRow => ({
+  const visit = (id: string): VisitRow => ({
     id,
     date: id.slice(0, 10),
-    href: `/status/${id}`,
+    href: `/visits/${id}`,
     name: "Foo",
     category: "project",
     entryHref: "/projects/foo",
@@ -135,7 +135,7 @@ if (import.meta.vitest) {
 
   test("the Date column shows the date but sorts on the full visit id, so same-day visits keep their time order", () => {
     const [morning, evening] = [visit("2026-01-10-0900"), visit("2026-01-10-1700")];
-    const date = STATUS_TABLE.columns.date;
+    const date = VISIT_TABLE.columns.date;
     expect(date.text(morning)).toBe(date.text(evening));
     expect(String(date.sortValue(morning)) < String(date.sortValue(evening))).toBe(true);
   });

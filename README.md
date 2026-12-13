@@ -23,7 +23,7 @@ site is a personal catalog of those works and a record of visiting them.
   hovering a marker highlights its row.
 - **A page per entry.** Every entry has its own prerendered detail page with its
   particulars and links.
-- **A visit timeline.** A separate `/status` page logs site visits, newest
+- **A visit timeline.** A separate `/visits` page logs site visits, newest
   first; an entry's marker is styled by whether it's been visited.
 
 ## Engineering highlights

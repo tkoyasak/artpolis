@@ -5,7 +5,7 @@ import { expect, type Page } from "@playwright/test";
 import { parseEntryFile } from "../src/lib/entry-file.ts";
 import { type CatalogCollection, entryHref } from "../src/lib/routes.ts";
 
-const contentFiles = (collection: CatalogCollection | "status"): string[] =>
+const contentFiles = (collection: CatalogCollection | "visits"): string[] =>
   readdirSync(new URL(`../src/content/${collection}/`, import.meta.url)).filter((file) =>
     file.endsWith(".md"),
   );
@@ -15,9 +15,9 @@ const isUnbuilt = (collection: CatalogCollection, file: string): boolean =>
     readFileSync(new URL(`../src/content/${collection}/${file}`, import.meta.url), "utf8"),
   );
 
-export function contentIds(collection: CatalogCollection | "status"): string[] {
+export function contentIds(collection: CatalogCollection | "visits"): string[] {
   const files = contentFiles(collection);
-  return collection === "status"
+  return collection === "visits"
     ? files.map((file) => file.slice(0, -".md".length))
     : files.map((file) => parseEntryFile(file).id);
 }
@@ -34,16 +34,16 @@ export const markerCount = (): number =>
     0,
   );
 
-export function visitedEntryHref(statusId: string): string {
+export function visitedEntryHref(visitId: string): string {
   const text = readFileSync(
-    new URL(`../src/content/status/${statusId}.md`, import.meta.url),
+    new URL(`../src/content/visits/${visitId}.md`, import.meta.url),
     "utf8",
   );
   const frontmatter = text.match(/^---\n([\s\S]*?)\n---/)?.[1] ?? "";
   const collection = frontmatter.match(/^ +collection: *(\S+)/m)?.[1];
   const id = frontmatter.match(/^ +id: *(\S+)/m)?.[1];
   if (!isCatalogCollection(collection) || !id)
-    throw new Error(`no entry reference in status/${statusId}.md`);
+    throw new Error(`no entry reference in visits/${visitId}.md`);
   return entryHref({ collection, id });
 }
 

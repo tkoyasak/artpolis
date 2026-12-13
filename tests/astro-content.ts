@@ -22,18 +22,18 @@ type CatalogFixture = {
   data: BuiltData | { name: string; unbuilt: string };
 };
 
-type StatusFixture = { id: string; data: { entry: Ref } };
+type VisitFixture = { id: string; data: { entry: Ref } };
 
 export const collections = {
   projects: [] as CatalogFixture[],
   kap92: [] as CatalogFixture[],
-  status: [] as StatusFixture[],
+  visits: [] as VisitFixture[],
 };
 
 export function resetCollections(): void {
   collections.projects = [];
   collections.kap92 = [];
-  collections.status = [];
+  collections.visits = [];
 }
 
 export async function getCollection(name: keyof typeof collections) {
@@ -73,7 +73,7 @@ export const unbuiltEntry = (collection: Collection, id: string, number = 1): Ca
   data: { name: id, unbuilt: "構想のみ" },
 });
 
-export const visit = (id: string, entry: Ref): StatusFixture => ({
+export const visit = (id: string, entry: Ref): VisitFixture => ({
   id,
   data: { entry: { collection: entry.collection, id: entry.id } },
 });

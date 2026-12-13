@@ -1,0 +1,11 @@
+---
+import VisitListTable from "../../components/table/VisitListTable.tsx";
+import { getVisitRows } from "../../data/visits.ts";
+import Base from "../../layouts/Base.astro";
+
+const rows = await getVisitRows();
+---
+
+<Base title="Visits">
+  <VisitListTable client:load rows={rows} />
+</Base>
