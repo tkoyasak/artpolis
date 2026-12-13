@@ -4,7 +4,7 @@ name: "荒尾警察署長洲交番"
 location: "玉名郡長洲町大字長洲2006-2"
 lat: 32.9322
 lng: 130.4467
-architects: ["塚本政利＋設計機構ワークス"]
+architects: ["塚本政利", "設計機構ワークス"]
 use: "交番"
 completedYear: 1996
 ---

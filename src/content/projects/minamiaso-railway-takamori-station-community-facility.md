@@ -4,7 +4,7 @@ name: "南阿蘇鉄道高森駅・交流施設"
 location: "阿蘇郡高森町大字高森1526-3"
 lat: 32.8207
 lng: 131.1308
-architects: ["太田浩史/株式会社ヌーブ"]
+architects: ["太田浩史", "株式会社ヌーブ"]
 use: "駅舎・交流施設"
 completedYear: 2024
 ---

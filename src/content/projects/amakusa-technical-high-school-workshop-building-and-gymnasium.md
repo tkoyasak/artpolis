@@ -4,7 +4,7 @@ name: "天草工業高校実習棟・体育館"
 location: "天草市亀場町亀川38-36"
 lat: 32.4414
 lng: 130.1952
-architects: ["室伏次郎＋SDA建築設計事務所"]
+architects: ["室伏次郎", "SDA建築設計事務所"]
 use: "学校"
 completedYear: 1998
 ---

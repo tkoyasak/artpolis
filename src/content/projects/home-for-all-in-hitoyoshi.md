@@ -4,7 +4,7 @@ name: "人吉市のみんなの家"
 location: "人吉市温泉町"
 lat: 32.2148
 lng: 130.727
-architects: ["乾久美子／"]
+architects: ["乾久美子"]
 use: "地区公民館"
 ---
 

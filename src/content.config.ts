@@ -14,7 +14,7 @@ const catalogSchema = z
     location: z.string().min(1),
     lat: z.number().min(KUMAMOTO_LAT.min).max(KUMAMOTO_LAT.max),
     lng: z.number().min(KUMAMOTO_LNG.min).max(KUMAMOTO_LNG.max),
-    architects: z.array(z.string().min(1)),
+    architects: z.array(z.string().min(1)).nonempty(),
     completedYear: z.number().int().positive().optional(),
     use: z.string().min(1),
   })
@@ -102,6 +102,10 @@ if (import.meta.vitest) {
   test("coordinates outside Kumamoto's bounding box fail the build, so a swapped pair or a mis-geocode can't slip onto the map", () => {
     expect(catalogSchema.safeParse({ ...entry, lat: 130.7, lng: 32.8 }).success).toBe(false);
     expect(catalogSchema.safeParse({ ...entry, lat: 35.68, lng: 139.77 }).success).toBe(false);
+  });
+
+  test("architects lists at least one name, one element per credited person or office", () => {
+    expect(catalogSchema.safeParse({ ...entry, architects: [] }).success).toBe(false);
   });
 
   test("municipality is derived from location, not stored — the address is the only place a place is written down", () => {
