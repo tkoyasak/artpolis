@@ -4,7 +4,7 @@ name: "宇土市立宇土小学校"
 location: "宇土市高柳町104-1"
 lat: 32.6876
 lng: 130.652
-architects: ["小嶋一浩＋赤松佳珠子／ＣＡｔ"]
+architects: ["小嶋一浩", "赤松佳珠子", "CAt"]
 use: "小学校"
 completedYear: 2011
 ---

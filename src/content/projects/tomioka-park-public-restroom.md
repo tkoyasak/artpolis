@@ -4,7 +4,7 @@ name: "富岡園地公衆トイレ"
 location: "天草郡苓北町四季咲岬"
 lat: 32.5223
 lng: 130.0294
-architects: ["松本健志＋A・I・R"]
+architects: ["松本健志", "A・I・R"]
 use: "公衆トイレ"
 completedYear: 1999
 ---

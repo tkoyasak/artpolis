@@ -4,7 +4,7 @@ name: "水前寺江津湖公園管理棟"
 location: "熊本市東区広木町"
 lat: 32.7685
 lng: 130.7556
-architects: ["牛田英作＋キャサリン・フィンドレイ"]
+architects: ["牛田英作", "キャサリン・フィンドレイ"]
 use: "事務所"
 completedYear: 1999
 ---

@@ -4,7 +4,7 @@ name: "加久藤トンネル換気所"
 location: "人吉市大畑町、宮崎県えびの市東川北"
 lat: 32.1423
 lng: 130.8108
-architects: ["小山明＋パシフィックコンサルタント"]
+architects: ["小山明", "パシフィックコンサルタント"]
 use: "機械室"
 completedYear: 1989
 ---

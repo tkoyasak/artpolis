@@ -4,7 +4,7 @@ name: "高橋酒造 田野蒸留所・地域交流施設"
 location: "人吉市田野町3316-4"
 lat: 32.1592
 lng: 130.6799
-architects: ["平瀬有人＋平瀬祐子"]
+architects: ["平瀬有人", "平瀬祐子"]
 use: "蒸溜所・交流施設"
 completedYear: 2024
 ---

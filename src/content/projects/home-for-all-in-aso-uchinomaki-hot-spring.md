@@ -6,7 +6,17 @@ lat: 32.9673
 lng: 131.0511
 architects:
   [
-    "Juwankim＋Taekminkim＋Deokhwajeon＋Hyungchullee＋Jieunkim＋土井彰人＋前田清貴＋古里さなえ＋井田久遠＋Lucievillais＋太宏設計事務所",
+    "Juwankim",
+    "Taekminkim",
+    "Deokhwajeon",
+    "Hyungchullee",
+    "Jieunkim",
+    "土井彰人",
+    "前田清貴",
+    "古里さなえ",
+    "井田久遠",
+    "Lucievillais",
+    "太宏設計事務所",
   ]
 use: "介護老人保健施設・みんなの家"
 completedYear: 2016
