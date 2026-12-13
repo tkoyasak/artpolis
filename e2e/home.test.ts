@@ -1,10 +1,17 @@
 import { expect, test } from "@playwright/test";
 
-import { contentIds, firstOf, hydrated, pointableMarkerHref, routeMapStyle } from "./helpers.ts";
+import {
+  contentIds,
+  firstOf,
+  hydrated,
+  markerCount,
+  pointableMarkerHref,
+  routeMapStyle,
+  unbuiltIds,
+} from "./helpers.ts";
 
 const projectIds = contentIds("projects");
 const kap92Ids = contentIds("kap92");
-const entryCount = projectIds.length + kap92Ids.length;
 const firstProjectHref = `/projects/${firstOf(projectIds)}`;
 
 test.beforeEach(async ({ page }) => {
@@ -193,10 +200,10 @@ test("the attribution badge sits left of the navigation control in the bottom-ri
   await expect(badge.locator(".maplibregl-ctrl-attrib-inner")).toBeVisible();
 });
 
-test("one marker per entry; hovering a table row highlights its marker and unhovering clears it — the islands share hover state via $hovered", async ({
+test("one marker per built entry; hovering a table row highlights its marker and unhovering clears it — the islands share hover state via $hovered", async ({
   page,
 }) => {
-  await expect(page.locator(".map-marker")).toHaveCount(entryCount);
+  await expect(page.locator(".map-marker")).toHaveCount(markerCount());
 
   const marker = page.locator(`.map-marker[data-href="${firstProjectHref}"]`);
   await page.locator(`tbody tr[data-row-href="${firstProjectHref}"]`).hover();
@@ -209,7 +216,7 @@ test("one marker per entry; hovering a table row highlights its marker and unhov
 test("focusing a marker highlights it and outlines its table row — keyboard focus shares the hover highlight", async ({
   page,
 }) => {
-  await expect(page.locator(".map-marker")).toHaveCount(entryCount);
+  await expect(page.locator(".map-marker")).toHaveCount(markerCount());
 
   const marker = page.locator(`.map-marker[data-href="${firstProjectHref}"]`);
   await marker.focus();
@@ -219,10 +226,19 @@ test("focusing a marker highlights it and outlines its table row — keyboard fo
   );
 });
 
+test("an unbuilt entry is a table row with no marker — it has no place on the map", async ({
+  page,
+}) => {
+  const href = `/projects/${firstOf(unbuiltIds("projects"))}`;
+  await expect(page.locator(`tbody a[href="${href}"]`)).toBeVisible();
+  await expect(page.locator(".map-marker").first()).toBeAttached();
+  await expect(page.locator(`.map-marker[data-href="${href}"]`)).toHaveCount(0);
+});
+
 test("clicking a marker navigates to its entry's detail page, like clicking the table row", async ({
   page,
 }) => {
-  await expect(page.locator(".map-marker")).toHaveCount(entryCount);
+  await expect(page.locator(".map-marker")).toHaveCount(markerCount());
 
   const href = await pointableMarkerHref(page);
   await page.locator(`.map-marker[data-href="${href}"]`).click();

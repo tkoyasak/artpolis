@@ -13,15 +13,18 @@ export type MapMarker = {
 
 export async function getMapMarkers(): Promise<MapMarker[]> {
   const [entries, visits] = await Promise.all([getCatalogEntries(), getVisitsByEntry()]);
-  return entries.map((entry) => {
+  return entries.flatMap((entry) => {
+    if ("unbuilt" in entry.data) return [];
     const href = entryHref(entry);
-    return {
-      href,
-      name: entry.data.name,
-      category: categoryOf(entry.collection),
-      visited: visits.has(href),
-      lat: entry.data.lat,
-      lng: entry.data.lng,
-    };
+    return [
+      {
+        href,
+        name: entry.data.name,
+        category: categoryOf(entry.collection),
+        visited: visits.has(href),
+        lat: entry.data.lat,
+        lng: entry.data.lng,
+      },
+    ];
   });
 }

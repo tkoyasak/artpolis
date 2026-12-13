@@ -1,6 +1,12 @@
 import { beforeEach, expect, test, vi } from "vite-plus/test";
 
-import { catalogEntry, collections, resetCollections, visit } from "../../tests/astro-content.ts";
+import {
+  catalogEntry,
+  collections,
+  resetCollections,
+  unbuiltEntry,
+  visit,
+} from "../../tests/astro-content.ts";
 import { entryStaticPaths, getEntryRows } from "./entries.ts";
 
 vi.mock("astro:content", () => import("../../tests/astro-content.ts"));
@@ -34,4 +40,21 @@ test("a row's number is read from the entry's file name", async () => {
   collections.projects = [catalogEntry("projects", "p1", { number: 42 })];
   const [row] = await getEntryRows();
   expect(row?.number).toBe(42);
+});
+
+test("an unbuilt entry still gets a row, with no architects and no year", async () => {
+  collections.projects = [unbuiltEntry("projects", "plan", 18)];
+  const [row] = await getEntryRows();
+  expect(row).toMatchObject({
+    href: "/projects/plan",
+    number: 18,
+    architects: [],
+    completedYear: null,
+  });
+});
+
+test("an unbuilt entry still gets a page", async () => {
+  collections.projects = [unbuiltEntry("projects", "plan")];
+  const paths = await entryStaticPaths("projects");
+  expect(paths.map((p) => p.params.id)).toEqual(["plan"]);
 });

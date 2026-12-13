@@ -23,6 +23,12 @@ A single item in the catalog: one architectural work with its own detail page.
 The umbrella over Projects and KAP'92 buildings.
 _Avoid_: item, record, building (too narrow — an Entry may be a bridge, park, or station)
 
+**Unbuilt entry**:
+An Entry for an official-list row with no building to visit (a plan, a study,
+a design never built). It carries only its name and the reason in `unbuilt`,
+gets a table row and a detail page, and has no map marker.
+_Avoid_: excluded (it is in the catalog, just not on the map)
+
 **Project**:
 A work newly commissioned by Kumamoto Artpolis. May be a building, bridge, park,
 station, or other public structure.
@@ -39,8 +45,8 @@ _Avoid_: calling it a Project
 An Entry's stable public identifier: a human-readable slug in lowercase, digits
 and dashes, chosen once and kept stable. It is the entry's Markdown filename
 after the number prefix (`0088.<id>.md`), and it is both the URL path
-(`/projects/<id>`) and the key by which a Visit record references the Entry.
-Visit records key the same way; their ids are datetimes, not names.
+(`/projects/<id>`) and the key by which a Visit record references the Entry. Visit records key the same way;
+their ids are datetimes, not names.
 _Avoid_: slug (retired — it named the same thing), permalink
 
 **Number**:

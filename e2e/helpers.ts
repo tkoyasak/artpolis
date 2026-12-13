@@ -5,15 +5,34 @@ import { expect, type Page } from "@playwright/test";
 import { parseEntryFile } from "../src/lib/entry-file.ts";
 import { type CatalogCollection, entryHref } from "../src/lib/routes.ts";
 
-// The _excluded subdir isn't one of a collection's *.md files.
-export function contentIds(collection: CatalogCollection | "status"): string[] {
-  const files = readdirSync(new URL(`../src/content/${collection}/`, import.meta.url)).filter(
-    (file) => file.endsWith(".md"),
+const contentFiles = (collection: CatalogCollection | "status"): string[] =>
+  readdirSync(new URL(`../src/content/${collection}/`, import.meta.url)).filter((file) =>
+    file.endsWith(".md"),
   );
+
+const isUnbuilt = (collection: CatalogCollection, file: string): boolean =>
+  /^unbuilt:/m.test(
+    readFileSync(new URL(`../src/content/${collection}/${file}`, import.meta.url), "utf8"),
+  );
+
+export function contentIds(collection: CatalogCollection | "status"): string[] {
+  const files = contentFiles(collection);
   return collection === "status"
     ? files.map((file) => file.slice(0, -".md".length))
     : files.map((file) => parseEntryFile(file).id);
 }
+
+export function unbuiltIds(collection: CatalogCollection): string[] {
+  return contentFiles(collection)
+    .filter((file) => isUnbuilt(collection, file))
+    .map((file) => parseEntryFile(file).id);
+}
+
+export const markerCount = (): number =>
+  (["projects", "kap92"] as const).reduce(
+    (n, c) => n + contentIds(c).length - unbuiltIds(c).length,
+    0,
+  );
 
 export function visitedEntryHref(statusId: string): string {
   const text = readFileSync(

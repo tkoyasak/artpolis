@@ -1,9 +1,15 @@
 import { expect, test } from "@playwright/test";
 
 import { MAP_LAYER_ID } from "../src/components/map/contract.ts";
-import { contentIds, firstOf, hydrated, routeMapStyle, visitedEntryHref } from "./helpers.ts";
+import {
+  contentIds,
+  firstOf,
+  hydrated,
+  markerCount,
+  routeMapStyle,
+  visitedEntryHref,
+} from "./helpers.ts";
 
-const entryCount = contentIds("projects").length + contentIds("kap92").length;
 const firstProjectHref = `/projects/${firstOf(contentIds("projects"))}`;
 
 test.beforeEach(async ({ page }) => {
@@ -15,7 +21,7 @@ test("clicking a home row navigates client-side to the detail page, which keeps 
 }) => {
   await page.goto("/");
   await hydrated(page);
-  await expect(page.locator(".map-marker")).toHaveCount(entryCount);
+  await expect(page.locator(".map-marker")).toHaveCount(markerCount());
 
   await page.locator(`tbody tr[data-row-href="${firstProjectHref}"]`).click();
   await expect(page).toHaveURL(firstProjectHref);

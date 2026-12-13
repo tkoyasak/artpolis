@@ -1,7 +1,14 @@
 import { devices, expect, test } from "@playwright/test";
 
 import { MAP_LAYER_ID } from "../src/components/map/contract.ts";
-import { contentIds, firstOf, hydrated, pointableMarkerHref, routeMapStyle } from "./helpers.ts";
+import {
+  contentIds,
+  firstOf,
+  hydrated,
+  markerCount,
+  pointableMarkerHref,
+  routeMapStyle,
+} from "./helpers.ts";
 
 // The below-sm layout: a fixed top nav bar, the table as a fixed top panel
 // with its own scroll, and the map strip below it. Pixel 7
@@ -73,9 +80,7 @@ test("with no hover, a marker's first tap selects it (ring + row outline, no nav
 }) => {
   await page.goto("/");
   await hydrated(page);
-  await expect(page.locator(".map-marker")).toHaveCount(
-    contentIds("projects").length + contentIds("kap92").length,
-  );
+  await expect(page.locator(".map-marker")).toHaveCount(markerCount());
 
   const href = await pointableMarkerHref(page);
 
@@ -96,9 +101,7 @@ test("tapping outside the map clears the ring and disarms the two-tap latch toge
 }) => {
   await page.goto("/");
   await hydrated(page);
-  await expect(page.locator(".map-marker")).toHaveCount(
-    contentIds("projects").length + contentIds("kap92").length,
-  );
+  await expect(page.locator(".map-marker")).toHaveCount(markerCount());
   const href = await pointableMarkerHref(page);
   const marker = page.locator(`.map-marker[data-href="${href}"]`);
   await marker.tap();
@@ -120,7 +123,7 @@ test("tapping outside the map clears the ring and disarms the two-tap latch toge
 test("the below-sm camera opens zoomed in on Kumamoto Castle and a detail round-trip never moves it — detail pages crop, they don't move the camera", async ({
   page,
 }) => {
-  const total = contentIds("projects").length + contentIds("kap92").length;
+  const total = markerCount();
 
   await page.goto(firstProjectHref);
   await expect(page.locator(".map-marker:visible")).toHaveCount(1);
