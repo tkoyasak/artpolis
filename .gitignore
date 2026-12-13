@@ -1,21 +1,17 @@
-# node
-/node_modules
+node_modules/
+dist/
 
-# pnpm-linked agent skills
+.astro/
+.cloudflare/
+.dev.vars
+.env*
+.playwright-mcp/
+.vite-hooks/
+coverage/
+test-results/
+
+# local agent skills
 /.claude/skills
 
-# astro
-/.astro
-/dist
-
-# tests & debug
-/.playwright-mcp
-/coverage
-/test-results
-/playwright-report
-
-# cloudflare
-/.cloudflare
-.env
-.env.production
-.dev.vars
+# misc
+.DS_Store
