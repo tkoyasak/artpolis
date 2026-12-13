@@ -38,10 +38,10 @@ test("below sm the home table is a fixed top panel under the nav bar, leaving th
   expect(Math.abs(box.y + box.height - 0.6 * viewport.height)).toBeLessThan(2);
 });
 
-test("below sm the status Date column fits a full date — no date cell is cut to an ellipsis", async ({
+test("below sm the visit Date column fits a full date — no date cell is cut to an ellipsis", async ({
   page,
 }) => {
-  await page.goto("/status");
+  await page.goto("/visits");
   await hydrated(page);
   const clipped = await page.evaluate(() =>
     [...document.querySelectorAll("tbody tr td:first-child")]
@@ -206,7 +206,7 @@ test("rows fade out as they slide under the background-less sticky header, inste
 test("a header tap still sorts once rows have scrolled under the sticky header — a fading row is its own stacking context and would otherwise paint, and take the tap, above the header", async ({
   page,
 }) => {
-  for (const path of ["/", "/status"]) {
+  for (const path of ["/", "/visits"]) {
     await page.goto(path);
     await hydrated(page);
 

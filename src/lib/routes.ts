@@ -7,9 +7,9 @@ export const categoryOf = (collection: CatalogCollection): Category =>
 export const entryHref = (entry: { collection: CatalogCollection; id: string }): string =>
   `/${entry.collection}/${entry.id}`;
 
-export const statusHref = (id: string): string => `/status/${id}`;
+export const visitHref = (id: string): string => `/visits/${id}`;
 
-export const statusDate = (id: string): string => id.slice(0, 10);
+export const visitDate = (id: string): string => id.slice(0, 10);
 
 export const normalizePath = (path: string): string => path.replace(/\/$/, "") || "/";
 
@@ -30,7 +30,7 @@ if (import.meta.vitest) {
     expect(entryHref({ collection: "kap92", id: "foo" })).toBe("/kap92/foo");
   });
 
-  test("a status id's first 10 characters are its visit date", () => {
-    expect(statusDate("2026-01-10-0900")).toBe("2026-01-10");
+  test("a visit id's first 10 characters are its visit date", () => {
+    expect(visitDate("2026-01-10-0900")).toBe("2026-01-10");
   });
 }

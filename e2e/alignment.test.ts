@@ -4,10 +4,10 @@ import { contentIds, firstOf, hydrated, routeMapStyle } from "./helpers.ts";
 
 const PAGES = [
   "/",
-  "/status",
+  "/visits",
   "/about",
   `/projects/${firstOf(contentIds("projects"))}`,
-  `/status/${firstOf(contentIds("status"))}`,
+  `/visits/${firstOf(contentIds("visits"))}`,
   "/404",
 ];
 
@@ -32,7 +32,7 @@ for (const [name, viewport] of Object.entries(VIEWPORTS)) {
       const tops: Record<string, number> = {};
       for (const path of PAGES) {
         await page.goto(path);
-        if (path === "/" || path === "/status") await hydrated(page);
+        if (path === "/" || path === "/visits") await hydrated(page);
         tops[path] = await page.evaluate(() => {
           const nav = document.querySelector("[data-nav-bar]")!;
           const range = document.createRange();

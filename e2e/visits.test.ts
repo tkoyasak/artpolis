@@ -2,28 +2,28 @@ import { expect, test } from "@playwright/test";
 
 import { contentIds, firstOf, hydrated, routeMapStyle, visitedEntryHref } from "./helpers.ts";
 
-const statusIds = contentIds("status");
+const visitIds = contentIds("visits");
 
 test.beforeEach(async ({ page }) => {
   await routeMapStyle(page);
-  await page.goto("/status");
+  await page.goto("/visits");
   await hydrated(page);
 });
 
-test("every visit file appears on the status timeline, and its record page links back to the visited entry", async ({
+test("every visit file appears on the visit timeline, and its record page links back to the visited entry", async ({
   page,
 }) => {
-  for (const id of statusIds) {
-    await expect(page.locator(`tbody a[href="/status/${id}"]`)).toBeVisible();
+  for (const id of visitIds) {
+    await expect(page.locator(`tbody a[href="/visits/${id}"]`)).toBeVisible();
   }
 
-  const id = firstOf(statusIds);
-  await page.locator(`tbody tr[data-row-href="/status/${id}"]`).click();
-  await expect(page).toHaveURL(`/status/${id}`);
+  const id = firstOf(visitIds);
+  await page.locator(`tbody tr[data-row-href="/visits/${id}"]`).click();
+  await expect(page).toHaveURL(`/visits/${id}`);
   await expect(page.locator(`main a[href="${visitedEntryHref(id)}"]`)).toBeVisible();
 });
 
-test("every status column is a sort button; the timeline loads newest-first and Date sorts on the full visit datetime", async ({
+test("every visit-list column is a sort button; the timeline loads newest-first and Date sorts on the full visit datetime", async ({
   page,
 }) => {
   const headers = page.locator("thead th");
@@ -35,7 +35,7 @@ test("every status column is a sort button; the timeline loads newest-first and 
       .locator("tbody tr")
       .evaluateAll((rows) => rows.map((row) => (row as HTMLElement).dataset.rowHref ?? ""));
   // The id is a datetime, so lexicographic id order is chronological order.
-  const byIdAsc = [...statusIds].sort().map((id) => `/status/${id}`);
+  const byIdAsc = [...visitIds].sort().map((id) => `/visits/${id}`);
   expect(await rowHrefs()).toEqual([...byIdAsc].reverse());
 
   await page.getByRole("button", { name: /Date/ }).click();
@@ -54,11 +54,11 @@ test("every status column is a sort button; the timeline loads newest-first and 
 test("hovering a timeline row rings its visited entry's marker, like the home table", async ({
   page,
 }) => {
-  const id = firstOf(statusIds);
+  const id = firstOf(visitIds);
   const marker = page.locator(`.map-marker[data-href="${visitedEntryHref(id)}"]`);
   await expect(marker).toBeVisible();
 
-  const row = page.locator(`tbody tr[data-row-href="/status/${id}"]`);
+  const row = page.locator(`tbody tr[data-row-href="/visits/${id}"]`);
   await row.hover();
   await expect(row).toHaveClass(/(?:^|\s)outline(?:\s|$)/);
   await expect(marker).toHaveClass(/marker-outlined/);
@@ -67,12 +67,12 @@ test("hovering a timeline row rings its visited entry's marker, like the home ta
   await expect(marker).not.toHaveClass(/marker-outlined/);
 });
 
-test("on /status/<id> the visited entry's marker stays ringed at rest, like an entry page", async ({
+test("on /visits/<id> the visited entry's marker stays ringed at rest, like an entry page", async ({
   page,
 }) => {
-  const id = firstOf(statusIds);
+  const id = firstOf(visitIds);
   const marker = page.locator(`.map-marker[data-href="${visitedEntryHref(id)}"]`);
-  await page.goto(`/status/${id}`);
+  await page.goto(`/visits/${id}`);
   await hydrated(page);
 
   await expect(marker).toBeVisible();

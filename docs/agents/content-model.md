@@ -21,7 +21,7 @@ An entry's body is Markdown, rendered on the detail page through `<Content />`.
 
 ## Visit records
 
-`src/content/status/` is Markdown, one file per visit (`<date>-<HHMM>.md`); the
+`src/content/visits/` is Markdown, one file per visit (`<date>-<HHMM>.md`); the
 body holds the notes and photos. The frontmatter names one entry in a single
 `entry` field, a collection-qualified reference that `getEntry` takes as is:
 
@@ -39,7 +39,7 @@ from the same name (see the glossary's **Id** and **Number**).
 `tests/catalog-data.test.ts` pins the filename shape, that ids are unique per
 collection, and that no number is shared by an unbuilt and a built entry.
 
-`getVisitsByEntry()` (`src/data/status.ts`) derives visit dates for both
+`getVisitsByEntry()` (`src/data/visits.ts`) derives visit dates for both
 collections, keyed by entry href (`/projects/<id>`, `/kap92/<id>`) so ids can't
 collide across collections.
 

@@ -2,14 +2,14 @@
 import { getCollection, render } from "astro:content";
 
 import { entryMapFocus } from "../../data/entries.ts";
-import { getVisitedEntry } from "../../data/status.ts";
+import { getVisitedEntry } from "../../data/visits.ts";
 import Base from "../../layouts/Base.astro";
 import DetailBody from "../../layouts/DetailBody.astro";
-import { categoryOf, entryHref, statusDate } from "../../lib/routes.ts";
+import { categoryOf, entryHref, visitDate } from "../../lib/routes.ts";
 
 export async function getStaticPaths() {
-  const status = await getCollection("status");
-  return status.map((visit) => ({ params: { id: visit.id }, props: { visit } }));
+  const visits = await getCollection("visits");
+  return visits.map((visit) => ({ params: { id: visit.id }, props: { visit } }));
 }
 
 const { visit } = Astro.props;
@@ -17,9 +17,9 @@ const visitedEntry = await getVisitedEntry(visit);
 const { Content } = await render(visit);
 ---
 
-<Base title={`Status > ${visit.id}`} mapFocus={entryMapFocus(visitedEntry)} closes="status">
+<Base title={`Visits > ${visit.id}`} mapFocus={entryMapFocus(visitedEntry)} closes="visits">
   <DetailBody
-    title={statusDate(visit.id)}
+    title={visitDate(visit.id)}
     category={categoryOf(visitedEntry.collection)}
     fields={[{ label: "Name", value: visitedEntry.data.name, href: entryHref(visitedEntry) }]}
   >

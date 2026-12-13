@@ -28,7 +28,7 @@ by hover state.
   it is the URL; the number is display/sort only, and entries may share one.
   Neither is repeated in the frontmatter, and `src/lib/entry-file.ts` is the
   one parser of the name.
-- **`status` is the source of truth for visit dates** — entries never store
+- **`visits` is the source of truth for visit dates** — entries never store
   their own.
 
 ## Docs index

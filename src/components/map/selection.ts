@@ -97,7 +97,7 @@ if (import.meta.vitest) {
     expect(deps.goTo).toHaveBeenCalledWith("/projects/foo");
   });
 
-  test("activating a detail page's focused marker closes the page, on touch too — on /status/<id> the marker is the visited entry's, not the page's own href", () => {
+  test("activating a detail page's focused marker closes the page, on touch too — on /visits/<id> the marker is the visited entry's, not the page's own href", () => {
     const { deps, selection } = setup({ focused: "/projects/foo" });
     selection.activate("/projects/foo");
     expect(deps.close).toHaveBeenCalled();

@@ -47,11 +47,11 @@ test("a directly loaded detail page shows only its own marker, and activating it
   await expect(page).toHaveURL("/");
 });
 
-test("on a visit page, activating the visited entry's marker goes back to /status, like its Close button", async ({
+test("on a visit page, activating the visited entry's marker goes back to /visits, like its Close button", async ({
   page,
 }) => {
-  const visitId = firstOf(contentIds("status"));
-  await page.goto(`/status/${visitId}`);
+  const visitId = firstOf(contentIds("visits"));
+  await page.goto(`/visits/${visitId}`);
 
   const visibleMarker = page.locator(".map-marker:visible");
   await expect(visibleMarker).toHaveCount(1);
@@ -59,7 +59,7 @@ test("on a visit page, activating the visited entry's marker goes back to /statu
 
   await visibleMarker.focus();
   await page.keyboard.press("Enter");
-  await expect(page).toHaveURL("/status");
+  await expect(page).toHaveURL("/visits");
 });
 
 test("the map layer is hidden server-side off the fullscreen pages, so links are clickable before any script runs", async ({
@@ -83,8 +83,8 @@ test("aria-current='page' marks only the links to the page you are on — detail
   await page.goto("/about");
   expect(await currentHrefs()).toEqual(["/about"]);
 
-  await page.goto("/status");
-  expect(await currentHrefs()).toEqual(["/status"]);
+  await page.goto("/visits");
+  expect(await currentHrefs()).toEqual(["/visits"]);
 
   await page.goto(firstProjectHref);
   await expect(page.locator("[aria-current]")).toHaveCount(0);

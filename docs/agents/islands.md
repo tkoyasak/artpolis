@@ -8,7 +8,7 @@ linked only by the hover atom `$hovered` in `src/lib/hover.ts`.
 
 - A table's columns are defined once, in its spec in `spec.ts`;
   `SortableTable` derives the `@tanstack/preact-table` columns from it. The
-  home catalog and `/status` are the only tables; detail pages render none.
+  home catalog and `/visits` are the only tables; detail pages render none.
 - Each table loads sorted by its first column descending, the order the server
   renders. A header click toggles descending ↔ ascending, never back to
   unsorted. Sorting reorders rows only within a group: the home catalog keeps
@@ -25,7 +25,7 @@ linked only by the hover atom `$hovered` in `src/lib/hover.ts`.
 - A row click or a marker click `navigate()`s to the detail page. No element
   carries a `view-transition-name`, so nothing morphs either way.
 - A detail page passes `closes` to `Base.astro`, naming the nav link that
-  reads Close there: Entries (`/`) on an entry page, Status (`/status`) on a
+  reads Close there: Entries (`/`) on an entry page, Visits (`/visits`) on a
   visit page. The focused map marker goes to the same place.
 - `DetailBody.astro`, like `/about`, is a fixed full-viewport `main` that
   scrolls internally. Their shared `[data-scroll-panel]` `mask-image` dims
@@ -55,7 +55,7 @@ linked only by the hover atom `$hovered` in `src/lib/hover.ts`.
 
 ## Linkage (the seam)
 
-- `$hovered.marker` is the map marker key, an entry href; a status row sets
+- `$hovered.marker` is the map marker key, an entry href; a visit row sets
   its _visited entry's_. `$hovered.row` is the hovering row's own href. So
   hovering one visit of an entry doesn't light its sibling visits, while
   hovering the marker lights them all (`isRowHighlighted`).

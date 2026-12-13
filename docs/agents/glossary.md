@@ -61,7 +61,7 @@ _Avoid_: id, index
 **Visit record**:
 A single visit to one Entry, identified by its datetime. Visit records are
 collectively the source of truth for when each Entry was visited.
-_Avoid_: status (the technical collection/route name), visit log
+_Avoid_: status (retired — it named the same thing), visit log
 
 **Visit date**:
 The calendar date of a Visit record, derived from its id. An Entry never stores

@@ -1,22 +1,22 @@
 import { type CollectionEntry, getCollection, getEntry } from "astro:content";
 
-import { type Category, categoryOf, entryHref, statusDate, statusHref } from "../lib/routes.ts";
+import { type Category, categoryOf, entryHref, visitDate, visitHref } from "../lib/routes.ts";
 import type { CatalogEntry } from "./entries.ts";
 
 // `reference()` never checks that the entry exists.
-export async function getVisitedEntry(visit: CollectionEntry<"status">): Promise<CatalogEntry> {
+export async function getVisitedEntry(visit: CollectionEntry<"visits">): Promise<CatalogEntry> {
   const ref = visit.data.entry;
   const entry = await getEntry(ref);
   if (!entry)
-    throw new Error(`status ${visit.id}: references missing entry ${ref.collection}/${ref.id}`);
+    throw new Error(`visit ${visit.id}: references missing entry ${ref.collection}/${ref.id}`);
   return entry;
 }
 
 export async function getVisitsByEntry(): Promise<Map<string, string[]>> {
-  const status = await getCollection("status");
+  const visits = await getCollection("visits");
   const byEntry = new Map<string, string[]>();
 
-  for (const visit of status) {
+  for (const visit of visits) {
     const href = entryHref(visit.data.entry);
     const ids = byEntry.get(href) ?? [];
     ids.push(visit.id);
@@ -29,7 +29,7 @@ export async function getVisitsByEntry(): Promise<Map<string, string[]>> {
   return byEntry;
 }
 
-export type StatusRow = {
+export type VisitRow = {
   id: string;
   date: string;
   href: string;
@@ -38,20 +38,20 @@ export type StatusRow = {
   entryHref: string;
 };
 
-export function toStatusRow(id: string, entry: CatalogEntry): StatusRow {
+export function toVisitRow(id: string, entry: CatalogEntry): VisitRow {
   return {
     id,
-    date: statusDate(id),
-    href: statusHref(id),
+    date: visitDate(id),
+    href: visitHref(id),
     name: entry.data.name,
     category: categoryOf(entry.collection),
     entryHref: entryHref(entry),
   };
 }
 
-export async function getStatusRows(): Promise<StatusRow[]> {
-  const status = await getCollection("status");
+export async function getVisitRows(): Promise<VisitRow[]> {
+  const visits = await getCollection("visits");
   return Promise.all(
-    status.map(async (visit) => toStatusRow(visit.id, await getVisitedEntry(visit))),
+    visits.map(async (visit) => toVisitRow(visit.id, await getVisitedEntry(visit))),
   );
 }

@@ -1,6 +1,6 @@
 import { type Category, categoryOf, entryHref } from "../lib/routes.ts";
 import { getCatalogEntries } from "./entries.ts";
-import { getVisitsByEntry } from "./status.ts";
+import { getVisitsByEntry } from "./visits.ts";
 
 export type MapMarker = {
   href: string;

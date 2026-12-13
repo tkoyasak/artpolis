@@ -11,8 +11,8 @@ import {
 
 const firstProjectHref = `/projects/${firstOf(contentIds("projects"))}`;
 const firstKap92Href = `/kap92/${firstOf(contentIds("kap92"))}`;
-const visitId = firstOf(contentIds("status"));
-const visitHref = `/status/${visitId}`;
+const visitId = firstOf(contentIds("visits"));
+const visitHref = `/visits/${visitId}`;
 
 test.beforeEach(async ({ page }) => {
   await routeMapStyle(page);
@@ -22,7 +22,7 @@ test("a detail page renders no table, just a title and plain text, and its own s
   page,
 }) => {
   for (const [path, labels] of [
-    [firstProjectHref, ["Kumamoto Artpolis", "Close", "Status", "About"]],
+    [firstProjectHref, ["Kumamoto Artpolis", "Close", "Visits", "About"]],
     [visitHref, ["Kumamoto Artpolis", "Entries", "Close", "About"]],
   ] as const) {
     await page.goto(path);
@@ -72,7 +72,7 @@ test("the nav pins the site name left and About right on every page, with the li
   await page.goto("/");
   const home = await layout();
   expect(new Set(home.gaps).size).toBe(1);
-  for (const path of [firstProjectHref, "/status", visitHref, "/about"]) {
+  for (const path of [firstProjectHref, "/visits", visitHref, "/about"]) {
     await page.goto(path);
     expect(await layout(), path).toEqual(home);
   }
@@ -83,7 +83,7 @@ test("a table page's own nav link points down at its table, and a detail page's 
 }) => {
   for (const [path, arrowed] of [
     ["/", "Entries"],
-    ["/status", "Status"],
+    ["/visits", "Visits"],
     [firstProjectHref, "Close"],
     [visitHref, "Close"],
     ["/about", undefined],
@@ -105,7 +105,7 @@ test("a table page's own nav link points down at its table, and a detail page's 
 });
 
 test("pages that are not detail pages carry no Close", async ({ page }) => {
-  for (const path of ["/", "/status", "/about"]) {
+  for (const path of ["/", "/visits", "/about"]) {
     await page.goto(path);
     await expect(page.locator("[data-close]"), path).toHaveCount(0);
   }
@@ -152,7 +152,7 @@ test("an unbuilt entry's page says why it is unbuilt in place of the building's 
   await expect(page.locator("#map-layer")).toBeHidden();
 });
 
-test("Close on an entry page goes home, and on a visit page goes to the status list", async ({
+test("Close on an entry page goes home, and on a visit page goes to the visit list", async ({
   page,
 }) => {
   await page.goto("/");
@@ -162,12 +162,12 @@ test("Close on an entry page goes home, and on a visit page goes to the status l
   await page.locator("[data-close]").click();
   await expect(page).toHaveURL("/");
 
-  await page.goto("/status");
+  await page.goto("/visits");
   await hydrated(page);
   await page.locator(`tbody tr[data-row-href="${visitHref}"]`).click();
   await expect(page).toHaveURL(visitHref);
   await page.locator("[data-close]").click();
-  await expect(page).toHaveURL("/status");
+  await expect(page).toHaveURL("/visits");
 });
 
 test("opening a detail page morphs nothing: the clicked row carries no view-transition name, and Close's name has no partner on the page it came from", async ({
@@ -203,20 +203,20 @@ test("an entry page lists its visits as links to their records; a visit page lin
 }) => {
   const entryHref = visitedEntryHref(visitId);
   await page.goto(entryHref);
-  await expect(page.getByRole("heading", { name: "Status", exact: true })).toBeVisible();
+  await expect(page.getByRole("heading", { name: "Visits", exact: true })).toBeVisible();
   await expect(page.locator(`main a[href="${visitHref}"]`)).toBeVisible();
 
   await page.goto(visitHref);
   await expect(page.locator(`main a[href="${entryHref}"]`)).toBeVisible();
 });
 
-test("an entry page with no visits has no Status section", async ({ page }) => {
-  const visited = new Set(contentIds("status").map((id) => visitedEntryHref(id)));
+test("an entry page with no visits has no Visits section", async ({ page }) => {
+  const visited = new Set(contentIds("visits").map((id) => visitedEntryHref(id)));
   const unvisited = contentIds("projects")
     .map((id) => `/projects/${id}`)
     .find((href) => !visited.has(href));
   await page.goto(unvisited!);
-  await expect(page.getByRole("heading", { name: "Status", exact: true })).toHaveCount(0);
+  await expect(page.getByRole("heading", { name: "Visits", exact: true })).toHaveCount(0);
 });
 
 for (const [path, line] of [
@@ -328,7 +328,7 @@ test("/about links are underlined in light gray, turning the text colour on hove
   await expect(links.first()).toHaveCSS("text-decoration-color", text);
 });
 
-test("an entry page's Sources and Status headings sit in the field labels' column, level with their lists in the values' column", async ({
+test("an entry page's Sources and Visits headings sit in the field labels' column, level with their lists in the values' column", async ({
   page,
 }) => {
   await page.goto(visitedEntryHref(visitId));
@@ -339,7 +339,7 @@ test("an entry page's Sources and Status headings sit in the field labels' colum
     });
   const label = await box(page.locator("main dt").first());
   const value = await box(page.locator("main dd").first());
-  for (const heading of ["Sources", "Status"]) {
+  for (const heading of ["Sources", "Visits"]) {
     const h2 = page.locator("main h2", { hasText: heading });
     const list = h2.locator("xpath=following-sibling::*[1]");
     const [h, l] = [await box(h2), await box(list)];

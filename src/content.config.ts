@@ -60,17 +60,17 @@ const kap92 = defineCollection({
 });
 
 // The glob loader slugifies filenames into ids.
-const statusSchema = z.xor(
+const visitSchema = z.xor(
   [z.object({ entry: reference("projects") }), z.object({ entry: reference("kap92") })],
-  "a status record's entry is one { collection, id } naming a projects or kap92 entry",
+  "a visit record's entry is one { collection, id } naming a projects or kap92 entry",
 );
 
-const status = defineCollection({
-  loader: glob({ pattern: "*.md", base: "./src/content/status" }),
-  schema: statusSchema,
+const visits = defineCollection({
+  loader: glob({ pattern: "*.md", base: "./src/content/visits" }),
+  schema: visitSchema,
 });
 
-export const collections = { projects, kap92, status };
+export const collections = { projects, kap92, visits };
 
 if (import.meta.vitest) {
   const { expect, test } = import.meta.vitest;
@@ -84,19 +84,17 @@ if (import.meta.vitest) {
     use: "hall",
   };
 
-  test("a status record names exactly one entry: the reference is one field, so two entries cannot be named at all", () => {
-    expect(statusSchema.safeParse({ entry: { collection: "projects", id: "foo" } }).success).toBe(
+  test("a visit record names exactly one entry: the reference is one field, so two entries cannot be named at all", () => {
+    expect(visitSchema.safeParse({ entry: { collection: "projects", id: "foo" } }).success).toBe(
       true,
     );
-    expect(statusSchema.safeParse({ entry: { collection: "kap92", id: "foo" } }).success).toBe(
-      true,
-    );
-    expect(statusSchema.safeParse({}).success).toBe(false);
+    expect(visitSchema.safeParse({ entry: { collection: "kap92", id: "foo" } }).success).toBe(true);
+    expect(visitSchema.safeParse({}).success).toBe(false);
   });
 
   test("an entry reference names its collection, so a bare id — which would belong to both collections — is rejected", () => {
-    expect(statusSchema.safeParse({ entry: "foo" }).success).toBe(false);
-    expect(statusSchema.safeParse({ entry: { collection: "kap-92", id: "foo" } }).success).toBe(
+    expect(visitSchema.safeParse({ entry: "foo" }).success).toBe(false);
+    expect(visitSchema.safeParse({ entry: { collection: "kap-92", id: "foo" } }).success).toBe(
       false,
     );
   });
