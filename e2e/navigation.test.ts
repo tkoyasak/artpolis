@@ -107,10 +107,14 @@ test("on desktop the nav bar stays fixed at the top while the table panel scroll
   expect(await page.evaluate(() => scrollY)).toBe(0);
 });
 
-test("the nav bar stays at the top of a scrolled page", async ({ page }) => {
+test("the nav bar stays at the top while /about scrolls beneath it, and the window never scrolls", async ({
+  page,
+}) => {
   await page.setViewportSize({ width: 1280, height: 150 });
   await page.goto("/about");
-  await page.evaluate(() => window.scrollTo(0, 100));
-  await expect.poll(() => page.evaluate(() => scrollY)).toBeGreaterThan(0);
+  const panel = page.locator("[data-scroll-panel]");
+  await panel.evaluate((el) => el.scrollBy(0, 100));
+  await expect.poll(() => panel.evaluate((el) => el.scrollTop)).toBeGreaterThan(0);
   expect((await page.locator("[data-nav-bar]").boundingBox())!.y).toBe(0);
+  expect(await page.evaluate(() => scrollY)).toBe(0);
 });

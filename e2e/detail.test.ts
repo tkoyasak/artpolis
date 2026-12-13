@@ -177,42 +177,55 @@ test("an entry page with no visits has no Status section", async ({ page }) => {
   await expect(page.getByRole("heading", { name: "Status", exact: true })).toHaveCount(0);
 });
 
-test("detail content scrolled up under the nav bar vanishes there, as table rows do", async ({
-  page,
-}) => {
-  await page.setViewportSize({ width: 1280, height: 200 });
-  await page.goto(firstKap92Href);
-  const title = page.locator("main h1");
-  const navBottom = (await page.locator("[data-nav-bar]").boundingBox())!.height;
+for (const [path, line] of [
+  [firstKap92Href, "main h1"],
+  ["/about", "main p >> nth=0"],
+] as const) {
+  test(`${path} content scrolled up under the nav bar stays faint there, vanishing only past the viewport's top edge`, async ({
+    page,
+  }) => {
+    await page.setViewportSize({ width: 1280, height: 200 });
+    await page.goto(path);
+    const text = page.locator(line);
+    const navBottom = (await page.locator("[data-nav-bar]").boundingBox())!.height;
 
-  const bluePixels = async (clip: { x: number; y: number; width: number; height: number }) => {
-    const png = (await page.screenshot({ clip })).toString("base64");
-    return page.evaluate(async (src) => {
-      const img = new Image();
-      img.src = `data:image/png;base64,${src}`;
-      await img.decode();
-      const ctx = new OffscreenCanvas(img.width, img.height).getContext("2d")!;
-      ctx.drawImage(img, 0, 0);
-      const { data } = ctx.getImageData(0, 0, img.width, img.height);
-      let count = 0;
-      for (let i = 0; i < data.length; i += 4) {
-        if (data[i]! < 120 && data[i + 1]! < 120 && data[i + 2]! > 200) count++;
-      }
-      return count;
-    }, png);
-  };
+    // Both the category blue and body black keep red low at full ink; the mask
+    // blends that toward the light backdrop, so red alone grades ink strength.
+    const ink = async (clip: { x: number; y: number; width: number; height: number }) => {
+      const png = (await page.screenshot({ clip })).toString("base64");
+      return page.evaluate(async (src) => {
+        const img = new Image();
+        img.src = `data:image/png;base64,${src}`;
+        await img.decode();
+        const ctx = new OffscreenCanvas(img.width, img.height).getContext("2d")!;
+        ctx.drawImage(img, 0, 0);
+        const { data } = ctx.getImageData(0, 0, img.width, img.height);
+        let solid = 0;
+        let faint = 0;
+        for (let i = 0; i < data.length; i += 4) {
+          if (data[i]! < 100) solid++;
+          else if (data[i]! < 235) faint++;
+        }
+        return { solid, faint };
+      }, png);
+    };
 
-  const before = (await title.boundingBox())!;
-  expect(await bluePixels(before)).toBeGreaterThan(0);
+    const before = (await text.boundingBox())!;
+    expect((await ink(before)).solid).toBeGreaterThan(0);
 
-  await page
-    .locator("[data-detail-panel]")
-    .evaluate((panel, by) => panel.scrollBy(0, by), before.y - navBottom / 4);
-  const under = (await title.boundingBox())!;
-  expect(under.y + under.height).toBeLessThanOrEqual(navBottom);
-  expect(await bluePixels(under)).toBe(0);
-  expect(await page.evaluate(() => scrollY)).toBe(0);
-});
+    await page
+      .locator("[data-scroll-panel]")
+      .evaluate((panel, by) => panel.scrollBy(0, by), before.y - navBottom / 4);
+    const under = (await text.boundingBox())!;
+    expect(under.y).toBeGreaterThanOrEqual(0);
+    expect(under.y + under.height).toBeLessThanOrEqual(navBottom);
+    await page.locator("[data-nav-bar]").evaluate((nav) => (nav.style.visibility = "hidden"));
+    const { solid, faint } = await ink(under);
+    expect(solid).toBe(0);
+    expect(faint).toBeGreaterThan(0);
+    expect(await page.evaluate(() => scrollY)).toBe(0);
+  });
+}
 
 test("detail page links are underlined in light gray, turning the entry's category colour on hover", async ({
   page,

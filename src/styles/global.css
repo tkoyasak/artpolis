@@ -17,11 +17,11 @@
   --sticky-head: 1.75rem;
 }
 
-[data-detail-panel] {
+[data-scroll-panel] {
   mask-image: linear-gradient(to bottom, transparent, rgb(0 0 0 / 0.3) 3rem, black 4rem);
 }
 @media (width >= 40rem) {
-  [data-detail-panel] {
+  [data-scroll-panel] {
     mask-image: linear-gradient(to bottom, transparent, rgb(0 0 0 / 0.3) 3.5rem, black 4.5rem);
   }
 }

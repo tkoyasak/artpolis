@@ -27,9 +27,10 @@ linked only by the hover atom `$hovered` in `src/lib/hover.ts`.
 - A detail page passes `closes` to `Base.astro`, naming the nav link that
   reads Close there: Entries (`/`) on an entry page, Status (`/status`) on a
   visit page. The focused map marker goes to the same place.
-- `DetailBody.astro` is a fixed full-viewport `main` that scrolls internally.
-  Its `mask-image` dims content across the nav bar's height, so text scrolled
-  up under the nav stays faint and vanishes only at the viewport's top edge.
+- `DetailBody.astro`, like `/about`, is a fixed full-viewport `main` that
+  scrolls internally. Their shared `[data-scroll-panel]` `mask-image` dims
+  content across the nav bar's height, so text scrolled up under the nav
+  stays faint and vanishes only at the viewport's top edge.
 
 ## Map (`src/components/map/`)
 
