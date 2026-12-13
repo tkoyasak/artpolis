@@ -12,7 +12,7 @@ import {
   useTable,
 } from "@tanstack/preact-table";
 import type { WritableAtom } from "nanostores";
-import { useMemo } from "preact/hooks";
+import { useMemo, useState } from "preact/hooks";
 
 import type { TableRow, TableSpec } from "./spec.ts";
 import TableView, { renderCell } from "./TableView.tsx";
@@ -56,14 +56,22 @@ export default function SortableTable<Row extends TableRow, GroupKey extends str
 }: Props<Row, GroupKey>) {
   const sorting = useStore(sortingStore);
   const columns = useMemo(() => columnsOf(spec), [spec]);
+  const [announcement, setAnnouncement] = useState("");
 
   const table = useTable({
     features,
     data: rows,
     columns,
     state: { sorting },
-    onSortingChange: (updater) =>
-      sortingStore.set(typeof updater === "function" ? updater(sortingStore.get()) : updater),
+    onSortingChange: (updater) => {
+      const next = typeof updater === "function" ? updater(sortingStore.get()) : updater;
+      sortingStore.set(next);
+      const [first] = next;
+      const column = first && spec.columns[first.id];
+      if (first && column) {
+        setAnnouncement(`Sorted by ${column.header}, ${first.desc ? "descending" : "ascending"}`);
+      }
+    },
     enableSortingRemoval: false,
   });
 
@@ -75,6 +83,7 @@ export default function SortableTable<Row extends TableRow, GroupKey extends str
   return (
     <TableView
       spec={spec}
+      announcement={announcement}
       headers={table.getFlatHeaders().map((header) => {
         const sorted = header.column.getIsSorted();
         return {
@@ -83,10 +92,11 @@ export default function SortableTable<Row extends TableRow, GroupKey extends str
             <button
               type="button"
               className="cursor-pointer select-none"
+              aria-description="Sortable"
               onClick={header.column.getToggleSortingHandler()}
             >
               {flexRender(header.column.columnDef.header, header.getContext())}
-              <span className="ml-1 inline-block w-3 text-center">
+              <span aria-hidden="true" className="ml-1 inline-block w-3 text-center">
                 {sorted === "asc" ? "↑" : sorted === "desc" ? "↓" : ""}
               </span>
             </button>

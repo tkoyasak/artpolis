@@ -30,6 +30,7 @@ export type TableViewRow = {
 
 type Props = {
   spec: AnyTableSpec;
+  announcement: string;
   headers: TableHeader[];
   rows: TableViewRow[];
 };
@@ -50,7 +51,7 @@ export function renderCell<Row>(column: TableColumn<Row>, row: Row, href: string
   return column.link ? <RowLink href={href}>{text}</RowLink> : text;
 }
 
-export default function TableView({ spec, headers, rows }: Props) {
+export default function TableView({ spec, announcement, headers, rows }: Props) {
   const columns = Object.values(spec.columns);
   return (
     <section
@@ -71,6 +72,7 @@ export default function TableView({ spec, headers, rows }: Props) {
             {headers.map((header, i) => (
               <th
                 key={i}
+                scope="col"
                 aria-sort={header.ariaSort}
                 className={`${CELL} h-(--sticky-head) font-normal`}
               >
@@ -85,6 +87,9 @@ export default function TableView({ spec, headers, rows }: Props) {
           ))}
         </tbody>
       </table>
+      <p role="status" className="sr-only">
+        {announcement}
+      </p>
     </section>
   );
 }

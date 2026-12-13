@@ -60,6 +60,18 @@ test("every column is a sort button and the table loads sorted by its first colu
   expect(numbers).toEqual([...numbers].sort((a, b) => Number(b) - Number(a)));
 });
 
+test("a sort button keeps the bare column name as it toggles, and the sort is announced once in a status region", async ({
+  page,
+}) => {
+  const name = page.getByRole("button", { name: "Name", exact: true });
+  await expect(page.getByRole("status")).toHaveText("");
+  await name.click();
+  await expect(page.locator("thead th").nth(1)).toHaveAttribute("aria-sort", "ascending");
+  await expect(name).toBeVisible();
+  await expect(name).toHaveAttribute("aria-description", "Sortable");
+  await expect(page.getByRole("status")).toHaveText("Sorted by Name, ascending");
+});
+
 test("sorting by Year reorders rows only within each collection group, year-less entries last", async ({
   page,
 }) => {
