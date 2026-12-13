@@ -7,10 +7,8 @@ lng: 130.7059
 architects: ["大塚豊一"]
 use: "公衆トイレ"
 completedYear: 1989
+sources:
+  page: "https://www.pref.kumamoto.jp/soshiki/115/4288.html"
+  pdfJa: ["https://www.pref.kumamoto.jp/uploaded/attachment/186149.pdf"]
+  pdfEn: ["https://www.pref.kumamoto.jp/uploaded/attachment/42838.pdf"]
 ---
-
-## Sources
-
-- [紹介ページ（熊本県）](https://www.pref.kumamoto.jp/soshiki/115/4288.html)
-- [PDF（日本語）](https://www.pref.kumamoto.jp/uploaded/attachment/186149.pdf)
-- [PDF（英語）](https://www.pref.kumamoto.jp/uploaded/attachment/42838.pdf)

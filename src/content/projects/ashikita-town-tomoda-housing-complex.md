@@ -7,9 +7,7 @@ lng: 130.4984
 architects: ["片山和俊", "龍口元哉", "太宏設計事務所"]
 use: "集合住宅"
 completedYear: 2024
+sources:
+  page: "https://www.pref.kumamoto.jp/soshiki/115/114478.html"
+  pdfJa: ["https://www.pref.kumamoto.jp/uploaded/attachment/274630.pdf"]
 ---
-
-## Sources
-
-- [紹介ページ（熊本県）](https://www.pref.kumamoto.jp/soshiki/115/114478.html)
-- [PDF（日本語）](https://www.pref.kumamoto.jp/uploaded/attachment/274630.pdf)

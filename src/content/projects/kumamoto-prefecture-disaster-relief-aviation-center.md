@@ -7,9 +7,7 @@ lng: 130.856
 architects: ["小川次郎", "アトリエ・シムサ", "ライト設計"]
 use: "ヘリコプター格納庫"
 completedYear: 2017
+sources:
+  page: "https://www.pref.kumamoto.jp/soshiki/115/4385.html"
+  pdfJa: ["https://www.pref.kumamoto.jp/uploaded/attachment/186484.pdf"]
 ---
-
-## Sources
-
-- [紹介ページ（熊本県）](https://www.pref.kumamoto.jp/soshiki/115/4385.html)
-- [PDF（日本語）](https://www.pref.kumamoto.jp/uploaded/attachment/186484.pdf)

@@ -7,10 +7,8 @@ lng: 130.6919
 architects: ["藤江和子"]
 use: "橋梁"
 completedYear: 1992
+sources:
+  page: "https://www.pref.kumamoto.jp/soshiki/115/4329.html"
+  pdfJa: ["https://www.pref.kumamoto.jp/uploaded/attachment/186216.pdf"]
+  pdfEn: ["https://www.pref.kumamoto.jp/uploaded/attachment/42866.pdf"]
 ---
-
-## Sources
-
-- [紹介ページ（熊本県）](https://www.pref.kumamoto.jp/soshiki/115/4329.html)
-- [PDF（日本語）](https://www.pref.kumamoto.jp/uploaded/attachment/186216.pdf)
-- [PDF（英語）](https://www.pref.kumamoto.jp/uploaded/attachment/42866.pdf)

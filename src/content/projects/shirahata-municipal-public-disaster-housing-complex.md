@@ -7,9 +7,7 @@ lng: 130.7747
 architects: ["工藤和美", "堀場弘", "シーラカンスK&H"]
 use: "長屋"
 completedYear: 2019
+sources:
+  page: "https://www.pref.kumamoto.jp/soshiki/115/4567.html"
+  pdfJa: ["https://www.pref.kumamoto.jp/uploaded/attachment/186489.pdf"]
 ---
-
-## Sources
-
-- [紹介ページ（熊本県）](https://www.pref.kumamoto.jp/soshiki/115/4567.html)
-- [PDF（日本語）](https://www.pref.kumamoto.jp/uploaded/attachment/186489.pdf)

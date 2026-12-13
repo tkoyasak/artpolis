@@ -7,8 +7,6 @@ lng: 130.6724
 architects: ["内田文雄", "西山英夫"]
 use: "集会所"
 completedYear: 2018
+sources:
+  page: "https://www.pref.kumamoto.jp/soshiki/115/4390.html"
 ---
-
-## Sources
-
-- [紹介ページ（熊本県）](https://www.pref.kumamoto.jp/soshiki/115/4390.html)

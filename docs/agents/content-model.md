@@ -14,7 +14,9 @@ An entry's body is Markdown, rendered on the detail page through `<Content />`.
 
 - **`architects`** — one element per credited person or office. A joint
   venture or design consortium named as one body stays one element.
-- **Links live in the body**, by convention under a `## Sources` heading.
+- **`sources`** — the prefecture's links: `page` (required), and `pdfJa` /
+  `pdfEn` as non-empty lists. The detail page renders them; the Markdown body
+  is free for notes.
 - **`municipality`** — derived from `location` (`src/lib/address.ts`), not
   stored. A ward-less 熊本市 address fails the build.
 

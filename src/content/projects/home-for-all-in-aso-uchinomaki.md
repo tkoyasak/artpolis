@@ -7,8 +7,6 @@ lng: 131.0511
 architects: ["矢作昌生", "井手健一郎"]
 use: "集会所"
 completedYear: 2017
+sources:
+  page: "https://www.pref.kumamoto.jp/soshiki/115/4569.html"
 ---
-
-## Sources
-
-- [紹介ページ（熊本県）](https://www.pref.kumamoto.jp/soshiki/115/4569.html)

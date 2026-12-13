@@ -7,10 +7,8 @@ lng: 130.7764
 architects: ["野中暉夫"]
 use: "ダム管理所"
 completedYear: 2001
+sources:
+  page: "https://www.pref.kumamoto.jp/soshiki/115/4594.html"
+  pdfJa: ["https://www.pref.kumamoto.jp/uploaded/attachment/186237.pdf"]
+  pdfEn: ["https://www.pref.kumamoto.jp/uploaded/attachment/42887.pdf"]
 ---
-
-## Sources
-
-- [紹介ページ（熊本県）](https://www.pref.kumamoto.jp/soshiki/115/4594.html)
-- [PDF（日本語）](https://www.pref.kumamoto.jp/uploaded/attachment/186237.pdf)
-- [PDF（英語）](https://www.pref.kumamoto.jp/uploaded/attachment/42887.pdf)

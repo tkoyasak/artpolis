@@ -7,10 +7,8 @@ lng: 130.7414
 architects: ["元倉眞琴"]
 use: "共同住宅"
 completedYear: 1994
+sources:
+  page: "https://www.pref.kumamoto.jp/soshiki/115/4330.html"
+  pdfJa: ["https://www.pref.kumamoto.jp/uploaded/attachment/186209.pdf"]
+  pdfEn: ["https://www.pref.kumamoto.jp/uploaded/attachment/42861.pdf"]
 ---
-
-## Sources
-
-- [紹介ページ（熊本県）](https://www.pref.kumamoto.jp/soshiki/115/4330.html)
-- [PDF（日本語）](https://www.pref.kumamoto.jp/uploaded/attachment/186209.pdf)
-- [PDF（英語）](https://www.pref.kumamoto.jp/uploaded/attachment/42861.pdf)

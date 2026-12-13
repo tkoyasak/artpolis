@@ -7,10 +7,8 @@ lng: 130.7618
 architects: ["小泉雅生", "SDA建築設計事務所"]
 use: "小学校・中学校"
 completedYear: 2013
+sources:
+  page: "https://www.pref.kumamoto.jp/soshiki/115/4370.html"
+  pdfJa: ["https://www.pref.kumamoto.jp/uploaded/attachment/186474.pdf"]
+  pdfEn: ["https://www.pref.kumamoto.jp/uploaded/attachment/42907.pdf"]
 ---
-
-## Sources
-
-- [紹介ページ（熊本県）](https://www.pref.kumamoto.jp/soshiki/115/4370.html)
-- [PDF（日本語）](https://www.pref.kumamoto.jp/uploaded/attachment/186474.pdf)
-- [PDF（英語）](https://www.pref.kumamoto.jp/uploaded/attachment/42907.pdf)

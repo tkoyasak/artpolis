@@ -7,6 +7,12 @@ import { municipalityOf } from "./lib/address.ts";
 const KUMAMOTO_LAT = { min: 32.0, max: 33.3 };
 const KUMAMOTO_LNG = { min: 129.9, max: 131.4 };
 
+const sourcesSchema = z.strictObject({
+  page: z.url(),
+  pdfJa: z.array(z.url()).nonempty().optional(),
+  pdfEn: z.array(z.url()).nonempty().optional(),
+});
+
 const catalogSchema = z
   .object({
     number: z.number().int().positive(),
@@ -17,6 +23,7 @@ const catalogSchema = z
     architects: z.array(z.string().min(1)).nonempty(),
     completedYear: z.number().int().positive().optional(),
     use: z.string().min(1),
+    sources: sourcesSchema.optional(),
   })
   .transform((data, ctx) => {
     const municipality = municipalityOf(data.location);
@@ -106,6 +113,13 @@ if (import.meta.vitest) {
 
   test("architects lists at least one name, one element per credited person or office", () => {
     expect(catalogSchema.safeParse({ ...entry, architects: [] }).success).toBe(false);
+  });
+
+  test("sources always have the prefecture's page, and a PDF list is either absent or non-empty", () => {
+    const page = "https://www.pref.kumamoto.jp/soshiki/115/1.html";
+    expect(catalogSchema.safeParse({ ...entry, sources: { page } }).success).toBe(true);
+    expect(catalogSchema.safeParse({ ...entry, sources: { pdfJa: [page] } }).success).toBe(false);
+    expect(catalogSchema.safeParse({ ...entry, sources: { page, pdfJa: [] } }).success).toBe(false);
   });
 
   test("municipality is derived from location, not stored — the address is the only place a place is written down", () => {

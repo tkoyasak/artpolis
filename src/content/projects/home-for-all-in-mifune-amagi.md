@@ -7,9 +7,7 @@ lng: 130.7946
 architects: ["横山俊祐", "宮本佳明", "前田茂樹"]
 use: "集会所"
 completedYear: 2017
+sources:
+  page: "https://www.pref.kumamoto.jp/soshiki/115/4383.html"
+  pdfJa: ["https://www.pref.kumamoto.jp/uploaded/attachment/186486.pdf"]
 ---
-
-## Sources
-
-- [紹介ページ（熊本県）](https://www.pref.kumamoto.jp/soshiki/115/4383.html)
-- [PDF（日本語）](https://www.pref.kumamoto.jp/uploaded/attachment/186486.pdf)

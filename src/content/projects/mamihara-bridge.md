@@ -7,10 +7,8 @@ lng: 131.1628
 architects: ["青木淳", "中央技術コンサルタンツ"]
 use: "橋梁"
 completedYear: 1995
+sources:
+  page: "https://www.pref.kumamoto.jp/soshiki/115/4588.html"
+  pdfJa: ["https://www.pref.kumamoto.jp/uploaded/attachment/186222.pdf"]
+  pdfEn: ["https://www.pref.kumamoto.jp/uploaded/attachment/42872.pdf"]
 ---
-
-## Sources
-
-- [紹介ページ（熊本県）](https://www.pref.kumamoto.jp/soshiki/115/4588.html)
-- [PDF（日本語）](https://www.pref.kumamoto.jp/uploaded/attachment/186222.pdf)
-- [PDF（英語）](https://www.pref.kumamoto.jp/uploaded/attachment/42872.pdf)

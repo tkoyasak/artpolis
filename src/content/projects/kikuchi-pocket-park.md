@@ -7,10 +7,8 @@ lng: 130.8127
 architects: ["塩塚隆生アトリエ"]
 use: "公園"
 completedYear: 2012
+sources:
+  page: "https://www.pref.kumamoto.jp/soshiki/115/4505.html"
+  pdfJa: ["https://www.pref.kumamoto.jp/uploaded/attachment/186475.pdf"]
+  pdfEn: ["https://www.pref.kumamoto.jp/uploaded/attachment/42908.pdf"]
 ---
-
-## Sources
-
-- [紹介ページ（熊本県）](https://www.pref.kumamoto.jp/soshiki/115/4505.html)
-- [PDF（日本語）](https://www.pref.kumamoto.jp/uploaded/attachment/186475.pdf)
-- [PDF（英語）](https://www.pref.kumamoto.jp/uploaded/attachment/42908.pdf)

@@ -7,10 +7,8 @@ lng: 130.7414
 architects: ["山本理顕"]
 use: "共同住宅"
 completedYear: 1991
+sources:
+  page: "https://www.pref.kumamoto.jp/soshiki/115/4333.html"
+  pdfJa: ["https://www.pref.kumamoto.jp/uploaded/attachment/186144.pdf"]
+  pdfEn: ["https://www.pref.kumamoto.jp/uploaded/attachment/42834.pdf"]
 ---
-
-## Sources
-
-- [紹介ページ（熊本県）](https://www.pref.kumamoto.jp/soshiki/115/4333.html)
-- [PDF（日本語）](https://www.pref.kumamoto.jp/uploaded/attachment/186144.pdf)
-- [PDF（英語）](https://www.pref.kumamoto.jp/uploaded/attachment/42834.pdf)

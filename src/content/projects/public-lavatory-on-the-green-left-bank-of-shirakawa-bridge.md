@@ -7,10 +7,8 @@ lng: 130.6949
 architects: ["太田浩史", "デザインヌーブ"]
 use: "公共トイレ"
 completedYear: 2011
+sources:
+  page: "https://www.pref.kumamoto.jp/soshiki/115/4301.html"
+  pdfJa: ["https://www.pref.kumamoto.jp/uploaded/attachment/186476.pdf"]
+  pdfEn: ["https://www.pref.kumamoto.jp/uploaded/attachment/42909.pdf"]
 ---
-
-## Sources
-
-- [紹介ページ（熊本県）](https://www.pref.kumamoto.jp/soshiki/115/4301.html)
-- [PDF（日本語）](https://www.pref.kumamoto.jp/uploaded/attachment/186476.pdf)
-- [PDF（英語）](https://www.pref.kumamoto.jp/uploaded/attachment/42909.pdf)

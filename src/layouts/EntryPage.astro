@@ -12,7 +12,7 @@ interface Props {
 }
 
 const { entry, visitIds = [] } = Astro.props;
-const { number, name, completedYear, architects, location, use } = entry.data;
+const { number, name, completedYear, architects, location, use, sources } = entry.data;
 
 const fields: DetailField[] = [
   { label: "No.", value: String(number) },
@@ -21,12 +21,33 @@ const fields: DetailField[] = [
   { label: "Location", value: location },
   { label: "Use", value: use },
 ];
+const sourceLinks = sources
+  ? [
+      { label: "紹介ページ（熊本県）", href: sources.page },
+      ...(sources.pdfJa ?? []).map((href) => ({ label: "PDF（日本語）", href })),
+      ...(sources.pdfEn ?? []).map((href) => ({ label: "PDF（英語）", href })),
+    ]
+  : [];
 const { Content } = await render(entry);
 ---
 
 <Base title={`Kumamoto Artpolis > ${name}`} mapFocus={entryMapFocus(entry)} closes="entries">
   <DetailBody title={name} category={categoryOf(entry.collection)} fields={fields}>
     <Fragment slot="sections">
+      {sourceLinks.length > 0 && (
+        <>
+          <h2>Sources</h2>
+          <ul>
+            {sourceLinks.map(({ label, href }) => (
+              <li>
+                <a href={href} target="_blank" rel="noopener noreferrer">
+                  {label}
+                </a>
+              </li>
+            ))}
+          </ul>
+        </>
+      )}
       <Content />
       {visitIds.length > 0 && (
         <>

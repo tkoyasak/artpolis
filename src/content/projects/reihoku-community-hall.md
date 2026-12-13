@@ -7,10 +7,8 @@ lng: 130.0767
 architects: ["阿部仁史", "小野田泰明"]
 use: "集会場"
 completedYear: 2002
+sources:
+  page: "https://www.pref.kumamoto.jp/soshiki/115/4291.html"
+  pdfJa: ["https://www.pref.kumamoto.jp/uploaded/attachment/186244.pdf"]
+  pdfEn: ["https://www.pref.kumamoto.jp/uploaded/attachment/42894.pdf"]
 ---
-
-## Sources
-
-- [紹介ページ（熊本県）](https://www.pref.kumamoto.jp/soshiki/115/4291.html)
-- [PDF（日本語）](https://www.pref.kumamoto.jp/uploaded/attachment/186244.pdf)
-- [PDF（英語）](https://www.pref.kumamoto.jp/uploaded/attachment/42894.pdf)

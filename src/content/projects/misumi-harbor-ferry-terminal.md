@@ -7,10 +7,8 @@ lng: 130.4625
 architects: ["葉祥栄"]
 use: "待合所"
 completedYear: 1990
+sources:
+  page: "https://www.pref.kumamoto.jp/soshiki/115/4603.html"
+  pdfJa: ["https://www.pref.kumamoto.jp/uploaded/attachment/186147.pdf"]
+  pdfEn: ["https://www.pref.kumamoto.jp/uploaded/attachment/42836.pdf"]
 ---
-
-## Sources
-
-- [紹介ページ（熊本県）](https://www.pref.kumamoto.jp/soshiki/115/4603.html)
-- [PDF（日本語）](https://www.pref.kumamoto.jp/uploaded/attachment/186147.pdf)
-- [PDF（英語）](https://www.pref.kumamoto.jp/uploaded/attachment/42836.pdf)

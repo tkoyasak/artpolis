@@ -7,10 +7,8 @@ lng: 130.1952
 architects: ["室伏次郎", "SDA建築設計事務所"]
 use: "学校"
 completedYear: 1998
+sources:
+  page: "https://www.pref.kumamoto.jp/soshiki/115/4598.html"
+  pdfJa: ["https://www.pref.kumamoto.jp/uploaded/attachment/186223.pdf"]
+  pdfEn: ["https://www.pref.kumamoto.jp/uploaded/attachment/42873.pdf"]
 ---
-
-## Sources
-
-- [紹介ページ（熊本県）](https://www.pref.kumamoto.jp/soshiki/115/4598.html)
-- [PDF（日本語）](https://www.pref.kumamoto.jp/uploaded/attachment/186223.pdf)
-- [PDF（英語）](https://www.pref.kumamoto.jp/uploaded/attachment/42873.pdf)

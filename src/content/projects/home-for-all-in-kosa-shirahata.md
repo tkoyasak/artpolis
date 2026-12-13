@@ -7,9 +7,7 @@ lng: 130.8087
 architects: ["渡瀬正記", "永吉歩", "設計室"]
 use: "集会所"
 completedYear: 2016
+sources:
+  page: "https://www.pref.kumamoto.jp/soshiki/115/4572.html"
+  pdfJa: ["https://www.pref.kumamoto.jp/uploaded/attachment/186485.pdf"]
 ---
-
-## Sources
-
-- [紹介ページ（熊本県）](https://www.pref.kumamoto.jp/soshiki/115/4572.html)
-- [PDF（日本語）](https://www.pref.kumamoto.jp/uploaded/attachment/186485.pdf)

@@ -7,10 +7,8 @@ lng: 130.6891
 architects: ["アストリッド・クライン", "マーク・ダイサム", "クライン ダイサム アーキテクツ"]
 use: "交番"
 completedYear: 2011
+sources:
+  page: "https://www.pref.kumamoto.jp/soshiki/115/4331.html"
+  pdfJa: ["https://www.pref.kumamoto.jp/uploaded/attachment/186477.pdf"]
+  pdfEn: ["https://www.pref.kumamoto.jp/uploaded/attachment/42910.pdf"]
 ---
-
-## Sources
-
-- [紹介ページ（熊本県）](https://www.pref.kumamoto.jp/soshiki/115/4331.html)
-- [PDF（日本語）](https://www.pref.kumamoto.jp/uploaded/attachment/186477.pdf)
-- [PDF（英語）](https://www.pref.kumamoto.jp/uploaded/attachment/42910.pdf)

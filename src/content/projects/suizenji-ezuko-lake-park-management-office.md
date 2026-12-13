@@ -7,10 +7,8 @@ lng: 130.7556
 architects: ["牛田英作", "キャサリン・フィンドレイ"]
 use: "事務所"
 completedYear: 1999
+sources:
+  page: "https://www.pref.kumamoto.jp/soshiki/115/4327.html"
+  pdfJa: ["https://www.pref.kumamoto.jp/uploaded/attachment/186233.pdf"]
+  pdfEn: ["https://www.pref.kumamoto.jp/uploaded/attachment/42883.pdf"]
 ---
-
-## Sources
-
-- [紹介ページ（熊本県）](https://www.pref.kumamoto.jp/soshiki/115/4327.html)
-- [PDF（日本語）](https://www.pref.kumamoto.jp/uploaded/attachment/186233.pdf)
-- [PDF（英語）](https://www.pref.kumamoto.jp/uploaded/attachment/42883.pdf)

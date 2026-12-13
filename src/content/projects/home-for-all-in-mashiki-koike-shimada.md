@@ -7,8 +7,6 @@ lng: 130.7967
 architects: ["森繁", "(有)森繁・建築研究所"]
 use: "集会所"
 completedYear: 2016
+sources:
+  page: "https://www.pref.kumamoto.jp/soshiki/115/4395.html"
 ---
-
-## Sources
-
-- [紹介ページ（熊本県）](https://www.pref.kumamoto.jp/soshiki/115/4395.html)

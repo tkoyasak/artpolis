@@ -7,10 +7,8 @@ lng: 130.7111
 architects: ["マニュエル・タルディッツ", "加茂紀和子"]
 use: "交番"
 completedYear: 1995
+sources:
+  page: "https://www.pref.kumamoto.jp/soshiki/115/4589.html"
+  pdfJa: ["https://www.pref.kumamoto.jp/uploaded/attachment/186224.pdf"]
+  pdfEn: ["https://www.pref.kumamoto.jp/uploaded/attachment/42874.pdf"]
 ---
-
-## Sources
-
-- [紹介ページ（熊本県）](https://www.pref.kumamoto.jp/soshiki/115/4589.html)
-- [PDF（日本語）](https://www.pref.kumamoto.jp/uploaded/attachment/186224.pdf)
-- [PDF（英語）](https://www.pref.kumamoto.jp/uploaded/attachment/42874.pdf)

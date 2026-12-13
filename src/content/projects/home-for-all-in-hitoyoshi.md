@@ -6,9 +6,7 @@ lat: 32.2148
 lng: 130.727
 architects: ["乾久美子"]
 use: "地区公民館"
+sources:
+  page: "https://www.pref.kumamoto.jp/soshiki/115/165363.html"
+  pdfJa: ["https://www.pref.kumamoto.jp/uploaded/attachment/306425.pdf"]
 ---
-
-## Sources
-
-- [紹介ページ（熊本県）](https://www.pref.kumamoto.jp/soshiki/115/165363.html)
-- [PDF（日本語）](https://www.pref.kumamoto.jp/uploaded/attachment/306425.pdf)

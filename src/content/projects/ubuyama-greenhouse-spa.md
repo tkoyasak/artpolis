@@ -7,10 +7,8 @@ lng: 131.1849
 architects: ["ワークショップ"]
 use: "温泉センター＋レストハウス"
 completedYear: 1993
+sources:
+  page: "https://www.pref.kumamoto.jp/soshiki/115/4345.html"
+  pdfJa: ["https://www.pref.kumamoto.jp/uploaded/attachment/186214.pdf"]
+  pdfEn: ["https://www.pref.kumamoto.jp/uploaded/attachment/42864.pdf"]
 ---
-
-## Sources
-
-- [紹介ページ（熊本県）](https://www.pref.kumamoto.jp/soshiki/115/4345.html)
-- [PDF（日本語）](https://www.pref.kumamoto.jp/uploaded/attachment/186214.pdf)
-- [PDF（英語）](https://www.pref.kumamoto.jp/uploaded/attachment/42864.pdf)

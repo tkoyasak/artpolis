@@ -7,10 +7,8 @@ lng: 130.4467
 architects: ["石田敏明"]
 use: "待合所"
 completedYear: 1996
+sources:
+  page: "https://www.pref.kumamoto.jp/soshiki/115/4328.html"
+  pdfJa: ["https://www.pref.kumamoto.jp/uploaded/attachment/186226.pdf"]
+  pdfEn: ["https://www.pref.kumamoto.jp/uploaded/attachment/42876.pdf"]
 ---
-
-## Sources
-
-- [紹介ページ（熊本県）](https://www.pref.kumamoto.jp/soshiki/115/4328.html)
-- [PDF（日本語）](https://www.pref.kumamoto.jp/uploaded/attachment/186226.pdf)
-- [PDF（英語）](https://www.pref.kumamoto.jp/uploaded/attachment/42876.pdf)

@@ -7,10 +7,8 @@ lng: 130.6126
 architects: ["みかんぐみ"]
 use: "保育園"
 completedYear: 2001
+sources:
+  page: "https://www.pref.kumamoto.jp/soshiki/115/76690.html"
+  pdfJa: ["https://www.pref.kumamoto.jp/uploaded/attachment/186239.pdf"]
+  pdfEn: ["https://www.pref.kumamoto.jp/uploaded/attachment/42889.pdf"]
 ---
-
-## Sources
-
-- [紹介ページ（熊本県）](https://www.pref.kumamoto.jp/soshiki/115/76690.html)
-- [PDF（日本語）](https://www.pref.kumamoto.jp/uploaded/attachment/186239.pdf)
-- [PDF（英語）](https://www.pref.kumamoto.jp/uploaded/attachment/42889.pdf)
