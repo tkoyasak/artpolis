@@ -68,47 +68,38 @@ const navLinks: { section?: NavSection; href: string; label: string }[] = [
 
     <nav
       data-nav-bar
-      class="pointer-events-none fixed inset-x-0 top-0 z-20 flex items-baseline gap-x-3 px-4 py-3 text-[13px] font-medium whitespace-nowrap sm:gap-x-8 sm:px-8 sm:py-4 sm:text-base"
+      class="pointer-events-none fixed inset-x-0 top-0 z-20 flex items-baseline gap-x-3 px-4 py-3 text-[13px] font-medium whitespace-nowrap sm:gap-x-4 sm:px-8 sm:py-4 sm:text-base"
     >
       {/* The site name also goes to /, but Entries is the link that marks it current. */}
-      <a href="/" class="pointer-events-auto">
+      <a href="/" class="pointer-events-auto mr-auto">
         Kumamoto Artpolis
       </a>
       {navLinks.map(({ section, href, label }) => {
         const closing = section !== undefined && section === closes;
         const current = ariaCurrent(href);
-        // Every face a link can show shares one grid cell, so the link keeps
-        // the widest face's width and the links after it don't shift.
-        const faces: { text: string; arrow?: keyof typeof ARROWS }[] =
-          section === undefined
-            ? [{ text: label }]
-            : [{ text: label }, { text: label, arrow: "down" }, { text: "Close", arrow: "up" }];
-        const shown = closing ? 2 : section !== undefined && current ? 1 : 0;
+        const arrow: keyof typeof ARROWS | undefined = closing
+          ? "up"
+          : section !== undefined && current
+            ? "down"
+            : undefined;
         return (
           <a
             href={href}
             data-close={closing || undefined}
             aria-current={closing ? undefined : current}
-            class="pointer-events-auto inline-grid"
+            class="pointer-events-auto"
           >
-            {faces.map(({ text, arrow }, i) => (
-              <span
-                class={`[grid-area:1/1] ${i === shown ? "" : "invisible"}`}
-                aria-hidden={i === shown ? undefined : "true"}
+            {closing ? "Close" : label}
+            {arrow && (
+              <svg
+                viewBox="0 0 20 20"
+                fill="currentColor"
+                aria-hidden="true"
+                class="ml-0.5 inline size-[1em] align-[-0.125em]"
               >
-                {text}
-                {arrow && (
-                  <svg
-                    viewBox="0 0 20 20"
-                    fill="currentColor"
-                    aria-hidden="true"
-                    class="ml-0.5 inline size-[1em] align-[-0.125em]"
-                  >
-                    <path fill-rule="evenodd" clip-rule="evenodd" d={ARROWS[arrow]} />
-                  </svg>
-                )}
-              </span>
-            ))}
+                <path fill-rule="evenodd" clip-rule="evenodd" d={ARROWS[arrow]} />
+              </svg>
+            )}
           </a>
         );
       })}

@@ -31,21 +31,43 @@ test("a detail page renders no table, just a title and plain text, and its own s
   }
 });
 
-test("the nav links keep their positions and widths on every page, whichever one reads Close", async ({
+test("the nav pins the site name left and About right on every page, with the links between them evenly spaced whichever one reads Close", async ({
   page,
 }) => {
-  const boxes = () =>
-    page.locator("[data-nav-bar] a").evaluateAll((links) =>
-      links.map((a) => {
-        const r = a.getBoundingClientRect();
-        return [r.left, r.width];
-      }),
-    );
+  const layout = () =>
+    page.locator("[data-nav-bar] a").evaluateAll((links) => {
+      // The link's box can be wider than what it shows, so measure the ink.
+      const ink = (a: Element) => {
+        const rects = [...a.querySelectorAll("*"), a]
+          .filter((el) => el.checkVisibility({ visibilityProperty: true }))
+          .flatMap((el) => [
+            ...[...el.childNodes]
+              .filter((n) => n.nodeType === Node.TEXT_NODE && n.textContent!.trim())
+              .map((n) => {
+                const range = document.createRange();
+                range.selectNodeContents(n);
+                return range.getBoundingClientRect();
+              }),
+            ...(el instanceof SVGSVGElement ? [el.getBoundingClientRect()] : []),
+          ]);
+        return {
+          left: Math.min(...rects.map((r) => r.left)),
+          right: Math.max(...rects.map((r) => r.right)),
+        };
+      };
+      const rs = links.map(ink);
+      return {
+        siteLeft: rs[0]!.left,
+        aboutRight: rs.at(-1)!.right,
+        gaps: rs.slice(2).map((r, i) => Math.round(r.left - rs[i + 1]!.right)),
+      };
+    });
   await page.goto("/");
-  const home = await boxes();
+  const home = await layout();
+  expect(new Set(home.gaps).size).toBe(1);
   for (const path of [firstProjectHref, "/status", visitHref, "/about"]) {
     await page.goto(path);
-    expect(await boxes(), path).toEqual(home);
+    expect(await layout(), path).toEqual(home);
   }
 });
 
