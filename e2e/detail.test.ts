@@ -155,27 +155,32 @@ test("Close on an entry page goes home, and on a visit page goes to the status l
   await expect(page).toHaveURL("/status");
 });
 
-test("opening a detail page morphs nothing: neither the clicked row nor the Close button carries a view-transition name", async ({
+test("opening a detail page morphs nothing: the clicked row carries no view-transition name, and Close's name has no partner on the page it came from", async ({
   page,
 }) => {
   await page.goto("/");
   await hydrated(page);
   await page.evaluate(() => {
-    const w = window as typeof window & { names?: string[] };
+    const w = window as typeof window & { seen?: object };
     document.addEventListener("astro:before-swap", (event) => {
-      w.names = [document, event.newDocument].flatMap((doc) =>
-        [...doc.querySelectorAll<HTMLElement>("tbody tr, [data-close]")]
-          .map((el) => el.style.viewTransitionName)
-          .filter(Boolean),
-      );
+      const names = (doc: Document, selector: string) =>
+        [...doc.querySelectorAll(selector)]
+          .map((el) => (el as HTMLElement).style.viewTransitionName)
+          .filter(Boolean);
+      w.seen = {
+        rows: names(document, "tbody tr"),
+        closePartners: names(event.newDocument, "[data-close]").filter((name) =>
+          names(document, "*").includes(name),
+        ),
+      };
     });
   });
   await page.locator(`tbody tr[data-row-href="${firstProjectHref}"]`).click();
   await expect(page).toHaveURL(firstProjectHref);
-  await expect(page.locator("[data-close]")).toHaveCSS("view-transition-name", "none");
-  expect(await page.evaluate(() => (window as typeof window & { names?: string[] }).names)).toEqual(
-    [],
-  );
+  expect(await page.evaluate(() => (window as typeof window & { seen?: object }).seen)).toEqual({
+    rows: [],
+    closePartners: [],
+  });
 });
 
 test("an entry page lists its visits as links to their records; a visit page links to its entry", async ({

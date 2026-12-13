@@ -13,6 +13,27 @@
   animation-duration: 0.3s;
 }
 
+/* Each face of a nav link carries its own name, so a link that changes face
+   blurs out and then back in rather than crossfading over its own text. */
+::view-transition-old(.nav-face):only-child {
+  animation: nav-face-out 0.13s ease-in both;
+}
+::view-transition-new(.nav-face):only-child {
+  animation: nav-face-in 0.13s ease-out 0.17s both;
+}
+@keyframes nav-face-out {
+  to {
+    opacity: 0;
+    filter: blur(3px);
+  }
+}
+@keyframes nav-face-in {
+  from {
+    opacity: 0;
+    filter: blur(3px);
+  }
+}
+
 :root {
   --sticky-head: 1.75rem;
 }
