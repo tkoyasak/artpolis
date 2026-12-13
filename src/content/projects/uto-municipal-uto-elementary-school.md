@@ -7,10 +7,8 @@ lng: 130.652
 architects: ["小嶋一浩", "赤松佳珠子", "CAt"]
 use: "小学校"
 completedYear: 2011
+sources:
+  page: "https://www.pref.kumamoto.jp/soshiki/115/4302.html"
+  pdfJa: ["https://www.pref.kumamoto.jp/uploaded/attachment/186471.pdf"]
+  pdfEn: ["https://www.pref.kumamoto.jp/uploaded/attachment/42904.pdf"]
 ---
-
-## Sources
-
-- [紹介ページ（熊本県）](https://www.pref.kumamoto.jp/soshiki/115/4302.html)
-- [PDF（日本語）](https://www.pref.kumamoto.jp/uploaded/attachment/186471.pdf)
-- [PDF（英語）](https://www.pref.kumamoto.jp/uploaded/attachment/42904.pdf)

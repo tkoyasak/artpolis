@@ -7,10 +7,8 @@ lng: 130.7144
 architects: ["篠原一男", "太宏設計事務所"]
 use: "警察署"
 completedYear: 1990
+sources:
+  page: "https://www.pref.kumamoto.jp/soshiki/115/4400.html"
+  pdfJa: ["https://www.pref.kumamoto.jp/uploaded/attachment/185273.pdf"]
+  pdfEn: ["https://www.pref.kumamoto.jp/uploaded/attachment/42833.pdf"]
 ---
-
-## Sources
-
-- [紹介ページ（熊本県）](https://www.pref.kumamoto.jp/soshiki/115/4400.html)
-- [PDF（日本語）](https://www.pref.kumamoto.jp/uploaded/attachment/185273.pdf)
-- [PDF（英語）](https://www.pref.kumamoto.jp/uploaded/attachment/42833.pdf)

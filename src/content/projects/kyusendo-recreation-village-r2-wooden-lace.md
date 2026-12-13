@@ -7,10 +7,8 @@ lng: 130.5815
 architects: ["渡瀬正記", "永吉歩"]
 use: "宿泊施設（バンガロー）"
 completedYear: 2009
+sources:
+  page: "https://www.pref.kumamoto.jp/soshiki/115/4369.html"
+  pdfJa: ["https://www.pref.kumamoto.jp/uploaded/attachment/186465.pdf"]
+  pdfEn: ["https://www.pref.kumamoto.jp/uploaded/attachment/42901.pdf"]
 ---
-
-## Sources
-
-- [紹介ページ（熊本県）](https://www.pref.kumamoto.jp/soshiki/115/4369.html)
-- [PDF（日本語）](https://www.pref.kumamoto.jp/uploaded/attachment/186465.pdf)
-- [PDF（英語）](https://www.pref.kumamoto.jp/uploaded/attachment/42901.pdf)

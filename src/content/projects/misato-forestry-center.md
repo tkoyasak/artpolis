@@ -7,10 +7,8 @@ lng: 130.8389
 architects: ["西沢大良"]
 use: "研修施設"
 completedYear: 2004
+sources:
+  page: "https://www.pref.kumamoto.jp/soshiki/115/4290.html"
+  pdfJa: ["https://www.pref.kumamoto.jp/uploaded/attachment/186247.pdf"]
+  pdfEn: ["https://www.pref.kumamoto.jp/uploaded/attachment/42896.pdf"]
 ---
-
-## Sources
-
-- [紹介ページ（熊本県）](https://www.pref.kumamoto.jp/soshiki/115/4290.html)
-- [PDF（日本語）](https://www.pref.kumamoto.jp/uploaded/attachment/186247.pdf)
-- [PDF（英語）](https://www.pref.kumamoto.jp/uploaded/attachment/42896.pdf)

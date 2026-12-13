@@ -25,7 +25,7 @@ by hover state.
   helpers only it uses.
 - **The filename is the id and it is the URL** — chosen once, kept stable,
   and carrying no number; `number` is display/sort only, and entries may share
-  one. An entry's links go in its Markdown body, not the frontmatter.
+  one.
 - **`status` is the source of truth for visit dates** — entries never store
   their own.
 

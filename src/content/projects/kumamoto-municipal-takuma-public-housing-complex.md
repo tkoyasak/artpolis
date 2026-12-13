@@ -7,10 +7,8 @@ lng: 130.7589
 architects: ["坂本一成", "長谷川逸子", "松永安光"]
 use: "共同住宅"
 completedYear: 1994
+sources:
+  page: "https://www.pref.kumamoto.jp/soshiki/115/4607.html"
+  pdfJa: ["https://www.pref.kumamoto.jp/uploaded/attachment/186164.pdf"]
+  pdfEn: ["https://www.pref.kumamoto.jp/uploaded/attachment/42845.pdf"]
 ---
-
-## Sources
-
-- [紹介ページ（熊本県）](https://www.pref.kumamoto.jp/soshiki/115/4607.html)
-- [PDF（日本語）](https://www.pref.kumamoto.jp/uploaded/attachment/186164.pdf)
-- [PDF（英語）](https://www.pref.kumamoto.jp/uploaded/attachment/42845.pdf)

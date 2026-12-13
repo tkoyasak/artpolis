@@ -7,10 +7,8 @@ lng: 130.5966
 architects: ["伊東豊雄"]
 use: "博物館"
 completedYear: 1991
+sources:
+  page: "https://www.pref.kumamoto.jp/soshiki/115/4338.html"
+  pdfJa: ["https://www.pref.kumamoto.jp/uploaded/attachment/186148.pdf"]
+  pdfEn: ["https://www.pref.kumamoto.jp/uploaded/attachment/42837.pdf"]
 ---
-
-## Sources
-
-- [紹介ページ（熊本県）](https://www.pref.kumamoto.jp/soshiki/115/4338.html)
-- [PDF（日本語）](https://www.pref.kumamoto.jp/uploaded/attachment/186148.pdf)
-- [PDF（英語）](https://www.pref.kumamoto.jp/uploaded/attachment/42837.pdf)

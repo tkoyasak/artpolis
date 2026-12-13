@@ -7,10 +7,8 @@ lng: 130.7086
 architects: ["山田良", "山田綾子"]
 use: "公園"
 completedYear: 2001
+sources:
+  page: "https://www.pref.kumamoto.jp/soshiki/115/4593.html"
+  pdfJa: ["https://www.pref.kumamoto.jp/uploaded/attachment/186234.pdf"]
+  pdfEn: ["https://www.pref.kumamoto.jp/uploaded/attachment/42884.pdf"]
 ---
-
-## Sources
-
-- [紹介ページ（熊本県）](https://www.pref.kumamoto.jp/soshiki/115/4593.html)
-- [PDF（日本語）](https://www.pref.kumamoto.jp/uploaded/attachment/186234.pdf)
-- [PDF（英語）](https://www.pref.kumamoto.jp/uploaded/attachment/42884.pdf)

@@ -7,9 +7,7 @@ lng: 130.7242
 architects: ["共同建築設計事務所", "コンテンポラリーズ"]
 use: "病院"
 completedYear: 2017
+sources:
+  page: "https://www.pref.kumamoto.jp/soshiki/115/4386.html"
+  pdfJa: ["https://www.pref.kumamoto.jp/uploaded/attachment/186482.pdf"]
 ---
-
-## Sources
-
-- [紹介ページ（熊本県）](https://www.pref.kumamoto.jp/soshiki/115/4386.html)
-- [PDF（日本語）](https://www.pref.kumamoto.jp/uploaded/attachment/186482.pdf)

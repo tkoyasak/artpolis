@@ -7,10 +7,8 @@ lng: 131.0184
 architects: ["大野美代子", "中央技術コンサルタンツ"]
 use: "橋梁"
 completedYear: 1999
+sources:
+  page: "https://www.pref.kumamoto.jp/soshiki/115/4348.html"
+  pdfJa: ["https://www.pref.kumamoto.jp/uploaded/attachment/186171.pdf"]
+  pdfEn: ["https://www.pref.kumamoto.jp/uploaded/attachment/42852.pdf"]
 ---
-
-## Sources
-
-- [紹介ページ（熊本県）](https://www.pref.kumamoto.jp/soshiki/115/4348.html)
-- [PDF（日本語）](https://www.pref.kumamoto.jp/uploaded/attachment/186171.pdf)
-- [PDF（英語）](https://www.pref.kumamoto.jp/uploaded/attachment/42852.pdf)

@@ -7,8 +7,6 @@ lng: 131.0005
 architects: ["古森弘一", "古森弘一建築設計事務所"]
 use: "集会所"
 completedYear: 2016
+sources:
+  page: "https://www.pref.kumamoto.jp/soshiki/115/4570.html"
 ---
-
-## Sources
-
-- [紹介ページ（熊本県）](https://www.pref.kumamoto.jp/soshiki/115/4570.html)

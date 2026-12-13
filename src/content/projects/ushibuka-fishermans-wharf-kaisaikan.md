@@ -7,10 +7,8 @@ lng: 130.0105
 architects: ["内藤廣"]
 use: "水産観光センター（物品販売展示・レストラン）"
 completedYear: 1997
+sources:
+  page: "https://www.pref.kumamoto.jp/soshiki/115/4587.html"
+  pdfJa: ["https://www.pref.kumamoto.jp/uploaded/attachment/186220.pdf"]
+  pdfEn: ["https://www.pref.kumamoto.jp/uploaded/attachment/42870.pdf"]
 ---
-
-## Sources
-
-- [紹介ページ（熊本県）](https://www.pref.kumamoto.jp/soshiki/115/4587.html)
-- [PDF（日本語）](https://www.pref.kumamoto.jp/uploaded/attachment/186220.pdf)
-- [PDF（英語）](https://www.pref.kumamoto.jp/uploaded/attachment/42870.pdf)

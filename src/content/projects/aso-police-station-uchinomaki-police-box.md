@@ -7,10 +7,8 @@ lng: 131.0511
 architects: ["中尾寛", "岩佐設計"]
 use: "交番"
 completedYear: 2000
+sources:
+  page: "https://www.pref.kumamoto.jp/soshiki/115/4595.html"
+  pdfJa: ["https://www.pref.kumamoto.jp/uploaded/attachment/186238.pdf"]
+  pdfEn: ["https://www.pref.kumamoto.jp/uploaded/attachment/42888.pdf"]
 ---
-
-## Sources
-
-- [紹介ページ（熊本県）](https://www.pref.kumamoto.jp/soshiki/115/4595.html)
-- [PDF（日本語）](https://www.pref.kumamoto.jp/uploaded/attachment/186238.pdf)
-- [PDF（英語）](https://www.pref.kumamoto.jp/uploaded/attachment/42888.pdf)

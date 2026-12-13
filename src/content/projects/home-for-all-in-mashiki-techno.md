@@ -7,8 +7,6 @@ lng: 130.8562
 architects: ["岡野道子", "岡野道子建築設計事務所"]
 use: "集会所"
 completedYear: 2016
+sources:
+  page: "https://www.pref.kumamoto.jp/soshiki/115/4396.html"
 ---
-
-## Sources
-
-- [紹介ページ（熊本県）](https://www.pref.kumamoto.jp/soshiki/115/4396.html)

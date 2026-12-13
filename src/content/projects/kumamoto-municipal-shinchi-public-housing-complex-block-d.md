@@ -7,10 +7,8 @@ lng: 130.7167
 architects: ["西岡弘"]
 use: "共同住宅"
 completedYear: 1995
+sources:
+  page: "https://www.pref.kumamoto.jp/soshiki/115/4609.html"
+  pdfJa: ["https://www.pref.kumamoto.jp/uploaded/attachment/186162.pdf"]
+  pdfEn: ["https://www.pref.kumamoto.jp/uploaded/attachment/42843.pdf"]
 ---
-
-## Sources
-
-- [紹介ページ（熊本県）](https://www.pref.kumamoto.jp/soshiki/115/4609.html)
-- [PDF（日本語）](https://www.pref.kumamoto.jp/uploaded/attachment/186162.pdf)
-- [PDF（英語）](https://www.pref.kumamoto.jp/uploaded/attachment/42843.pdf)

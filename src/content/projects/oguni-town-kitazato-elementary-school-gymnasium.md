@@ -7,10 +7,8 @@ lng: 131.1108
 architects: ["末廣香織", "NKSアーキテクツ"]
 use: "小学校"
 completedYear: 2003
+sources:
+  page: "https://www.pref.kumamoto.jp/soshiki/115/4602.html"
+  pdfJa: ["https://www.pref.kumamoto.jp/uploaded/attachment/186246.pdf"]
+  pdfEn: ["https://www.pref.kumamoto.jp/uploaded/attachment/42895.pdf"]
 ---
-
-## Sources
-
-- [紹介ページ（熊本県）](https://www.pref.kumamoto.jp/soshiki/115/4602.html)
-- [PDF（日本語）](https://www.pref.kumamoto.jp/uploaded/attachment/186246.pdf)
-- [PDF（英語）](https://www.pref.kumamoto.jp/uploaded/attachment/42895.pdf)

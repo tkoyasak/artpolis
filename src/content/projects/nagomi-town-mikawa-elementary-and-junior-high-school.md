@@ -7,10 +7,8 @@ lng: 130.6281
 architects: ["Nnsh設計共同体(野沢正光+中村享一+柴田真秀+東大森裕子)"]
 use: "小学校・中学校"
 completedYear: 2013
+sources:
+  page: "https://www.pref.kumamoto.jp/site/artpolis/4375.html"
+  pdfJa: ["https://www.pref.kumamoto.jp/uploaded/attachment/186479.pdf"]
+  pdfEn: ["https://www.pref.kumamoto.jp/uploaded/attachment/42912.pdf"]
 ---
-
-## Sources
-
-- [紹介ページ（熊本県）](https://www.pref.kumamoto.jp/site/artpolis/4375.html)
-- [PDF（日本語）](https://www.pref.kumamoto.jp/uploaded/attachment/186479.pdf)
-- [PDF（英語）](https://www.pref.kumamoto.jp/uploaded/attachment/42912.pdf)

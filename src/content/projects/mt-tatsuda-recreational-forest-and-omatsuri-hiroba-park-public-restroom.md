@@ -7,9 +7,7 @@ lng: 130.7335
 architects: ["曽根拓也", "坂本達典", "内村梓", "前原竹二"]
 use: "公衆便所"
 completedYear: 2021
+sources:
+  page: "https://www.pref.kumamoto.jp/soshiki/115/51280.html"
+  pdfJa: ["https://www.pref.kumamoto.jp/uploaded/attachment/186496.pdf"]
 ---
-
-## Sources
-
-- [紹介ページ（熊本県）](https://www.pref.kumamoto.jp/soshiki/115/51280.html)
-- [PDF（日本語）](https://www.pref.kumamoto.jp/uploaded/attachment/186496.pdf)

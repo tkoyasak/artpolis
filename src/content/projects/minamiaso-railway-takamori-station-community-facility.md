@@ -7,10 +7,8 @@ lng: 131.1308
 architects: ["太田浩史", "株式会社ヌーブ"]
 use: "駅舎・交流施設"
 completedYear: 2024
+sources:
+  page: "https://www.pref.kumamoto.jp/soshiki/115/173013.html"
+  pdfJa: ["https://www.pref.kumamoto.jp/uploaded/attachment/270357.pdf"]
+  pdfEn: ["https://www.pref.kumamoto.jp/uploaded/attachment/284121.pdf"]
 ---
-
-## Sources
-
-- [紹介ページ（熊本県）](https://www.pref.kumamoto.jp/soshiki/115/173013.html)
-- [PDF（日本語）](https://www.pref.kumamoto.jp/uploaded/attachment/270357.pdf)
-- [PDF（英語）](https://www.pref.kumamoto.jp/uploaded/attachment/284121.pdf)

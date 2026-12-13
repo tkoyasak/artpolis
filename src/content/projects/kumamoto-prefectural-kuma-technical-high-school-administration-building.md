@@ -7,10 +7,8 @@ lng: 130.7534
 architects: ["ワークステーション・モードフロンティア・萩嶺設計共同体"]
 use: "学校"
 completedYear: 2013
+sources:
+  page: "https://www.pref.kumamoto.jp/soshiki/115/4304.html"
+  pdfJa: ["https://www.pref.kumamoto.jp/uploaded/attachment/186478.pdf"]
+  pdfEn: ["https://www.pref.kumamoto.jp/uploaded/attachment/42911.pdf"]
 ---
-
-## Sources
-
-- [紹介ページ（熊本県）](https://www.pref.kumamoto.jp/soshiki/115/4304.html)
-- [PDF（日本語）](https://www.pref.kumamoto.jp/uploaded/attachment/186478.pdf)
-- [PDF（英語）](https://www.pref.kumamoto.jp/uploaded/attachment/42911.pdf)

@@ -7,10 +7,8 @@ lng: 131.0762
 architects: ["石井和紘建築研究所"]
 use: "飲食店"
 completedYear: 2004
+sources:
+  page: "https://www.pref.kumamoto.jp/soshiki/115/4352.html"
+  pdfJa: ["https://www.pref.kumamoto.jp/uploaded/attachment/186297.pdf"]
+  pdfEn: ["https://www.pref.kumamoto.jp/uploaded/attachment/42898.pdf"]
 ---
-
-## Sources
-
-- [紹介ページ（熊本県）](https://www.pref.kumamoto.jp/soshiki/115/4352.html)
-- [PDF（日本語）](https://www.pref.kumamoto.jp/uploaded/attachment/186297.pdf)
-- [PDF（英語）](https://www.pref.kumamoto.jp/uploaded/attachment/42898.pdf)

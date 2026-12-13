@@ -7,8 +7,6 @@ lng: 130.6725
 architects: ["鷹野敦", "根本修平"]
 use: "集会所"
 completedYear: 2017
+sources:
+  page: "https://www.pref.kumamoto.jp/soshiki/115/4384.html"
 ---
-
-## Sources
-
-- [紹介ページ（熊本県）](https://www.pref.kumamoto.jp/soshiki/115/4384.html)

@@ -7,9 +7,7 @@ lng: 130.7618
 architects: ["工藤和美", "堀場弘", "シーラカンスK&H"]
 use: "長屋、集会所"
 completedYear: 2019
+sources:
+  page: "https://www.pref.kumamoto.jp/soshiki/115/4551.html"
+  pdfJa: ["https://www.pref.kumamoto.jp/uploaded/attachment/186494.pdf"]
 ---
-
-## Sources
-
-- [紹介ページ（熊本県）](https://www.pref.kumamoto.jp/soshiki/115/4551.html)
-- [PDF（日本語）](https://www.pref.kumamoto.jp/uploaded/attachment/186494.pdf)

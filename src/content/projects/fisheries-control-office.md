@@ -7,10 +7,8 @@ lng: 130.4625
 architects: ["小材健治"]
 use: "事務所"
 completedYear: 1998
+sources:
+  page: "https://www.pref.kumamoto.jp/soshiki/115/4592.html"
+  pdfJa: ["https://www.pref.kumamoto.jp/uploaded/attachment/186232.pdf"]
+  pdfEn: ["https://www.pref.kumamoto.jp/uploaded/attachment/42882.pdf"]
 ---
-
-## Sources
-
-- [紹介ページ（熊本県）](https://www.pref.kumamoto.jp/soshiki/115/4592.html)
-- [PDF（日本語）](https://www.pref.kumamoto.jp/uploaded/attachment/186232.pdf)
-- [PDF（英語）](https://www.pref.kumamoto.jp/uploaded/attachment/42882.pdf)

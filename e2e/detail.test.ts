@@ -283,7 +283,7 @@ test("external links, on detail pages and /about, open in a new tab and carry a 
         return { content: style.content, mask: style.maskImage };
       }),
     );
-  for (const path of [visitedEntryHref(visitId), "/about"]) {
+  for (const path of [firstProjectHref, visitedEntryHref(visitId), "/about"]) {
     await page.goto(path);
     const external = page.locator('main a[href^="http"]');
     expect(await external.count(), path).toBeGreaterThan(0);
