@@ -39,6 +39,7 @@ export function entryNumber(entry: CatalogEntry): number {
 }
 
 export function entryMapFocus(entry: CatalogEntry) {
+  if ("unbuilt" in entry.data) return undefined;
   return { lat: entry.data.lat, lng: entry.data.lng, href: entryHref(entry) };
 }
 
@@ -48,7 +49,8 @@ export function toEntryRow(entry: CatalogEntry): EntryRow {
     category: categoryOf(entry.collection),
     number: entryNumber(entry),
     name: entry.data.name,
-    architects: entry.data.architects,
-    completedYear: entry.data.completedYear ?? null,
+    ...("unbuilt" in entry.data
+      ? { architects: [], completedYear: null }
+      : { architects: entry.data.architects, completedYear: entry.data.completedYear ?? null }),
   };
 }

@@ -12,14 +12,21 @@ interface Props {
 }
 
 const { entry, visitIds = [] } = Astro.props;
-const { name, completedYear, architects, location, use, sources } = entry.data;
+const { data } = entry;
+const { name, sources } = data;
 
 const fields: DetailField[] = [
   { label: "No.", value: String(entryNumber(entry)) },
-  ...(completedYear === undefined ? [] : [{ label: "Year", value: String(completedYear) }]),
-  { label: "Architects", value: architects.join("、") },
-  { label: "Location", value: location },
-  { label: "Use", value: use },
+  ...("unbuilt" in data
+    ? [{ label: "Unbuilt", value: data.unbuilt }]
+    : [
+        ...(data.completedYear === undefined
+          ? []
+          : [{ label: "Year", value: String(data.completedYear) }]),
+        { label: "Architects", value: data.architects.join("、") },
+        { label: "Location", value: data.location },
+        { label: "Use", value: data.use },
+      ]),
 ];
 const sourceLinks = sources
   ? [

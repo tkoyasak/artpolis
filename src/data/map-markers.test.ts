@@ -1,6 +1,12 @@
 import { beforeEach, expect, test, vi } from "vite-plus/test";
 
-import { catalogEntry, collections, resetCollections, visit } from "../../tests/astro-content.ts";
+import {
+  catalogEntry,
+  collections,
+  resetCollections,
+  unbuiltEntry,
+  visit,
+} from "../../tests/astro-content.ts";
 import { getMapMarkers } from "./map-markers.ts";
 
 vi.mock("astro:content", () => import("../../tests/astro-content.ts"));
@@ -25,4 +31,9 @@ test("visited is keyed by href, so visiting a project never marks the same-id ka
   const visited = new Map((await getMapMarkers()).map((m) => [m.href, m.visited]));
   expect(visited.get("/projects/foo")).toBe(true);
   expect(visited.get("/kap92/foo")).toBe(false);
+});
+
+test("an unbuilt entry gets no marker: it has no place to put one", async () => {
+  collections.projects = [catalogEntry("projects", "built"), unbuiltEntry("projects", "plan")];
+  expect((await getMapMarkers()).map((m) => m.href)).toEqual(["/projects/built"]);
 });

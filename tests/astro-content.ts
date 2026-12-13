@@ -5,7 +5,7 @@
 type Collection = "projects" | "kap92";
 type Ref = { collection: Collection; id: string };
 
-type CatalogData = {
+type BuiltData = {
   name: string;
   architects: string[];
   use: string;
@@ -19,7 +19,7 @@ type CatalogFixture = {
   collection: Collection;
   id: string;
   filePath: string;
-  data: CatalogData;
+  data: BuiltData | { name: string; unbuilt: string };
 };
 
 type StatusFixture = { id: string; data: { entry: Ref } };
@@ -50,7 +50,7 @@ const filePath = (collection: Collection, id: string, number: number) =>
 export const catalogEntry = (
   collection: Collection,
   id: string,
-  { number = 1, ...data }: Partial<CatalogData> & { number?: number } = {},
+  { number = 1, ...data }: Partial<BuiltData> & { number?: number } = {},
 ): CatalogFixture => ({
   collection,
   id,
@@ -64,6 +64,13 @@ export const catalogEntry = (
     lng: 130.7,
     ...data,
   },
+});
+
+export const unbuiltEntry = (collection: Collection, id: string, number = 1): CatalogFixture => ({
+  collection,
+  id,
+  filePath: filePath(collection, id, number),
+  data: { name: id, unbuilt: "構想のみ" },
 });
 
 export const visit = (id: string, entry: Ref): StatusFixture => ({

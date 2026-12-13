@@ -14,7 +14,7 @@ const sourcesSchema = z.strictObject({
   pdfEn: z.array(z.url()).nonempty().optional(),
 });
 
-const catalogSchema = z
+const builtSchema = z
   .strictObject({
     name: z.string().min(1),
     location: z.string().min(1),
@@ -38,6 +38,14 @@ const catalogSchema = z
     return { ...data, municipality };
   });
 
+const unbuiltSchema = z.strictObject({
+  name: z.string().min(1),
+  unbuilt: z.string().min(1),
+  sources: sourcesSchema.optional(),
+});
+
+const catalogSchema = z.union([unbuiltSchema, builtSchema]);
+
 const catalogLoader = (base: string) =>
   glob({ pattern: "*.md", base, generateId: ({ entry }) => parseEntryFile(entry).id });
 
@@ -51,15 +59,6 @@ const kap92 = defineCollection({
   schema: catalogSchema,
 });
 
-const excluded = defineCollection({
-  loader: glob({ pattern: "*.md", base: "./src/content/projects/_excluded" }),
-  schema: z.object({
-    number: z.number().int().positive(),
-    name: z.string().min(1),
-    reason: z.string().min(1),
-  }),
-});
-
 // The glob loader slugifies filenames into ids.
 const statusSchema = z.xor(
   [z.object({ entry: reference("projects") }), z.object({ entry: reference("kap92") })],
@@ -71,7 +70,7 @@ const status = defineCollection({
   schema: statusSchema,
 });
 
-export const collections = { projects, kap92, excluded, status };
+export const collections = { projects, kap92, status };
 
 if (import.meta.vitest) {
   const { expect, test } = import.meta.vitest;
@@ -113,11 +112,18 @@ if (import.meta.vitest) {
     expect(catalogSchema.safeParse({ ...entry, lat: 35.68, lng: 139.77 }).success).toBe(false);
   });
 
+  test("an unbuilt entry carries only its name and why it has no building, so it can't half-claim a place on the map", () => {
+    expect(catalogSchema.safeParse({ name: "構想", unbuilt: "構想のみ" }).success).toBe(true);
+    expect(catalogSchema.safeParse({ name: "構想", unbuilt: "構想のみ", lat: 32.8 }).success).toBe(
+      false,
+    );
+  });
+
   test("an unknown field fails the build, so a leftover or misspelt key can't sit in the frontmatter unread", () => {
     expect(catalogSchema.safeParse({ ...entry, number: 1 }).success).toBe(false);
   });
 
-  test("architects lists at least one name, one element per credited person or office", () => {
+  test("architects lists at least one name; an entry with nobody credited is the unbuilt shape, not an empty list", () => {
     expect(catalogSchema.safeParse({ ...entry, architects: [] }).success).toBe(false);
   });
 

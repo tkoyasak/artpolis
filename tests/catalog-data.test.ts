@@ -11,13 +11,8 @@ const COLLECTIONS = ["projects", "kap92"] as const;
 
 const dir = (d: string) => new URL(`../src/content/${d}/`, import.meta.url);
 const mdNames = (d: string) => readdirSync(dir(d)).filter((name) => name.endsWith(".md"));
-
-const excludedNumberOf = (file: string): number => {
-  const text = readFileSync(new URL(file, dir("projects/_excluded")), "utf8");
-  const match = text.match(/^number: *(\d+)/m);
-  if (!match) throw new Error(`no number in projects/_excluded/${file}`);
-  return Number(match[1]);
-};
+const isUnbuilt = (d: string, file: string) =>
+  /^unbuilt:/m.test(readFileSync(new URL(file, dir(d)), "utf8"));
 
 test("every entry file is named <four-digit number>.<id>.md", () => {
   for (const d of COLLECTIONS) {
@@ -37,10 +32,12 @@ test("no two files in a collection share an id, so two entries never claim one U
   }
 });
 
-test("no official number is both catalogued and excluded — the excluded rows exist to account for the numbers the entries don't", () => {
-  const catalogued = new Set(mdNames("projects").map((file) => parseEntryFile(file).number));
-  for (const file of mdNames("projects/_excluded")) {
-    const number = excludedNumberOf(file);
-    expect(catalogued.has(number), `#${number} ${file}`).toBe(false);
+test("an unbuilt entry's number belongs to it alone: an official row is either unbuilt or has buildings, not both", () => {
+  const files = mdNames("projects");
+  const builtNumbers = new Set(
+    files.filter((file) => !isUnbuilt("projects", file)).map((file) => parseEntryFile(file).number),
+  );
+  for (const file of files.filter((file) => isUnbuilt("projects", file))) {
+    expect(builtNumbers.has(parseEntryFile(file).number), file).toBe(false);
   }
 });

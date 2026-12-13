@@ -2,13 +2,12 @@
 
 ## The catalog
 
-- **`src/content/projects/`** — Artpolis commissioned new builds. Its
-  `_excluded/` subdirectory holds the `excluded` collection: official-list rows
-  with no visitable building, which the projects `*.md` pattern doesn't reach, so
-  they never become entries. An excluded file is `number`, `name`, `reason`.
+- **`src/content/projects/`** — Artpolis commissioned new builds.
 - **`src/content/kap92/`** — KAP'92 selected existing buildings.
 - **`src/content.config.ts`** holds `catalogSchema`, which both catalog
-  collections use to validate frontmatter at build.
+  collections use to validate frontmatter at build. It is a union of two
+  strict shapes: a built entry, and an unbuilt entry that is only `name` and
+  `unbuilt` (the reason). Data code tells them apart with `"unbuilt" in data`.
 
 An entry's body is Markdown, rendered on the detail page through `<Content />`.
 
@@ -38,7 +37,7 @@ Each catalog collection's glob loader takes the id from the filename through
 `parseEntryFile` (`src/lib/entry-file.ts`), and the data layer reads the number
 from the same name (see the glossary's **Id** and **Number**).
 `tests/catalog-data.test.ts` pins the filename shape, that ids are unique per
-collection, and that no number is both catalogued and excluded.
+collection, and that no number is shared by an unbuilt and a built entry.
 
 `getVisitsByEntry()` (`src/data/status.ts`) derives visit dates for both
 collections, keyed by entry href (`/projects/<id>`, `/kap92/<id>`) so ids can't

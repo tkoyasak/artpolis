@@ -1,6 +1,13 @@
 import { expect, test } from "@playwright/test";
 
-import { contentIds, firstOf, hydrated, routeMapStyle, visitedEntryHref } from "./helpers.ts";
+import {
+  contentIds,
+  firstOf,
+  hydrated,
+  routeMapStyle,
+  unbuiltIds,
+  visitedEntryHref,
+} from "./helpers.ts";
 
 const firstProjectHref = `/projects/${firstOf(contentIds("projects"))}`;
 const firstKap92Href = `/kap92/${firstOf(contentIds("kap92"))}`;
@@ -135,6 +142,14 @@ test("an entry page labels each catalog field, with the table's English headers 
   ]);
   for (const value of await page.locator("main dl dd").allTextContents())
     expect(value.trim()).not.toBe("");
+});
+
+test("an unbuilt entry's page says why it is unbuilt in place of the building's fields, and shows no map", async ({
+  page,
+}) => {
+  await page.goto(`/projects/${firstOf(unbuiltIds("projects"))}`);
+  expect(await page.locator("main dl dt").allTextContents()).toEqual(["No.", "Unbuilt"]);
+  await expect(page.locator("#map-layer")).toBeHidden();
 });
 
 test("Close on an entry page goes home, and on a visit page goes to the status list", async ({
