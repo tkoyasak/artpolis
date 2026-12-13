@@ -11,20 +11,28 @@ interface Props {
   title?: string;
   description?: string;
   mapFocus?: { lat: number; lng: number; href: string };
+  closes?: NavSection;
 }
 
-const { title = "Kumamoto Artpolis", description = "くまもとアートポリス", mapFocus } = Astro.props;
+export type NavSection = "entries" | "status";
+
+const {
+  title = "Kumamoto Artpolis",
+  description = "くまもとアートポリス",
+  mapFocus,
+  closes,
+} = Astro.props;
 
 const path = normalizePath(Astro.url.pathname);
 const ariaCurrent = (href: string): "page" | undefined => (path === href ? "page" : undefined);
 
 const fullscreenMap = FULLSCREEN_MAP_PATHS.includes(path);
 
-const navLinks = [
-  { href: "/", label: "Kumamoto Artpolis" },
-  { href: "/status", label: "Status" },
-  { href: "/about", label: "About" },
-] as const;
+const navLinks: { section?: NavSection; href: string; label: string }[] = [
+  { href: "/about", label: "Kumamoto Artpolis" },
+  { section: "entries", href: "/", label: "Entries" },
+  { section: "status", href: "/status", label: "Status" },
+];
 ---
 
 <!doctype html>
@@ -56,15 +64,21 @@ const navLinks = [
       data-nav-bar
       class="pointer-events-none fixed inset-x-0 top-0 z-20 flex items-baseline gap-x-4 px-4 py-3 sm:gap-x-8 sm:px-8 sm:py-4"
     >
-      {navLinks.map(({ href, label }) => (
-        <a
-          href={href}
-          aria-current={ariaCurrent(href)}
-          class="pointer-events-auto text-base font-medium"
-        >
-          {label}
-        </a>
-      ))}
+      {navLinks.map(({ section, href, label }) =>
+        section !== undefined && section === closes ? (
+          <a data-close href={href} class="pointer-events-auto text-base font-medium">
+            Close
+          </a>
+        ) : (
+          <a
+            href={href}
+            aria-current={ariaCurrent(href)}
+            class="pointer-events-auto text-base font-medium"
+          >
+            {label}
+          </a>
+        ),
+      )}
     </nav>
 
     <slot />

@@ -11,22 +11,22 @@ test.beforeEach(async ({ page }) => {
   await routeMapStyle(page);
 });
 
-test("a detail page renders no table — a title and plain text instead, with an icon-only Close beside the title, not in the nav bar", async ({
+test("a detail page renders no table, just a title and plain text, and its own section's nav link reads Close", async ({
   page,
 }) => {
-  for (const path of [firstProjectHref, visitHref]) {
+  for (const [path, labels] of [
+    [firstProjectHref, ["Kumamoto Artpolis", "Close", "Status"]],
+    [visitHref, ["Kumamoto Artpolis", "Entries", "Close"]],
+  ] as const) {
     await page.goto(path);
     await expect(page.locator("table"), path).toHaveCount(0);
     await expect(page.locator("main h1"), path).toHaveCount(1);
     expect(
       await page
         .locator("[data-nav-bar] a")
-        .evaluateAll((links) =>
-          links.map((a) => a.getAttribute("aria-label") ?? a.textContent!.trim()),
-        ),
+        .evaluateAll((links) => links.map((a) => a.textContent!.trim())),
       path,
-    ).toEqual(["Kumamoto Artpolis", "Status", "About"]);
-    await expect(page.locator("main [data-close] svg"), path).toBeVisible();
+    ).toEqual(labels);
     await expect(page.locator("[data-close]"), path).toHaveCSS("outline-style", "none");
   }
 });
