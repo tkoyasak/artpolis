@@ -44,7 +44,7 @@ main a[href^="http"]::after {
 }
 
 /* docs/findings/0009 */
-@supports (animation-timeline: view()) {
+@supports (animation-timeline: view()) and (animation-range: entry) {
   [data-table-panel] tbody tr {
     /* docs/findings/0008 */
     --fade-timeline: view(block var(--sticky-head) var(--sticky-head));
