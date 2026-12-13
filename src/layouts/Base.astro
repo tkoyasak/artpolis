@@ -64,21 +64,30 @@ const navLinks: { section?: NavSection; href: string; label: string }[] = [
       data-nav-bar
       class="pointer-events-none fixed inset-x-0 top-0 z-20 flex items-baseline gap-x-4 px-4 py-3 sm:gap-x-8 sm:px-8 sm:py-4"
     >
-      {navLinks.map(({ section, href, label }) =>
-        section !== undefined && section === closes ? (
-          <a data-close href={href} class="pointer-events-auto text-base font-medium">
-            Close
-          </a>
-        ) : (
+      {navLinks.map(({ section, href, label }) => {
+        const closing = section !== undefined && section === closes;
+        // Both labels share one grid cell, so a link is as wide on a detail
+        // page as off it and the links after it don't shift on navigation.
+        const labels =
+          section === undefined ? [label] : closing ? ["Close", label] : [label, "Close"];
+        return (
           <a
             href={href}
-            aria-current={ariaCurrent(href)}
-            class="pointer-events-auto text-base font-medium"
+            data-close={closing || undefined}
+            aria-current={closing ? undefined : ariaCurrent(href)}
+            class="pointer-events-auto inline-grid text-base font-medium"
           >
-            {label}
+            {labels.map((text, i) => (
+              <span
+                class={`[grid-area:1/1] ${i > 0 ? "invisible" : ""}`}
+                aria-hidden={i > 0 || undefined}
+              >
+                {text}
+              </span>
+            ))}
           </a>
-        ),
-      )}
+        );
+      })}
     </nav>
 
     <slot />

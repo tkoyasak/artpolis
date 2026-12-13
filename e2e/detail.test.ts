@@ -24,10 +24,28 @@ test("a detail page renders no table, just a title and plain text, and its own s
     expect(
       await page
         .locator("[data-nav-bar] a")
-        .evaluateAll((links) => links.map((a) => a.textContent!.trim())),
+        .evaluateAll((links) => links.map((a) => (a as HTMLElement).innerText.trim())),
       path,
     ).toEqual(labels);
     await expect(page.locator("[data-close]"), path).toHaveCSS("outline-style", "none");
+  }
+});
+
+test("the nav links keep their positions and widths on every page, whichever one reads Close", async ({
+  page,
+}) => {
+  const boxes = () =>
+    page.locator("[data-nav-bar] a").evaluateAll((links) =>
+      links.map((a) => {
+        const r = a.getBoundingClientRect();
+        return [r.left, r.width];
+      }),
+    );
+  await page.goto("/");
+  const home = await boxes();
+  for (const path of [firstProjectHref, "/status", visitHref, "/about"]) {
+    await page.goto(path);
+    expect(await boxes(), path).toEqual(home);
   }
 });
 
