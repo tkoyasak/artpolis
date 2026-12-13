@@ -49,6 +49,32 @@ test("the nav links keep their positions and widths on every page, whichever one
   }
 });
 
+test("a table page's own nav link points down at its table, and a detail page's Close points up; no other link carries an arrow", async ({
+  page,
+}) => {
+  for (const [path, arrowed] of [
+    ["/", "Entries"],
+    ["/status", "Status"],
+    [firstProjectHref, "Close"],
+    [visitHref, "Close"],
+    ["/about", undefined],
+  ] as const) {
+    await page.goto(path);
+    const withArrow = await page
+      .locator("[data-nav-bar] a")
+      .evaluateAll((links) =>
+        links
+          .filter((a) =>
+            [...a.querySelectorAll("svg")].some((svg) =>
+              svg.checkVisibility({ visibilityProperty: true }),
+            ),
+          )
+          .map((a) => (a as HTMLElement).innerText.trim()),
+      );
+    expect(withArrow, path).toEqual(arrowed ? [arrowed] : []);
+  }
+});
+
 test("pages that are not detail pages carry no Close", async ({ page }) => {
   for (const path of ["/", "/status", "/about"]) {
     await page.goto(path);
