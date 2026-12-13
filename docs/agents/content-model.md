@@ -34,9 +34,11 @@ entry:
 
 ## Identity and visit dates
 
-The glob loader slugifies each filename into the id (see the glossary's **Id**).
-`tests/catalog-data.test.ts` pins the id/URL shape and that no number is both
-catalogued and excluded.
+Each catalog collection's glob loader takes the id from the filename through
+`parseEntryFile` (`src/lib/entry-file.ts`), and the data layer reads the number
+from the same name (see the glossary's **Id** and **Number**).
+`tests/catalog-data.test.ts` pins the filename shape, that ids are unique per
+collection, and that no number is both catalogued and excluded.
 
 `getVisitsByEntry()` (`src/data/status.ts`) derives visit dates for both
 collections, keyed by entry href (`/projects/<id>`, `/kap92/<id>`) so ids can't

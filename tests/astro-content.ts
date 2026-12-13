@@ -5,19 +5,21 @@
 type Collection = "projects" | "kap92";
 type Ref = { collection: Collection; id: string };
 
+type CatalogData = {
+  name: string;
+  architects: string[];
+  use: string;
+  municipality: string;
+  lat: number;
+  lng: number;
+  completedYear?: number;
+};
+
 type CatalogFixture = {
   collection: Collection;
   id: string;
-  data: {
-    number: number;
-    name: string;
-    architects: string[];
-    use: string;
-    municipality: string;
-    lat: number;
-    lng: number;
-    completedYear?: number;
-  };
+  filePath: string;
+  data: CatalogData;
 };
 
 type StatusFixture = { id: string; data: { entry: Ref } };
@@ -42,15 +44,18 @@ export async function getEntry(ref: Ref) {
   return collections[ref.collection].find((entry) => entry.id === ref.id);
 }
 
+const filePath = (collection: Collection, id: string, number: number) =>
+  `src/content/${collection}/${String(number).padStart(4, "0")}.${id}.md`;
+
 export const catalogEntry = (
   collection: Collection,
   id: string,
-  data: Partial<CatalogFixture["data"]> = {},
+  { number = 1, ...data }: Partial<CatalogData> & { number?: number } = {},
 ): CatalogFixture => ({
   collection,
   id,
+  filePath: filePath(collection, id, number),
   data: {
-    number: 1,
     name: id,
     architects: ["someone"],
     use: "hall",

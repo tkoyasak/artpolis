@@ -1,7 +1,7 @@
 ---
 import { render } from "astro:content";
 
-import { type CatalogEntry, entryMapFocus } from "../data/entries.ts";
+import { type CatalogEntry, entryMapFocus, entryNumber } from "../data/entries.ts";
 import { categoryOf, statusDate, statusHref } from "../lib/routes.ts";
 import Base from "./Base.astro";
 import DetailBody, { type DetailField } from "./DetailBody.astro";
@@ -12,10 +12,10 @@ interface Props {
 }
 
 const { entry, visitIds = [] } = Astro.props;
-const { number, name, completedYear, architects, location, use, sources } = entry.data;
+const { name, completedYear, architects, location, use, sources } = entry.data;
 
 const fields: DetailField[] = [
-  { label: "No.", value: String(number) },
+  { label: "No.", value: String(entryNumber(entry)) },
   ...(completedYear === undefined ? [] : [{ label: "Year", value: String(completedYear) }]),
   { label: "Architects", value: architects.join("、") },
   { label: "Location", value: location },

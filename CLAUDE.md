@@ -23,9 +23,11 @@ by hover state.
   nor imports `data/` beyond `import type` (pinned by
   `tests/client-boundary.test.ts`); `components/<name>/` holds UI plus the
   helpers only it uses.
-- **The filename is the id and it is the URL** — chosen once, kept stable,
-  and carrying no number; `number` is display/sort only, and entries may share
-  one.
+- **An entry file is `<number>.<id>.md`** with the number zero-padded to four
+  digits (`0088.amakusa-arbor.md`). The id is chosen once and kept stable, and
+  it is the URL; the number is display/sort only, and entries may share one.
+  Neither is repeated in the frontmatter, and `src/lib/entry-file.ts` is the
+  one parser of the name.
 - **`status` is the source of truth for visit dates** — entries never store
   their own.
 
