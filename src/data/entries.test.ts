@@ -29,3 +29,9 @@ test("entryStaticPaths keys each page by entry id and hands it its visits — an
   expect(byId.get("seen")).toEqual(["2026-01-10-0900"]);
   expect(byId.get("unseen")).toEqual([]);
 });
+
+test("a row's number is read from the entry's file name", async () => {
+  collections.projects = [catalogEntry("projects", "p1", { number: 42 })];
+  const [row] = await getEntryRows();
+  expect(row?.number).toBe(42);
+});

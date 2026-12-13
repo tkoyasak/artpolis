@@ -3,6 +3,7 @@ import { z } from "astro/zod";
 import { defineCollection, reference } from "astro:content";
 
 import { municipalityOf } from "./lib/address.ts";
+import { parseEntryFile } from "./lib/entry-file.ts";
 
 const KUMAMOTO_LAT = { min: 32.0, max: 33.3 };
 const KUMAMOTO_LNG = { min: 129.9, max: 131.4 };
@@ -14,8 +15,7 @@ const sourcesSchema = z.strictObject({
 });
 
 const catalogSchema = z
-  .object({
-    number: z.number().int().positive(),
+  .strictObject({
     name: z.string().min(1),
     location: z.string().min(1),
     lat: z.number().min(KUMAMOTO_LAT.min).max(KUMAMOTO_LAT.max),
@@ -38,13 +38,16 @@ const catalogSchema = z
     return { ...data, municipality };
   });
 
+const catalogLoader = (base: string) =>
+  glob({ pattern: "*.md", base, generateId: ({ entry }) => parseEntryFile(entry).id });
+
 const projects = defineCollection({
-  loader: glob({ pattern: "*.md", base: "./src/content/projects" }),
+  loader: catalogLoader("./src/content/projects"),
   schema: catalogSchema,
 });
 
 const kap92 = defineCollection({
-  loader: glob({ pattern: "*.md", base: "./src/content/kap92" }),
+  loader: catalogLoader("./src/content/kap92"),
   schema: catalogSchema,
 });
 
@@ -74,7 +77,6 @@ if (import.meta.vitest) {
   const { expect, test } = import.meta.vitest;
 
   const entry = {
-    number: 1,
     name: "some hall",
     location: "熊本市中央区某町1-1",
     lat: 32.8,
@@ -109,6 +111,10 @@ if (import.meta.vitest) {
   test("coordinates outside Kumamoto's bounding box fail the build, so a swapped pair or a mis-geocode can't slip onto the map", () => {
     expect(catalogSchema.safeParse({ ...entry, lat: 130.7, lng: 32.8 }).success).toBe(false);
     expect(catalogSchema.safeParse({ ...entry, lat: 35.68, lng: 139.77 }).success).toBe(false);
+  });
+
+  test("an unknown field fails the build, so a leftover or misspelt key can't sit in the frontmatter unread", () => {
+    expect(catalogSchema.safeParse({ ...entry, number: 1 }).success).toBe(false);
   });
 
   test("architects lists at least one name, one element per credited person or office", () => {

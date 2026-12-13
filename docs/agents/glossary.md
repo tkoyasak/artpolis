@@ -37,17 +37,17 @@ _Avoid_: calling it a Project
 
 **Id**:
 An Entry's stable public identifier: a human-readable slug in lowercase, digits
-and dashes, chosen once and kept stable. It is the entry's Markdown filename, and
-it is both the URL path (`/projects/<id>`) and the key by which a Visit record
-references the Entry — filename == id == URL. Visit records key the same way;
-their ids are datetimes, not names.
+and dashes, chosen once and kept stable. It is the entry's Markdown filename
+after the number prefix (`0088.<id>.md`), and it is both the URL path
+(`/projects/<id>`) and the key by which a Visit record references the Entry.
+Visit records key the same way; their ids are datetimes, not names.
 _Avoid_: slug (retired — it named the same thing), permalink
 
 **Number**:
 An Entry's official catalog number (its Artpolis number, or its 1–46 place in
-the KAP'92 prefecture list), stored as a field. Used only for display and
-ordering, never for identity or references — several Entries share one when the
-official row bundles buildings.
+the KAP'92 prefecture list), stored only as the entry filename's four-digit
+prefix. Used only for display and ordering, never for identity or references —
+several Entries share one when the official row bundles buildings.
 _Avoid_: id, index
 
 ### Visits
