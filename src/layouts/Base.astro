@@ -82,12 +82,17 @@ const navLinks: { section?: NavSection; href: string; label: string }[] = [
           : section !== undefined && current
             ? "down"
             : undefined;
+        const face = closing ? "close" : (arrow ?? "label");
         return (
           <a
             href={href}
             data-close={closing || undefined}
             aria-current={closing ? undefined : current}
             class="pointer-events-auto"
+            style={
+              section &&
+              `view-transition-name:nav-${section}-${face};view-transition-class:nav-face`
+            }
           >
             {closing ? "Close" : label}
             {arrow && (
