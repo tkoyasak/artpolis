@@ -47,10 +47,25 @@ test("below sm the status Date column fits a full date — no date cell is cut t
 test("below sm the nav is one fixed bar, so aria-current is unique among visible links", async ({
   page,
 }) => {
-  await page.goto("/about");
-  await expect(page.locator("nav a")).toHaveCount(3);
+  await page.goto("/");
+  await expect(page.locator("nav a")).toHaveCount(4);
   await expect(page.locator('a[aria-current="page"]:visible')).toHaveCount(1);
   await expect(page.locator("nav")).toHaveCSS("position", "fixed");
+});
+
+test("on a 360px phone the nav's four links stay on one line inside the viewport, on a detail page too", async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 360, height: 780 });
+  for (const path of ["/", firstProjectHref]) {
+    await page.goto(path);
+    const boxes = await page
+      .locator("[data-nav-bar] a")
+      .evaluateAll((links) => links.map((a) => a.getBoundingClientRect().toJSON() as DOMRect));
+    expect(new Set(boxes.map((b) => b.top)).size, path).toBe(1);
+    expect(new Set(boxes.map((b) => b.height)).size, path).toBe(1);
+    expect(Math.max(...boxes.map((b) => b.right)), path).toBeLessThanOrEqual(360);
+  }
 });
 
 test("with no hover, a marker's first tap selects it (ring + row outline, no navigation) and a second tap navigates", async ({

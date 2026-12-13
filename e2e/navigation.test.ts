@@ -71,6 +71,9 @@ test("aria-current='page' marks only the links to the page you are on — detail
       .locator('a[aria-current="page"]')
       .evaluateAll((links) => links.map((link) => link.getAttribute("href")));
 
+  await page.goto("/");
+  expect(await currentHrefs()).toEqual(["/"]);
+
   await page.goto("/about");
   expect(await currentHrefs()).toEqual(["/about"]);
 

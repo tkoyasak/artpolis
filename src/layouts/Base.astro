@@ -29,9 +29,9 @@ const ariaCurrent = (href: string): "page" | undefined => (path === href ? "page
 const fullscreenMap = FULLSCREEN_MAP_PATHS.includes(path);
 
 const navLinks: { section?: NavSection; href: string; label: string }[] = [
-  { href: "/about", label: "Kumamoto Artpolis" },
   { section: "entries", href: "/", label: "Entries" },
   { section: "status", href: "/status", label: "Status" },
+  { href: "/about", label: "About" },
 ];
 ---
 
@@ -62,8 +62,12 @@ const navLinks: { section?: NavSection; href: string; label: string }[] = [
 
     <nav
       data-nav-bar
-      class="pointer-events-none fixed inset-x-0 top-0 z-20 flex items-baseline gap-x-4 px-4 py-3 sm:gap-x-8 sm:px-8 sm:py-4"
+      class="pointer-events-none fixed inset-x-0 top-0 z-20 flex items-baseline gap-x-3 px-4 py-3 text-[15px] font-medium whitespace-nowrap sm:gap-x-8 sm:px-8 sm:py-4 sm:text-base"
     >
+      {/* The site name also goes to /, but Entries is the link that marks it current. */}
+      <a href="/" class="pointer-events-auto">
+        Kumamoto Artpolis
+      </a>
       {navLinks.map(({ section, href, label }) => {
         const closing = section !== undefined && section === closes;
         // Both labels share one grid cell, so a link is as wide on a detail
@@ -75,7 +79,7 @@ const navLinks: { section?: NavSection; href: string; label: string }[] = [
             href={href}
             data-close={closing || undefined}
             aria-current={closing ? undefined : ariaCurrent(href)}
-            class="pointer-events-auto inline-grid text-base font-medium"
+            class="pointer-events-auto inline-grid"
           >
             {labels.map((text, i) => (
               <span

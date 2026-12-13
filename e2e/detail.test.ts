@@ -15,8 +15,8 @@ test("a detail page renders no table, just a title and plain text, and its own s
   page,
 }) => {
   for (const [path, labels] of [
-    [firstProjectHref, ["Kumamoto Artpolis", "Close", "Status"]],
-    [visitHref, ["Kumamoto Artpolis", "Entries", "Close"]],
+    [firstProjectHref, ["Kumamoto Artpolis", "Close", "Status", "About"]],
+    [visitHref, ["Kumamoto Artpolis", "Entries", "Close", "About"]],
   ] as const) {
     await page.goto(path);
     await expect(page.locator("table"), path).toHaveCount(0);
