@@ -200,6 +200,25 @@ test("the attribution badge sits left of the navigation control in the bottom-ri
   await expect(badge.locator(".maplibregl-ctrl-attrib-inner")).toBeVisible();
 });
 
+test("on a desktop viewport narrow enough for the table to reach the bottom-right corner, every map control stays clickable — the panel stops above them", async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 860, height: 700 });
+  const panel = (await page.locator("[data-table-panel]").boundingBox())!;
+  const buttons = page.locator(".maplibregl-ctrl-bottom-right button");
+  await expect(buttons.first()).toBeVisible();
+  const corner = (await page.locator(".maplibregl-ctrl-bottom-right").boundingBox())!;
+  expect(corner.x).toBeLessThan(panel.x + panel.width);
+
+  for (const button of await buttons.all()) {
+    const hitsItself = await button.evaluate((el) => {
+      const r = el.getBoundingClientRect();
+      return el.contains(document.elementFromPoint(r.x + r.width / 2, r.y + r.height / 2));
+    });
+    expect(hitsItself).toBe(true);
+  }
+});
+
 test("one marker per built entry; hovering a table row highlights its marker and unhovering clears it — the islands share hover state via $hovered", async ({
   page,
 }) => {

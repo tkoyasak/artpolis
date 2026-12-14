@@ -76,7 +76,9 @@ linked only by the hover atom `$hovered` in `src/lib/hover.ts`.
   fullscreen-map pages have no page scroll.
 - Below sm the panel spans the width down to the bottom 40svh, which the map
   keeps as its interactive strip; the initial camera's padding frames the
-  view into that strip. From sm up the panel is a `w-fit` column on the left.
+  view into that strip. From sm up the panel is a `w-fit` column on the left
+  that stops above the bottom-right map controls, which a wide table would
+  otherwise cover on a narrow desktop.
 - The panel scrolls under a sticky, background-less header. Rows fade out
   under the header's band and across an equal band at the bottom, by
   scroll-driven animations gated by `@supports` only. The fade's authoring is
