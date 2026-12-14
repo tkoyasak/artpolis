@@ -23,6 +23,8 @@ settings (release-age cooldown, `overrides`) live in
   the CI workflow (`.github/workflows/ci.yaml`) is `workflow_dispatch` only.
   Run from github.com on `main`, it runs `verify` (check/test/e2e), then the
   `deploy` job; on any other branch, `verify` only.
+- `pnpm run ci [ref]` — dispatch that workflow on the remote `ref` (default
+  `main`, so it deploys) and watch it, exiting with the run's result.
 - `pnpm run clean` — remove Astro caches, the Vite dep-optimizer cache
   (`node_modules/.vite`), and `dist/`. Clearing `.vite` is the fix for a dev
   server serving `504 Outdated Optimize Dep` (stale pre-bundle → islands stop

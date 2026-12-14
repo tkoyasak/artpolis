@@ -11,6 +11,7 @@
     "e2e": "playwright test",
     "clean": "rm -rf node_modules/.astro node_modules/.vite .astro dist",
     "deploy": "astro build && cf deploy dist",
+    "ci": "node scripts/ci.ts",
     "geocode": "node scripts/geocode.ts",
     "bench": "node scripts/bench.ts",
     "trace": "node scripts/trace.ts",
