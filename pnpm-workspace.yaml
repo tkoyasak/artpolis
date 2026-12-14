@@ -10,6 +10,9 @@ overrides:
   vite@*: "catalog:"
   vitest@*: "catalog:"
 
+allowBuilds:
+  workerd: false
+
 permissions:
   "@tanstack/preact-table":
     skills: true
