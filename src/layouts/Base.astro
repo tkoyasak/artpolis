@@ -83,24 +83,25 @@ const navLinks: { section?: NavSection; href: string; label: string }[] = [
             ? "down"
             : undefined;
         const face = closing ? "close" : (arrow ?? "label");
+        const text = closing ? "Close" : label;
+        const glyph = (i: number) =>
+          section &&
+          `view-transition-name:nav-${section}-${face}-${i};view-transition-class:nav-face nav-i${i}`;
         return (
           <a
             href={href}
             data-close={closing || undefined}
             aria-current={closing ? undefined : current}
             class="pointer-events-auto"
-            style={
-              section &&
-              `view-transition-name:nav-${section}-${face};view-transition-class:nav-face`
-            }
           >
-            {closing ? "Close" : label}
+            {section ? [...text].map((char, i) => <span style={glyph(i)}>{char}</span>) : text}
             {arrow && (
               <svg
                 viewBox="0 0 20 20"
                 fill="currentColor"
                 aria-hidden="true"
                 class="ml-0.5 inline size-[1em] align-[-0.125em]"
+                style={glyph(text.length)}
               >
                 <path fill-rule="evenodd" clip-rule="evenodd" d={ARROWS[arrow]} />
               </svg>

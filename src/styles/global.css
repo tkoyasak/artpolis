@@ -13,24 +13,55 @@
   animation-duration: 0.3s;
 }
 
-/* Each face of a nav link carries its own name, so a link that changes face
-   blurs out and then back in rather than crossfading over its own text. */
+/* Each glyph of a nav link carries its own name per face, so a link that
+   changes face sends a wave through its glyphs, left to right: out, then in.
+   The index comes from a class per position because the pseudo-elements are
+   not siblings of the glyphs, so sibling-index() cannot see it. No filter:
+   on an iPhone the earlier blur(3px) version read as a diagonal drift. */
+::view-transition-old(.nav-i1),
+::view-transition-new(.nav-i1) {
+  --i: 1;
+}
+::view-transition-old(.nav-i2),
+::view-transition-new(.nav-i2) {
+  --i: 2;
+}
+::view-transition-old(.nav-i3),
+::view-transition-new(.nav-i3) {
+  --i: 3;
+}
+::view-transition-old(.nav-i4),
+::view-transition-new(.nav-i4) {
+  --i: 4;
+}
+::view-transition-old(.nav-i5),
+::view-transition-new(.nav-i5) {
+  --i: 5;
+}
+::view-transition-old(.nav-i6),
+::view-transition-new(.nav-i6) {
+  --i: 6;
+}
+::view-transition-old(.nav-i7),
+::view-transition-new(.nav-i7) {
+  --i: 7;
+}
 ::view-transition-old(.nav-face):only-child {
-  animation: nav-face-out 0.13s ease-in both;
+  animation: nav-face-out 0.14s ease-in both;
+  animation-delay: calc(var(--i, 0) * 25ms);
 }
 ::view-transition-new(.nav-face):only-child {
-  animation: nav-face-in 0.13s ease-out 0.17s both;
+  animation: nav-face-in 0.14s ease-out both;
+  animation-delay: calc(0.16s + var(--i, 0) * 25ms);
 }
 @keyframes nav-face-out {
   to {
     opacity: 0;
-    filter: blur(3px);
   }
 }
 @keyframes nav-face-in {
   from {
     opacity: 0;
-    filter: blur(3px);
   }
 }
 
