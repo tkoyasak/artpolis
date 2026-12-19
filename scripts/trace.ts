@@ -5,9 +5,9 @@
 // FONT overrides body's font-family to compare stacks. Reproduces
 // docs/findings/0012.
 //
-//   pnpm run build
-//   pnpm run trace                          # ACTION=sort|hover THROTTLE=4
-//   FONT='"Hiragino Sans",sans-serif' pnpm run trace
+//   vpr build
+//   vpr trace                          # ACTION=sort|hover THROTTLE=4
+//   FONT='"Hiragino Sans",sans-serif' vpr trace
 
 import { chromium } from "@playwright/test";
 

@@ -20,7 +20,7 @@ export default defineConfig({
     // Workers static assets do (modulo not_found_handling).
     // --ignore-lock keeps the server in the foreground when an AI agent runs
     // the suite (astro preview otherwise auto-backgrounds and exits).
-    command: "pnpm run build && pnpm run preview --port 4331 --ignore-lock",
+    command: "vpr build && vpr preview --port 4331 --ignore-lock",
     url: "http://localhost:4331",
     reuseExistingServer: !process.env.CI,
     timeout: 120_000,

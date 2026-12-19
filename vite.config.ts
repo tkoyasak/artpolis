@@ -23,7 +23,7 @@ export default getViteConfig(
       // scripts/ entry points guard their main with import.meta.main, so
       // importing them here runs no IO.
       includeSource: ["src/**/*.ts", "scripts/**/*.ts"],
-      // e2e/ holds Playwright tests, run by Playwright (`pnpm run e2e`).
+      // e2e/ holds Playwright tests, run by Playwright (`vpr e2e`).
       // .claude/worktrees holds agents' repo copies, whose e2e/ the root
       // exclude above doesn't cover.
       exclude: [...configDefaults.exclude, "e2e/**", "**/.claude/**"],

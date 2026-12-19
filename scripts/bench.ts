@@ -4,8 +4,8 @@
 // hover, and a home → detail → home round-trip, at 1× and 4× CPU, with CPU
 // self-time attributed by chunk group. Reproduces docs/findings/0013.
 //
-//   pnpm run build
-//   pnpm run bench                          # RUNS=8; BASE=<url> to skip the built-in preview
+//   vpr build
+//   vpr bench                          # RUNS=8; BASE=<url> to skip the built-in preview
 
 import { type CDPSession, type Page, chromium } from "@playwright/test";
 

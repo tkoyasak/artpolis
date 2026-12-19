@@ -19,8 +19,11 @@ permissions:
   "@tanstack/table-core":
     skills: [core, table-features, custom-features]
 
+minimumReleaseAge: 10080
+
 registries:
   https://npm.flatt.tech/:
     scopes: ["@"]
 
-minimumReleaseAge: 10080
+runtimeOnFail: ignore
+pmOnFail: ignore

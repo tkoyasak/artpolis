@@ -9,10 +9,12 @@ by hover state.
 
 ## Rules you won't think to look up
 
-- Use **pnpm**, never npm/npx/bun, and run tools as `pnpm exec <tool>` and
-  scripts as `pnpm run <script>`: `node_modules/.bin` isn't on PATH, and a bare
-  `pnpm deploy`/`pnpm clean` runs pnpm's built-in instead.
-- Work is done when `pnpm run check`, `pnpm run test`, and `pnpm run e2e` pass.
+- Drive everything through **Vite+**, never pnpm/npm/npx/bun directly:
+  `vp install`/`vp add`/`vp update` for dependencies, `vpr <script>` for
+  scripts, `vpx <tool>` for binaries in `node_modules/.bin` (not on PATH).
+  A bare `vp check`/`vp build` runs vp's built-in, not the script of that
+  name.
+- Work is done when `vpr check`, `vpr test`, and `vpr e2e` pass.
 - English for repo docs and PRs; Japanese for site content (visit-record
   bodies) and data values (entry names, `use`).
 - **The catalog is hand-curated Markdown**, one file per entry under

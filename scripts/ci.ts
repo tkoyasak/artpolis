@@ -4,8 +4,8 @@
 // the run's result. The workflow is workflow_dispatch only, and on main it
 // deploys after verify passes: push first, since it runs the remote ref.
 //
-//   pnpm run ci              # ref main: verify, then deploy
-//   pnpm run ci <branch>     # verify only
+//   vpr ci              # ref main: verify, then deploy
+//   vpr ci <branch>     # verify only
 
 import { spawnSync } from "node:child_process";
 

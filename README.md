@@ -47,7 +47,7 @@ Small site, deliberately over-built. A few pieces I'm happy with:
 - Preact table island + MapLibre GL map island
 - Tailwind CSS
 - Cloudflare Workers static assets
-- pnpm as the package manager (it also pins Node), Vite+ for test/lint/format
+- Vite+ (`vp`) for dependencies, scripts, test, lint, and format, on pnpm
 
 ## Docs
 
