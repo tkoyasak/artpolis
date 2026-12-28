@@ -22,10 +22,10 @@
     "@astrojs/preact": "6.1.7",
     "@nanostores/preact": "1.1.1",
     "@tailwindcss/vite": "4.3.5",
-    "@tanstack/preact-table": "9.3.1",
-    "@tanstack/table-core": "9.3.1",
-    "astro": "7.5.1",
-    "maplibre-gl": "6.22.0",
+    "@tanstack/preact-table": "9.3.3",
+    "@tanstack/table-core": "9.3.3",
+    "astro": "7.5.2",
+    "maplibre-gl": "6.23.0",
     "nanostores": "1.5.5",
     "preact": "11.3.0",
     "satteri": "0.11.7",
@@ -33,9 +33,9 @@
   },
   "devDependencies": {
     "@astrojs/check": "0.9.12",
-    "@playwright/test": "1.66.0",
+    "@playwright/test": "1.66.1",
     "@types/node": "26.6.12",
-    "cf": "1.1.0",
+    "cf": "1.2.0",
     "vite-plus": "catalog:"
   },
   "devEngines": {
