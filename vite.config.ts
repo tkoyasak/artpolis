@@ -7,7 +7,6 @@ export default getViteConfig(
     fmt: {
       sortImports: {},
       sortTailwindcss: {},
-      astro: {},
     },
     lint: {},
     staged: {

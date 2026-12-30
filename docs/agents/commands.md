@@ -37,9 +37,8 @@ Toolchain gotchas:
 - `vite-plus` pins its own Vite and Vitest: `pnpm-workspace.yaml` `overrides` must
   match the versions the installed `vite-plus` depends on — bump all three
   together.
-- oxfmt formats everything here, `.astro` included (`fmt.astro`, via
-  prettier-plugin-astro on the `@astrojs/compiler-rs` that `astro` already
-  depends on); oxlint lints only `.ts`/`.tsx`.
+- oxfmt formats everything here, `.astro` included (natively, with no
+  option to turn on); oxlint lints only `.ts`/`.tsx`.
 - `scripts/` run on plain Node (type stripping): erasable TypeScript only, node builtins, `.ts` extensions in relative imports.
 
 ## Unit tests (`vpr test`)
